@@ -1,12 +1,11 @@
 #!/bin/sh
 # Regenerate all Spark app icon PNGs from icon.svg. ALWAYS use this — never hand-export.
-# Renders at 1024 full-bleed, flattens onto the icon's own bg (no alpha), then scales down
-# for macOS/watchOS sizes. Mirrors nulljosh.github.io/scripts/make-appicon.sh.
+# Renders at 1024 full-bleed (square corners, no alpha; Apple rounds them itself), then scales
+# down for macOS/watchOS sizes. Mirrors nulljosh.github.io/scripts/make-appicon.sh.
 set -e
 cd "$(dirname "$0")/.."
-BG="#271614"
 MASTER="/tmp/spark-icon-1024.png"
-rsvg-convert -w 1024 -h 1024 icon.svg | magick - -background "$BG" -alpha remove -alpha off "$MASTER"
+sed 's/ rx="224"//' icon.svg | rsvg-convert -w 1024 -h 1024 | magick - -alpha off "$MASTER"
 sips -g pixelWidth -g pixelHeight -g hasAlpha "$MASTER" | grep -q 'hasAlpha: no'
 sips -g pixelWidth "$MASTER" | grep -q 'pixelWidth: 1024'
 
