@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Mac: the sidebar and the top-right sign-in button are gone. A bottom bar holds Feed, Create, and Profile and Settings.
+- Flint moved to flint.jaybulb.com. The old addresses still work.
+
 - iPhone and Mac: Build it on every idea, with the working app shown in an iPhone, iPad or Mac frame.
 - iPhone and Mac: nothing asks you to sign in on launch. Browse freely; voting and building ask for an account. The tour ends with Create account, sign in, or look around.
 - Mac: opening splash, and the vote arrows ask you to sign in instead of sitting greyed out.

@@ -20,19 +20,9 @@ struct ContentView: View {
     @Environment(AppState.self) private var appState
     // ponytail: `-profile` launch arg opens on Profile for screenshots
     @State private var selectedItem: SidebarItem = ProcessInfo.processInfo.arguments.contains("-profile") ? .profile : ProcessInfo.processInfo.arguments.contains("-brainstorm") ? .create : .feed
-    // ponytail: `-detailOnly` launch arg hides the sidebar for landing-page screenshots
-    @State private var columns: NavigationSplitViewVisibility = ProcessInfo.processInfo.arguments.contains("-detailOnly") ? .detailOnly : .all
-
     var body: some View {
         @Bindable var appState = appState
-        NavigationSplitView(columnVisibility: $columns) {
-            List(SidebarItem.allCases, selection: $selectedItem) { item in
-                Label(item.rawValue, systemImage: item.icon)
-                    .tag(item)
-            }
-            .navigationSplitViewColumnWidth(min: 160, ideal: 180, max: 220)
-            .listStyle(.sidebar)
-        } detail: {
+        NavigationStack {
             ZStack(alignment: .top) {
                 switch selectedItem {
                 case .feed:
@@ -49,22 +39,58 @@ struct ContentView: View {
                 }
             }
             .animation(.spring(duration: 0.3), value: appState.errorBanner != nil)
-            // The detail column had no minimum, so it was the pane that gave way
-            // when space ran short -- the sidebar kept its 160 and the content
-            // disappeared entirely.
-            .frame(minWidth: 640, minHeight: 480)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            BottomBar(selection: $selectedItem)
         }
         .sheet(isPresented: $appState.showAuth) {
             AuthSheet()
                 .environment(appState)
         }
         .onReceive(NotificationCenter.default.publisher(for: .navigateToCreate)) { _ in
-            if appState.isLoggedIn {
-                selectedItem = .create
-            } else {
-                appState.showAuth = true
+            selectedItem = appState.isLoggedIn ? .create : selectedItem
+            if !appState.isLoggedIn { appState.showAuth = true }
+        }
+    }
+}
+
+// MARK: - Bottom Bar
+
+/// Feed on the left, Create in the middle, Profile and settings on the right.
+struct BottomBar: View {
+    @Environment(AppState.self) private var appState
+    @Binding var selection: SidebarItem
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(SidebarItem.allCases) { item in
+                Button {
+                    if item == .create && !appState.isLoggedIn {
+                        appState.showAuth = true
+                    } else {
+                        selection = item
+                    }
+                } label: {
+                    VStack(spacing: 4) {
+                        Image(systemName: selection == item ? "\(item.icon).fill" : item.icon)
+                            .font(.title2)
+                        Text(item.rawValue).font(.caption)
+                    }
+                    .foregroundStyle(selection == item ? Color.sparkBlue : Color.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut(KeyEquivalent(Character("\(SidebarItem.allCases.firstIndex(of: item)! + 1)")), modifiers: .command)
+                .accessibilityAddTraits(selection == item ? .isSelected : [])
             }
         }
+        .frame(maxWidth: 480)
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity)
+        .background(.bar)
+        .overlay(alignment: .top) { Divider() }
     }
 }
 

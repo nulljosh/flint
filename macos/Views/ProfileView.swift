@@ -90,16 +90,17 @@ struct ProfileView: View {
                         .foregroundStyle(.secondary)
                     Text("Not signed in")
                         .font(.headline)
-                    Button("Sign In / Register") {
+                    Text("Free to browse. Sign in to vote, post and build.")
+                        .foregroundStyle(.secondary)
+                    Button("Sign in or create account") {
                         appState.showAuth = true
                     }
                     .buttonStyle(PrimaryButtonStyle())
-                    .tint(.sparkBlue)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .navigationTitle("Profile")
+        .navigationTitle("Profile and Settings")
         .task(id: "\(appState.user?.username ?? "")-\(appState.posts.count)") {
             guard let username = appState.user?.username else { serverPosts = nil; return }
             if let posts = try? await appState.api.fetchUserPosts(username: username) {

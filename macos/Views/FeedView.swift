@@ -36,8 +36,7 @@ struct FeedView: View {
                     }
                     .labelsHidden()
                     .pickerStyle(.segmented)
-                    .frame(width: 120)
-
+                    .frame(width: 160)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
@@ -108,22 +107,6 @@ struct FeedView: View {
                     Image(systemName: "arrow.clockwise")
                 }
                 .help("Refresh (Cmd-R)")
-            }
-            ToolbarItem(placement: .automatic) {
-                if appState.isLoggedIn {
-                    Button {
-                        appState.logout()
-                    } label: {
-                        Image(systemName: "person.fill.checkmark")
-                            .foregroundStyle(Color.sparkBlue)
-                    }
-                    .help("Signed in as \(appState.user?.username ?? "")")
-                } else {
-                    Button("Sign In") {
-                        appState.showAuth = true
-                    }
-                    .tint(.sparkBlue)
-                }
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .refreshFeed)) { _ in
