@@ -4,8 +4,7 @@
 .jn a.jn-brand{font-weight:700}.jn-brand img{border-radius:4px}
 .jn-end{margin-left:auto;display:flex;align-items:center;gap:16px}
 .jn a.jn-cta{min-height:24px;line-height:24px;padding:0 12px;border-radius:999px;background:var(--acc);color:var(--acc-ink,#fff);font-weight:600;font-size:13px}
-.jn time{font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:600px){.jn{gap:16px;padding:0 12px}.jn .jn-mid,.jn time{display:none}}
+@media (max-width:600px){.jn{gap:16px;padding:0 12px}.jn .jn-mid{display:none}}
 .jf-specs{max-width:720px;margin:0 auto;padding:96px 20px 72px;color:var(--fg)}
 .jf-specs h2{margin:0 0 32px;text-align:center;font-size:36px;line-height:44px;letter-spacing:-.02em;font-weight:600}
 .jf-specs dl{margin:0}.jf-specs dl>div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
@@ -25,6 +24,6 @@
 @media (min-width:1120px){.jf-bar{margin-inline:auto}}
 .jf-bar a,.jf-bar button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .jf-heart{color:var(--acc)}
-.jf-scene{position:relative;overflow:hidden;height:clamp(240px,30vw,440px);margin-top:8px;pointer-events:none}
+.jf-scene{position:relative;overflow:hidden;height:clamp(240px,30vw,440px);margin-top:8px;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .jf-scene canvas{position:absolute;inset:0;width:100%;height:100%}
 @media (max-width:700px){.jf-top{grid-template-columns:1fr;gap:24px;padding:0 24px 40px}.jf-top img{width:56px;height:56px}.jf-dir{grid-template-columns:1fr 1fr;padding:0 24px 40px}.jf-bar{margin:0 24px}}

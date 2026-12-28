@@ -9,6 +9,7 @@ struct BuildSection: View {
 
     @State private var html: String?
     @State private var picture: Image?
+    @State private var share: URL?
     @State private var building = false
     @State private var error: String?
     @State private var device = Device.iphone
@@ -29,6 +30,10 @@ struct BuildSection: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 DeviceFrame(device: device, html: html)
+                if let share {
+                    ShareLink("Share this app", item: share)
+                        .frame(maxWidth: .infinity)
+                }
             }
             if let error {
                 Text(error).font(.callout).foregroundStyle(.red)
@@ -60,7 +65,9 @@ struct BuildSection: View {
         // The picture is a nicety: if it fails, the build carries on without it.
         async let art: Void = drawPicture()
         do {
-            html = try await call("build").html
+            let made = try await call("build")
+            html = made.html
+            share = made.share.flatMap { URL(string: "https://flint.jaybulb.com/try?k=\($0)") }
         } catch {
             self.error = error.localizedDescription
         }
@@ -77,7 +84,7 @@ struct BuildSection: View {
         #endif
     }
 
-    private struct Reply: Decodable { var html: String?; var image: String?; var error: String? }
+    private struct Reply: Decodable { var html: String?; var image: String?; var share: String?; var error: String? }
     private struct Failed: LocalizedError { let errorDescription: String? }
 
     private func call(_ type: String) async throws -> Reply {

@@ -341,7 +341,25 @@ async function handleBuild(req, res) {
   // A page cut off at the token limit has no closing tag, and half a script does nothing.
   const page = text.match(PAGE);
   if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
-  return res.status(200).json({ html: page[0] });
+  return res.status(200).json({ html: page[0], share: await keepBuild(p.title, page[0]) });
+}
+
+// Only pages this server made are ever stored, so /try cannot be used to host someone's own.
+// A failed save costs the share link, never the build.
+async function keepBuild(title, html) {
+  const store = globalThis.__env && globalThis.__env.BUILDS;
+  if (!store) return null;
+  const key = require('node:crypto').randomBytes(9).toString('base64url');
+  try { await store.put(key, JSON.stringify({ title, html })); } catch (err) { console.error('[AI] Build not saved:', err.message); return null; }
+  return key;
+}
+
+async function handleApp(req, res) {
+  const key = String((req.query && req.query.k) || '');
+  const store = globalThis.__env && globalThis.__env.BUILDS;
+  const kept = store && /^[\w-]{12}$/.test(key) ? await store.get(key) : null;
+  if (!kept) return res.status(404).json({ error: 'That app is not here' });
+  return res.status(200).json(JSON.parse(kept));
 }
 
 // --- picture (one image for an idea, shown while its page is being built) ---
@@ -588,6 +606,7 @@ module.exports = async function handler(req, res) {
     const type = req.query && req.query.type;
     if (type === 'enrich') return await handleEnrich(req, res);
     if (type === 'build') return await handleBuild(req, res);
+    if (type === 'app') return await handleApp(req, res);
     if (type === 'picture') return await handlePicture(req, res);
     if (type === 'license') return await handleLicense(req, res);
     if (type === 'idea-base') return await handleIdeaBase(req, res);

@@ -36,16 +36,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { background: var(--bg); color: var(--fg); font: 17px/24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
-.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 120px 20px 0; }
-.hero h1 em { margin-inline: auto; }
-h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; }
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 48px; align-items: center; max-width: 1028px; margin: 0 auto; padding: 96px 20px 0; }
+h1 { font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -.04em; }
 h1 em { display: block; width: fit-content; font-style: normal; text-decoration: underline var(--acc) .09em; text-underline-offset: .14em; }
 .lead { max-width: 24em; margin-top: 24px; font-size: 19px; line-height: 28px; color: var(--sub); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--fg); color: var(--bg); }
 .btn.clear { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
 /* the product: the app itself, no device frame */
-.demo { max-width: 760px; height: min(760px, 80svh); margin: 48px auto 0; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
+.demo { width: 100%; height: min(560px, 70svh); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
+.jn-login { font-size: 13px; padding: 12px 8px; text-decoration: none; }
 .demo iframe { display: block; width: 100%; height: 100%; border: 0; }
 .sec { max-width: 1028px; margin: 0 auto; padding: 96px 20px 0; }
 .sec h2 { text-align: center; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -.03em; }
@@ -55,7 +55,7 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
 .tile.w3 { grid-column: span 3; }
 .tile h3 { font-size: 21px; line-height: 28px; }
 .tile p { margin-top: 8px; font-size: 15px; line-height: 20px; color: var(--sub); }
-@media (max-width: 900px) { .hero { padding-top: 96px; } .demo { margin: 32px 12px 0; height: 75svh; } .tile, .tile.w3 { grid-column: 1 / -1; } .sec { padding-top: 72px; } }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 88px; text-align: center; } .hero h1 em, .hero .lead { margin-inline: auto; } .hero .cta { justify-content: center; } .demo { height: 480px; } .tile, .tile.w3 { grid-column: 1 / -1; } .sec { padding-top: 72px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <link rel="stylesheet" href="/jf.css">
@@ -68,18 +68,18 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
   <a class="jn-mid" href="#how">How it works</a>
   <a class="jn-mid" href="#specs">Specs</a>
   <a class="jn-mid" href="https://apps.apple.com/app/id6785162492">App Store</a>
-  <a class="jn-mid" href="/app.html?auth=login">Log in</a>
-  <span class="jn-end"><a class="jn-cta" href="/app.html">Open the feed</a><time></time></span>
+  <span class="jn-end"><a class="jn-login" href="/app.html?auth=login">Log in</a><a class="jn-cta" href="/app.html?auth=register">Sign up</a></span>
 </nav>
 <main>
 <header class="hero">
+  <div class="copy">
   <h1>Ideas worth <em>building.</em></h1>
   <p class="lead">New ideas land every day. Vote, then build the one nobody has.</p>
   <div class="cta"><a class="btn" href="/app.html">Open the feed</a><a class="btn clear" href="https://apps.apple.com/app/id6785162492">App Store</a></div>
+  </div>
+  <!-- The product itself is part of the hero: the real feed, live. -->
+  <div class="demo" id="app"><iframe src="/app.html" title="The Flint app, live"></iframe></div>
 </header>
-
-<!-- The product itself is the hero: the real feed, live. -->
-<div class="demo" id="app"><iframe src="/app.html" title="The Flint app, live"></iframe></div>
 
 <section class="sec" id="how">
   <h2>From one line to a working app.</h2>

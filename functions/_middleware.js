@@ -1,6 +1,6 @@
 // The old names are no longer websites: they forward to flint.jaybulb.com.
 // /api stays put, because apps already installed call it on these hosts.
-const OLD = ['melete.jaybulb.com', 'thinkpond.jaybulb.com', 'hikko.jaybulb.com'];
+const OLD = ['sparkjar.pages.dev', 'melete.jaybulb.com', 'thinkpond.jaybulb.com', 'hikko.jaybulb.com'];
 
 // Old visitors have a service worker holding the old pages and icon. A redirected sw.js
 // would be ignored, so serve one that empties the cache, removes itself and reloads.

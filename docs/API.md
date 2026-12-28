@@ -137,6 +137,11 @@ Body: `{ "id": "..." }`. Writes the spec and the build plan for that idea. Accep
 
 Body: `{ "id": "..." }`. Writes a small working version of that idea as one web page. Returns `{ html }`. Nothing is saved. Show the page only in a sandboxed frame without `allow-same-origin`. Limited to 2 a minute per IP and 20 a day per account. Returns `422` if the model did not finish the page.
 
+`build` also returns `share`, a key for `https://flint.jaybulb.com/try?k=<share>` (null if the save failed).
+
+### `GET /api/ai?type=app&k=<share>`
+A saved build, `{ title, html }`. No auth.
+
 ### `POST /api/ai?type=picture`: auth
 
 Body: `{ "id": "..." }`. Draws one picture for that idea. Returns `{ image }`, a JPEG data URL. Nothing is saved. 4 a minute per IP.

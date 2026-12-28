@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Every built app is saved and has a share link that opens it without an account.
+- The footer scene answers touch. Log in and Sign up sit top right, and the live demo is part of the hero.
+
 - Top replaces Trending: ideas ranked by votes, with their place shown.
 - The yellow is a softer gold.
 
