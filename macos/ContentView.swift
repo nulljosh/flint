@@ -75,6 +75,9 @@ struct BottomBar: View {
                     VStack(spacing: 4) {
                         Image(systemName: selection == item ? "\(item.icon).fill" : item.icon)
                             .font(.title2)
+                            .foregroundStyle(selection == item ? Color.onAccent : Color.secondary)
+                            .frame(width: 56, height: 32)
+                            .background(selection == item ? Color.bulb : .clear, in: Capsule())
                         Text(item.rawValue).font(.caption)
                     }
                     .foregroundStyle(selection == item ? Color.sparkBlue : Color.secondary)
@@ -130,11 +133,11 @@ struct ErrorBanner: View {
 // MARK: - Color Extension
 
 extension Color {
-    // ponytail: old name kept, value is the ember accent (#b93c08 light, #ff9a4d dark)
+    // ponytail: old name kept. It tints text (black, or yellow in the dark); bulb is the yellow fill.
     static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1, green: 0.604, blue: 0.302, alpha: 1) : NSColor(srgbRed: 0.725, green: 0.235, blue: 0.031, alpha: 1)
+        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1, green: 0.863, blue: 0, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
     })
-    static let bulb = sparkBlue
+    static let bulb = Color(nsColor: NSColor(srgbRed: 1, green: 0.863, blue: 0, alpha: 1))
     static let paper = dynamic(light: (1, 1, 1), dark: (0, 0, 0))
     static let card = dynamic(light: (0.961, 0.961, 0.969), dark: (0.110, 0.110, 0.118))
     static let hairline = dynamic(light: (0.898, 0.898, 0.918), dark: (0.220, 0.220, 0.227))
@@ -145,9 +148,7 @@ extension Color {
             return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: 1)
         })
     }
-    static let onAccent = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 0.11, green: 0.10, blue: 0.09, alpha: 1) : .white
-    })
+    static let onAccent = Color(nsColor: NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1))
 
     init(hex: String) {
         let scanner = Scanner(string: hex)
@@ -161,7 +162,7 @@ extension Color {
     }
 }
 
-// The primary action everywhere: flat ember, same as iOS and the landing.
+// The primary action everywhere: flat yellow, black label.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 

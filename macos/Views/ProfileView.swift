@@ -19,12 +19,12 @@ struct ProfileView: View {
                     Section {
                         HStack(spacing: 14) {
                             Circle()
-                                .fill(Color.sparkBlue.opacity(0.15))
+                                .fill(Color.bulb)
                                 .frame(width: 44, height: 44)
                                 .overlay(
                                     Text(String(user.username.prefix(1)).uppercased())
                                         .font(.title3.bold())
-                                        .foregroundStyle(Color.sparkBlue)
+                                        .foregroundStyle(Color.onAccent)
                                 )
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(user.username)

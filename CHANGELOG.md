@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Flint is yellow: clrs.cc colours across the icon, website and apps, replacing the orange.
+- Built ideas are told they run in a sandbox (no downloads or device features) and to check their sums.
+
 - Mac: the sidebar and the top-right sign-in button are gone. A bottom bar holds Feed, Create, and Profile and Settings.
 - Flint moved to flint.jaybulb.com. The old addresses still work.
 

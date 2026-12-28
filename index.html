@@ -22,30 +22,30 @@
 <link rel="stylesheet" href="https://jaybulb.com/tokens.css">
 <style>
 /* The Joshua Tree layout on Flint's white paper (and the shared dark) */
-:root { --fg: var(--text); --sub: var(--text2); --line: var(--border); --acc: #b93c08; --acc-ink: #fff; --tile: #f5f5f7; --page: #fff; --vote: #b93c08; }
+:root { --fg: var(--text); --sub: var(--text2); --line: var(--border); --acc: #FFDC00; --acc-ink: #111111; --tile: #f5f5f7; --page: #fff; --vote: #FFDC00; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; } }
 :root[data-theme="light"] { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; }
 /* The shared tokens are warm paper; brand/BRAND.md is white or true black with cool greys. */
 :root, :root[data-theme] { --color-text: #1d1d1f; --color-secondary: rgba(29,29,31,.62); --color-soft: rgba(29,29,31,.72); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg: #000; --color-bg2: #1c1c1e; --color-hairline: #2c2c2e; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); } }
 :root[data-theme="dark"] { --color-bg: #000; --color-bg2: #1c1c1e; --color-hairline: #2c2c2e; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acc: #ff9a4d; --acc-ink: #1d0c02; --tile: #1c1c1e; --vote: #ff9a4d; } }
-:root[data-theme="dark"] { --acc: #ff9a4d; --acc-ink: #1d0c02; --tile: #1c1c1e; --vote: #ff9a4d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acc: #FFDC00; --acc-ink: #111111; --tile: #1c1c1e; --vote: #FFDC00; } }
+:root[data-theme="dark"] { --acc: #FFDC00; --acc-ink: #111111; --tile: #1c1c1e; --vote: #FFDC00; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { background: var(--bg); color: var(--fg); font: 17px/24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
-:focus-visible { outline: 4px solid color-mix(in srgb, var(--acc) 45%, transparent); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 .hero { position: relative; display: flex; align-items: center; min-height: min(100svh, 860px); margin: 56px 12px 12px; padding: 48px 6%; border-radius: 28px; background: #0b0907; color: #fff; overflow: hidden; }
 .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right top; }
 .copy { position: relative; max-width: 560px; }
 .hero picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,9,7,.9) 15%, rgba(11,9,7,.55) 38%, transparent 62%); }
-.hero h1 em { color: #ff9a4d; }
+.hero h1 em { color: #FFDC00; background: none; }
 .hero .lead { color: rgba(255,255,255,.8); }
 .hero .btn { background: #fff; color: #111; }
 .hero .btn.clear { background: rgba(11,9,7,.6); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; }
-h1 em { display: block; font-style: normal; color: var(--acc); }
+h1 em { display: block; width: fit-content; font-style: normal; background: linear-gradient(transparent 64%, var(--acc) 64% 92%, transparent 92%); }
 .lead { max-width: 24em; margin-top: 24px; font-size: 19px; line-height: 28px; color: var(--sub); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--fg); color: var(--bg); }

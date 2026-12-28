@@ -330,6 +330,8 @@ async function handleBuild(req, res) {
     `Idea: "${p.title}"\n${p.content}\n${p.enrichment_spec ? `Spec:\n${p.enrichment_spec}\n` : ''}\n` +
     `Keep it stupid simple: one screen, one job, and it must really work when tapped. Start with a little sample data.\n` +
     `One HTML file with its CSS and JavaScript inside. No libraries, links, images, network calls, form tags, pop-ups, cookies or localStorage; keep data in memory.\n` +
+    `It runs in a locked sandbox: it cannot download or open files, use the camera, location or clipboard, or show alerts. If the idea needs one, show the result on screen instead.\n` +
+    `Check the sums against the sample data: the first screen must show a sensible, correct result.\n` +
     `White background, cool greys, dark text, fits a phone. Plain English, no emojis, no em dashes.\n` +
     `Make it look like a finished iPhone app: system font, one big title, large buttons, rounded cards, one accent colour. It is shown at phone, tablet and laptop width.\n` +
     `Reply with ONLY the HTML, from <!doctype html> to </html>.`;

@@ -10,7 +10,7 @@ struct SplashView: View {
 
     var body: some View {
         ZStack {
-            Color(hex: "14181f").ignoresSafeArea()
+            Color(hex: "001f3f").ignoresSafeArea()
 
             VStack(spacing: 24) {
                 // The mark in two pieces on one 200 pt canvas: the stone settles,
@@ -23,8 +23,8 @@ struct SplashView: View {
                         .offset(y: stoneIn ? 0 : 12)
                     Image("SplashFire")
                         .resizable()
-                        .foregroundStyle(Color(hex: "ff8a2b"))
-                        .shadow(color: Color(hex: "ff8a2b").opacity(lit ? 0.7 : 0), radius: lit ? 18 : 0)
+                        .foregroundStyle(Color(hex: "ffdc00"))
+                        .shadow(color: Color(hex: "ffdc00").opacity(lit ? 0.7 : 0), radius: lit ? 18 : 0)
                         .scaleEffect(lit ? 1 : 0.96, anchor: .center)
                         .opacity(lit ? 1 : 0)
                 }

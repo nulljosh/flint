@@ -48,7 +48,7 @@ struct TutorialView: View {
             HStack(spacing: 6) {
                 ForEach(0...lastStep, id: \.self) { i in
                     Capsule()
-                        .fill(i <= step ? Color.sparkBlue : Color.hairline)
+                        .fill(i <= step ? Color.bulb : Color.hairline)
                         .frame(width: i == step ? 24 : 8, height: 8)
                 }
             }
@@ -81,7 +81,7 @@ struct TutorialView: View {
                     .foregroundStyle(Color.sparkBlue)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Color.sparkBlue.opacity(0.12), in: Capsule())
+                    .background(Color.bulb.opacity(0.25), in: Capsule())
                 Spacer()
                 Text("Flint")
                     .font(.caption)
@@ -112,13 +112,14 @@ struct TutorialView: View {
                 } label: {
                     Image(systemName: voted ? "arrow.up.circle.fill" : "arrow.up")
                         .font(voted ? .title3 : .body)
-                        .foregroundStyle(Color.sparkBlue)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(voted ? Color.onAccent : Color.sparkBlue, Color.bulb)
                         .contentTransition(.symbolEffect(.replace))
                         .frame(width: 44, height: 44)
                         .background {
                             if step == 1 && !voted {
                                 Circle()
-                                    .stroke(Color.sparkBlue.opacity(0.5), lineWidth: 2)
+                                    .stroke(Color.bulb, lineWidth: 2)
                                     .scaleEffect(pulse ? 1.15 : 0.85)
                             }
                         }
@@ -166,7 +167,7 @@ struct TutorialView: View {
                         .padding(.horizontal, 16)
                         .frame(height: 40)
                         .foregroundStyle(topic == t ? Color.onAccent : Color.sparkBlue)
-                        .background(topic == t ? Color.sparkBlue : Color.sparkBlue.opacity(0.12), in: Capsule())
+                        .background(topic == t ? Color.bulb : Color.bulb.opacity(0.25), in: Capsule())
                         .buttonStyle(.plain)
                 }
             }
@@ -197,7 +198,7 @@ struct TutorialView: View {
             .resizable()
             .scaledToFit()
             .frame(height: 160)
-            .foregroundStyle(Color.sparkBlue)
+            .foregroundStyle(Color.bulb)
     }
 
     private var caption: some View {

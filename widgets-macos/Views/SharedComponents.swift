@@ -4,10 +4,16 @@ import SwiftUI
 
 extension Color {
     /// Spark primary blue — matches the app's sparkBlue
-    static let sparkBlue = Color(red: 0/255, green: 113/255, blue: 227/255)
+#if os(macOS)
+    static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
+        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1, green: 0.863, blue: 0, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
+    })
+#else
+    static let sparkBlue = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 0.863, blue: 0, alpha: 1) : UIColor(white: 0.067, alpha: 1) })
+#endif
 
     /// Spark accent orange — for flame/hot indicators
-    static let sparkOrange = Color(red: 255/255, green: 149/255, blue: 0/255)
+    static let sparkOrange = Color(red: 255/255, green: 133/255, blue: 27/255)
 
     /// Spark green — for positive stats
     static let sparkGreen = Color(red: 48/255, green: 209/255, blue: 88/255)

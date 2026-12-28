@@ -27,13 +27,13 @@
         :root[data-theme="dark"] {
             --bg: #000000; --surface: #1c1c1e; --surface2: #2c2c2e; --surface3: #3a3a3c;
             --text: #f5f5f7; --text2: rgba(245,245,247,0.62); --text3: rgba(245,245,247,0.62); --text-secondary: rgba(245,245,247,0.62);
-            --border: #38383a; --accent: #ff9a4d; --link: #ff9a4d; --on-accent: #1d0c02;
+            --border: #38383a; --accent: #FFDC00; --link: #FFDC00; --on-accent: #111111;
             --modal-bg: rgba(0,0,0,0.75);
         }
         :root[data-theme="light"] {
             --bg: #ffffff; --surface: #f5f5f7; --surface2: #e9e9ec; --surface3: #dedee2;
             --text: #1d1d1f; --text2: rgba(29,29,31,0.62); --text3: rgba(29,29,31,0.62); --text-secondary: rgba(29,29,31,0.62);
-            --border: #e5e5ea; --accent: #b93c08; --link: #b93c08; --on-accent: #ffffff;
+            --border: #DDDDDD; --accent: #FFDC00; --link: #111111; --on-accent: #111111;
             --modal-bg: rgba(0,0,0,0.4);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -90,10 +90,10 @@
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .close { float: right; font-size: 30px; cursor: pointer; color: var(--text3); background: none; border: 0; padding: 0; line-height: 1; font-family: inherit; }
         .error { color: #ff453a; font-size: 14px; margin-bottom: 10px; }
-        .success { color: var(--accent); font-size: 14px; margin-bottom: 10px; }
+        .success { color: var(--link); font-size: 14px; margin-bottom: 10px; }
         footer { margin-top: 60px; padding: 30px 0 20px; border-top: 1px solid var(--border); color: var(--text3); font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         footer a { color: var(--text3); text-decoration: none; display: inline-block; padding: 12px 4px; }
-        footer a:hover { color: var(--accent); }
+        footer a:hover { color: var(--link); }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Notification bell */
@@ -106,7 +106,7 @@
         .notif-dropdown { display: none; position: absolute; top: 44px; right: 0; width: 320px; max-height: 400px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; z-index: 999; }
         .notif-dropdown.open { display: block; }
         .notif-dropdown-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
-        .notif-dropdown-header button { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 12px; }
+        .notif-dropdown-header button { background: none; border: none; color: var(--link); cursor: pointer; font-size: 12px; }
         .notif-item { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); cursor: pointer; transition: background 0.15s; }
         .notif-item:hover { background: var(--surface2); }
         .notif-item.unread { color: var(--text); font-weight: 500; }
@@ -173,12 +173,12 @@
             background: var(--surface2);
             border-color: var(--link, var(--accent));
         }
-        /* Selected chips match the landing's primary button: flat ember. */
+        /* Selected chips are flat yellow with black text. */
         .sort-btn.active {
             background: var(--accent);
             backdrop-filter: blur(10px);
             border-color: var(--accent);
-            color: var(--bg);
+            color: var(--on-accent);
         }
         /* Apple Liquid Glass -- post cards */
         .post {

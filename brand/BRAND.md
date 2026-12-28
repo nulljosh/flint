@@ -11,15 +11,18 @@ One bold flat white glyph on an accent gradient tile. No text, no outline, no em
 - Clear space equal to the width of the glyph's thickest stroke. Smallest size 16 px.
 
 ## Colour
+Ideas are yellow. Every value comes from [clrs.cc](https://clrs.cc), plus the system greys.
+
 | Role | Value |
 |---|---|
-| Accent | `#b93c08` light, `#ff9a4d` dark |
-| Icon gradient | `#3d4654` to `#12161d` |
-| Text | `#1d1d1f` light, `#f5f5f7` dark |
+| Accent (fills, icon, lit vote) | Yellow `#FFDC00`, always with Black `#111111` on it |
+| Text and links | `#111111` light; `#f5f5f7` text and Yellow links dark |
+| Icon gradient | Navy `#001F3F` to Black `#111111` |
+| Stone facet, hairlines | Silver `#DDDDDD` |
 | Background | `#ffffff` light, `#000000` dark |
 | Surface | `#f5f5f7` light, `#1c1c1e` dark |
 
-The accent is for actions, links and the icon. Never brown, beige, purple or teal.
+Yellow is never text on white: it cannot be read. Never red as the accent, never brown, beige, purple or teal.
 
 ## Type
 The system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Lato, "Helvetica Neue", Helvetica, Arial, sans-serif`. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18.

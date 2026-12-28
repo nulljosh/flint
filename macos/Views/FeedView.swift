@@ -71,6 +71,8 @@ struct FeedView: View {
                             .tag(post)
                     }
                     .listStyle(.inset(alternatesRowBackgrounds: true))
+                    // A yellow selection would put white text on yellow.
+                    .tint(.gray)
                     // Open on the top idea rather than an empty pane. Every Mac
                     // split-view app does this, and a third of the window reading
                     // "Select a post" is a poor first impression. Only fills an
@@ -175,7 +177,8 @@ struct VoteButton: View {
         } label: {
             Image(systemName: isMine ? "\(icon).circle.fill" : icon)
                 .font(isMine ? .body : .subheadline)
-                .foregroundStyle(appState.isLoggedIn ? Color.sparkBlue : Color.secondary)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.sparkBlue : Color.secondary, Color.bulb)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 20, height: 20)
         }

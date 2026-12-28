@@ -20,7 +20,6 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Two probe accounts from August: `probe1786367989`, `probe1786367990b`. Needs Joshua's yes before deleting.
 
 ## Toward 4.0
-- [ ] Watch icon: the sized icons in `watchos/` are still the old orange drop, not the lamp. Run `sh scripts/make-appicon.sh` on a Mac with `rsvg-convert` and ImageMagick, then commit the new PNGs.
 - [ ] Launch colour: the simulator shows a white launch frame before the laurel splash although `UILaunchScreen` names `LaunchBackground` and the asset compiles. Check on a phone before 3.2 ships.
 - [ ] Store listing: check that the live icon and screenshots show the lamp and the Melete name. The name is settled: Melete in the app, Melete Ideas in the store from the next version (Apple refused plain "Melete"; the live listing still says Thinkpond).
 

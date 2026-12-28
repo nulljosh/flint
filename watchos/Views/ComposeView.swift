@@ -82,6 +82,7 @@ struct ComposeView: View {
                         }
                     }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(.black)
                     .tint(Color.sparkBlue)
                     .foregroundStyle(Color(red: 0.11, green: 0.10, blue: 0.09))
                     .disabled(!canPost)

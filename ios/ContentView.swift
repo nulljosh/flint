@@ -197,7 +197,8 @@ struct VoteButton: View {
             // No spinner: the vote shows at once and the server agrees or it reverts.
             Image(systemName: isMine ? "\(icon).circle.fill" : icon)
                 .font(isMine ? .body : .subheadline)
-                .foregroundStyle(appState.isLoggedIn ? Color.sparkBlue : Color.secondary)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.sparkBlue : Color.secondary, Color.bulb)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
@@ -343,12 +344,12 @@ struct ProfileView: View {
                     Section {
                         HStack(spacing: 14) {
                             Circle()
-                                .fill(Color.sparkBlue.opacity(colorScheme == .dark ? 0.25 : 0.15))
+                                .fill(Color.bulb)
                                 .frame(width: 60, height: 60)
                                 .overlay(
                                     Text(String(user.username.prefix(1)).uppercased())
                                         .font(.title2.bold())
-                                        .foregroundStyle(Color.sparkBlue)
+                                        .foregroundStyle(Color.onAccent)
                                 )
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(user.username)
@@ -681,7 +682,7 @@ struct SettingsSection: View {
 
 // MARK: - Icons and motion
 
-// The primary action everywhere: flat ember, white label (ink in dark), same as the landing.
+// The primary action everywhere: flat yellow, black label.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -697,7 +698,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     }
 }
 
-// An ember that breathes while the feed loads.
+// A spark that breathes while the feed loads.
 struct FireflyLoader: View {
     let label: String
     @Environment(\.accessibilityReduceMotion) private var still
@@ -724,14 +725,14 @@ struct FireflyLoader: View {
 
 extension Color {
     // House palette, same values as heyitsmejosh.com/tokens.css (Orchard).
-    // ponytail: sparkBlue keeps its old name, it is the clay accent now.
-    static let sparkBlue = Color(light: "b93c08", dark: "ff9a4d")
+    // ponytail: sparkBlue keeps its old name. It tints text (black, or yellow in the dark); bulb is the yellow fill.
+    static let sparkBlue = Color(light: "111111", dark: "ffdc00")
     static let paper = Color(light: "ffffff", dark: "000000")
     static let card = Color(light: "f5f5f7", dark: "1c1c1e")
     static let hairline = Color(light: "e5e5ea", dark: "38383a")
     static let paper2 = Color(light: "e9e9ec", dark: "2c2c2e")
-    static let bulb = sparkBlue
-    static let onAccent = Color(light: "ffffff", dark: "1d0c02")
+    static let bulb = Color(light: "ffdc00", dark: "ffdc00")
+    static let onAccent = Color(light: "111111", dark: "111111")
     static let bulbDeep = sparkBlue
 
     init(light: String, dark: String) {

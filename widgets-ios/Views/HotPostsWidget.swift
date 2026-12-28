@@ -174,5 +174,11 @@ struct HotPostsWidgetView: View {
 }
 
 extension Color {
-    static let sparkBlue = Color(red: 185/255, green: 60/255, blue: 8/255) // ember #b93c08
+#if os(macOS)
+    static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
+        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1, green: 0.863, blue: 0, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
+    })
+#else
+    static let sparkBlue = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 0.863, blue: 0, alpha: 1) : UIColor(white: 0.067, alpha: 1) })
+#endif
 }
