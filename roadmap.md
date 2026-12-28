@@ -1,4 +1,4 @@
-# Melete roadmap
+# Flint roadmap
 
 > Priority tier 1 (2026-10-17): live blocker, work first. Order: live blockers, ship pushes, active features, portfolio, exploratory. See ~/Documents/Code/LOOP-HANDOFF.md.
 
@@ -21,7 +21,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 
 ## Toward 4.0
 - [ ] Launch colour: the simulator shows a white launch frame before the laurel splash although `UILaunchScreen` names `LaunchBackground` and the asset compiles. Check on a phone before 3.2 ships.
-- [ ] Store listing: check that the live icon and screenshots show the lamp and the Melete name. The name is settled: Melete in the app, Melete Ideas in the store from the next version (Apple refused plain "Melete"; the live listing still says Thinkpond).
+- [ ] Store listing: check that the live icon and screenshots show the Flint icon and name. The name is settled: Flint in the app, Flint Ideas in the store from the next version (the live listing still says Thinkpond).
 
 
 ## Ingested 2026-10-26
@@ -37,7 +37,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Turn on five simple ideas a day. The code is in; deploy the cron with `npx wrangler deploy --config worker/wrangler.jsonc`.
 
 ## Ingested 2026-11-18
-- [ ] Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea and brainstorms learn from the board's votes; a model of our own is still open). Macheon is not in this repo. The hourly cron is live (status 2026-12-23). The app is ready for our own model: once one is on Workers AI, put its name in `SPARK_AI_MODEL` in `wrangler.toml` (for a fine-tune, the base model there and the adapter in `SPARK_AI_LORA`) and deploy. Still open: making that model (its own project), and the name and icon (the owner's call; the store still says Thinkpond until the listing changes).
+- [ ] Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea and brainstorms learn from the board's votes; a model of our own is still open). Macheon is not in this repo. The hourly cron is live (status 2026-12-23). The app is ready for our own model: once one is on Workers AI, put its name in `SPARK_AI_MODEL` in `wrangler.toml` (for a fine-tune, the base model there and the adapter in `SPARK_AI_LORA`) and deploy. Still open: making that model (its own project). The name (Flint) and icon are chosen; the store still says Thinkpond until the next version goes out.
 
 ## Ingested 2026-11-29
 
