@@ -6,7 +6,7 @@ Drop an idea in. Watch it ripple.
 
 A feed of ideas that people post, vote on and argue about. New ones show up on their own every day, with a build spec and a plan already written.
 
-**[melete.jaybulb.com →](https://melete.jaybulb.com)**
+**[flint.jaybulb.com →](https://flint.jaybulb.com)**
 
 ## Features
 
