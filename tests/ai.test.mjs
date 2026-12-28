@@ -288,6 +288,21 @@ describe('a model of our own', () => {
     expect(await enrich()).toBe(200);
     expect(used).toEqual([OWN, STOCK]);
   });
+  it('sends our fine-tune to our model only, never to the stock one', async () => {
+    const realLora = process.env.SPARK_AI_LORA;
+    const sent = [];
+    globalThis.__env = { AI: { run: async (model, input) => {
+      sent.push([model, input.lora]);
+      return { response: model === OWN ? '' : '{"spec": "- One button", "plan": "1. Ship it"}' };
+    } } };
+    process.env.SPARK_AI_LORA = 'melete-ideas';
+    try {
+      expect(await enrich()).toBe(200);
+    } finally {
+      if (realLora === undefined) delete process.env.SPARK_AI_LORA; else process.env.SPARK_AI_LORA = realLora;
+    }
+    expect(sent).toEqual([[OWN, 'melete-ideas'], [STOCK, undefined]]);
+  });
 });
 
 describe('daily seeds from the X bookmarks', () => {

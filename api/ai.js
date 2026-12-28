@@ -16,11 +16,12 @@ const GEMMA_MODEL = '@cf/openai/gpt-oss-120b';
 
 // SPARK_AI_MODEL names a model of our own on Workers AI. It goes first when set, and
 // the stock model answers if it fails or its answer cannot be used, so trying one cannot stop the feed.
+// SPARK_AI_LORA adds our own fine-tune (a LoRA adapter on the Cloudflare account) on top of it.
 async function callGemma(prompt, maxTokens = 1200, temperature = 0.9, usable = Boolean) {
   const own = process.env.SPARK_AI_MODEL;
   if (own) {
     try {
-      const text = await runModel(own, prompt, maxTokens, temperature);
+      const text = await runModel(own, prompt, maxTokens, temperature, process.env.SPARK_AI_LORA);
       if (usable(text)) return text;
       console.error('[AI] Own model gave nothing usable, using the stock one');
     } catch (err) { console.error('[AI] Own model failed, using the stock one:', err.message); }
@@ -28,13 +29,14 @@ async function callGemma(prompt, maxTokens = 1200, temperature = 0.9, usable = B
   return runModel(GEMMA_MODEL, prompt, maxTokens, temperature);
 }
 
-async function runModel(model, prompt, maxTokens, temperature) {
+async function runModel(model, prompt, maxTokens, temperature, lora) {
   const ai = globalThis.__env && globalThis.__env.AI;
   if (!ai) throw new Error('AI binding unavailable');
   const out = await ai.run(model, {
     messages: [{ role: 'user', content: prompt }],
     temperature,
-    max_tokens: maxTokens
+    max_tokens: maxTokens,
+    ...(lora && { lora })
   });
   const msg = out && out.choices && out.choices[0] && out.choices[0].message;
   const raw = (out && out.response) || (msg && msg.content) || (msg && msg.reasoning) || '';
