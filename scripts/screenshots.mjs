@@ -58,7 +58,7 @@ async function shoot(browser, origin, theme) {
     });
     // Seeded before any page script runs, so the very first paint is the right
     // theme -- otherwise the capture can catch the default-dark flash.
-    await context.addInitScript(t => localStorage.setItem('spark_theme', t), theme);
+    await context.addInitScript(t => { localStorage.setItem('spark_theme', t); localStorage.setItem('spark_whats_new_seen', '3.4'); }, theme);
 
     const page = await context.newPage();
     // No API server here, so /api/posts fails and app.html falls back to its
