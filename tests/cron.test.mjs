@@ -41,6 +41,17 @@ describe('daily idea cron', () => {
     expect(calls()).toEqual([['enrich', 'post-2']]);
   });
 
+  it('shortens a wordy AI idea in those hours, never one a person wrote', async () => {
+    const long = 'word '.repeat(40);
+    site([
+      { id: 'post-1', enriched: true, author: { username: 'josh' }, content: long },
+      { id: 'post-2', enriched: true, author: { username: 'gemma' }, content: long },
+      { id: 'post-3', enriched: true, author: { username: 'gemma' }, content: 'Short one.' }
+    ]);
+    await tick('2026-12-18T03:00:00Z');
+    expect(calls()).toEqual([['rewrite', 'post-2']]);
+  });
+
   it('still writes the daily idea at 09:00', async () => {
     site([{ id: 'post-2', enriched: false }], Response.json({ post: { id: 'post-3' } }, { status: 201 }));
     await tick('2026-12-18T09:00:00Z');

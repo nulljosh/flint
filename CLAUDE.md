@@ -73,6 +73,8 @@ is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog mo
 - `POST /api/ai?type=build` with `{id}` writes a one-page working app. For the cron it also saves the link on the post.
 - All three accept `Authorization: Bearer $SPARK_DAEMON_SECRET`; enrich and build also accept a
   signed-in user token.
+- `POST /api/ai?type=rewrite` with `{id}` (daemon only) shortens a `gemma` idea over 35 words. The cron does one
+  in each hour that writes no new idea. The old text stays in the `BUILDS` store under `was:<id>`.
 
 Cloudflare Pages cannot hold a cron trigger, so the schedule lives in a sidecar Worker (`worker/`) that does nothing but call
 those three endpoints. It runs every hour: one new idea at 09:00, 12:00, 15:00, 18:00
