@@ -731,6 +731,8 @@
             const box = document.getElementById('build-' + id);
             const d = DEVICES[key];
             const holder = box.querySelector('.build-frame');
+            // A closed card has no width to measure; toggleComments draws the preview when it opens.
+            if (!holder || !holder.clientWidth) return;
             const device = document.createElement('div');
             device.className = 'device device-' + key;
             device.style.setProperty('--device-w', Math.min(d.frame, holder.clientWidth) + 'px');
@@ -1016,7 +1018,11 @@
             if (!section) return;
             const isOpen = section.classList.toggle('open');
             section.closest('.idea').classList.toggle('open', isOpen);
-            if (isOpen) { loadComments(postId); loadPriorArt(postId); }
+            if (isOpen) {
+                loadComments(postId); loadPriorArt(postId);
+                const frame = section.querySelector('.build-frame');
+                if (frame && !frame.firstChild) showDevice(postId, window.innerWidth < 640 ? 'iphone' : 'mac');
+            }
         }
 
         async function loadComments(postId) {
@@ -1247,7 +1253,8 @@
         updateAuthUI();
         load();
         // The refresh redraws the feed, so it waits while an idea is open: it would wipe a half-typed comment or a built page.
-        setInterval(() => { if (!document.querySelector('.comments-section.open')) load(); }, 30000);
+        // Closing the card must not lose it either, so a build in progress or a built page also holds the refresh.
+        setInterval(() => { if (!document.querySelector('.comments-section.open, .build-frame, [data-busy]')) load(); }, 30000);
 
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js');
