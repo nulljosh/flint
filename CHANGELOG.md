@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Each of the five scheduled ideas a day is now built into a small working app too. On the web its card has a Try the app link, no account needed.
 - Every built app is saved and has a share link that opens it without an account.
 - Mac: Create and Brainstorm are one simple column instead of a settings form.
 - The footer scene answers touch. Log in and Sign up sit top right, and the live demo is part of the hero.

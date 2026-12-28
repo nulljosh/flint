@@ -135,7 +135,7 @@ Body: `{ "id": "..." }`. Writes the spec and the build plan for that idea. Accep
 
 ### `POST /api/ai?type=build`: auth
 
-Body: `{ "id": "..." }`. Writes a small working version of that idea as one web page. Returns `{ html }`. Nothing is saved. Show the page only in a sandboxed frame without `allow-same-origin`. Limited to 2 a minute per IP and 20 a day per account. Returns `422` if the model did not finish the page.
+Body: `{ "id": "..." }`. Writes a small working version of that idea as one web page. Returns `{ html }`. Also accepts the daemon bearer token, which skips the limits and saves the share link as the idea's `linked_repo` if it has none. Show the page only in a sandboxed frame without `allow-same-origin`. Limited to 2 a minute per IP and 20 a day per account. Returns `422` if the model did not finish the page.
 
 `build` also returns `share`, a key for `https://flint.jaybulb.com/try?k=<share>` (null if the save failed).
 

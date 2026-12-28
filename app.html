@@ -596,10 +596,13 @@
 
         function renderIdea(p) {
             const commentCount = (window.commentCounts && window.commentCounts[p.id]) || 0;
+            // Set when the schedule already built this idea. Only the key is used, so the link stays on this site.
+            const built = /\/try\?k=([\w-]{12})$/.exec(p.linkedRepo || '');
             return `
                 <div class="idea" onclick="toggleComments('${p.id}', event)">
                     <h2>${escapeHtml(p.title)}</h2>
                     <p>${escapeHtml(p.content)}</p>
+                    ${built ? `<a href="/try?k=${built[1]}" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;color:var(--link)">Try the app</a>` : ''}
                     <div class="votes">
                         <button class="vote-btn" onclick="vote('${p.id}','up'); event.stopPropagation();" ${!isLoggedIn() ? 'disabled' : ''}>&#9650;</button>
                         <span style="font-weight:600">${p.score || 0}</span>
