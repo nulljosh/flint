@@ -6,6 +6,6 @@ Description: Flint is a minimal idea forum. Post an idea, vote on the ones you l
 
 Category: Productivity / Social
 
-Links: https://melete.jaybulb.com · https://apps.apple.com/app/id6785162492 · https://github.com/nulljosh/flint
+Links: https://flint.jaybulb.com · https://apps.apple.com/app/id6785162492 · https://github.com/nulljosh/flint
 
 Submit to: AlternativeTo, Indie Hackers products, Uneed, SaaSHub. Skip BetaList, macOS is already live. Skip dev.to, the AI-generation feature is a nice-to-have, not a novel technical mechanism.

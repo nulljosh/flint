@@ -8,4 +8,4 @@ macOS and iOS are both live on the App Store. Free, with Flint Pro ($1.99 a mont
 
 Would take feedback on the sign-in flow.
 
-https://melete.jaybulb.com
+https://flint.jaybulb.com

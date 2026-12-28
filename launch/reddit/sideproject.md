@@ -8,4 +8,4 @@ Plain JS, no build step, Cloudflare Pages and D1. Web, iOS, macOS, watchOS, live
 
 Free, with Flint Pro ($1.99 a month or $14.99 a year, 3 days free) on the web for extras. Would love feedback on what's missing.
 
-https://melete.jaybulb.com
+https://flint.jaybulb.com
