@@ -135,7 +135,7 @@ extension Color {
     }
 }
 
-// The primary action everywhere: flat lily-pad green, same as iOS and the landing.
+// The primary action everywhere: flat ember, same as iOS and the landing.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 

@@ -677,7 +677,7 @@ struct SettingsSection: View {
 
 // MARK: - Icons and motion
 
-// The primary action everywhere: flat lily-pad green, white label (ink in dark), same as the landing.
+// The primary action everywhere: flat ember, white label (ink in dark), same as the landing.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 

@@ -3,7 +3,7 @@
 ## Rules
 - macOS 14+, SwiftUI, @Observable
 - Sidebar navigation: Feed, Create, Profile
-- Accent: laurel green #4d7c45 (#8fc286 dark), same palette as iOS
+- Accent: ember #b93c08 (#ff9a4d dark), same palette as iOS
 - No emojis
 - Keyboard shortcuts: Cmd-N (new post), Cmd-R (refresh), Cmd-Return (submit post)
 - Error banner system for auth and API failures
