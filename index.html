@@ -36,30 +36,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { background: var(--bg); color: var(--fg); font: 17px/24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
-.hero { position: relative; display: flex; align-items: center; min-height: min(100svh, 860px); margin: 56px 12px 12px; padding: 48px 6%; border-radius: 28px; background: #0b0907; color: #fff; overflow: hidden; }
-.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right top; }
-.copy { position: relative; max-width: 560px; }
-.hero picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,9,7,.9) 15%, rgba(11,9,7,.55) 38%, transparent 62%); }
-.hero h1 em { color: #FFDC00; background: none; }
-.hero .lead { color: rgba(255,255,255,.8); }
-.hero .btn { background: #fff; color: #111; }
-.hero .btn.clear { background: rgba(11,9,7,.6); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 120px 20px 0; }
+.hero h1 em { margin-inline: auto; }
 h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; }
 h1 em { display: block; width: fit-content; font-style: normal; background: linear-gradient(transparent 64%, var(--acc) 64% 92%, transparent 92%); }
 .lead { max-width: 24em; margin-top: 24px; font-size: 19px; line-height: 28px; color: var(--sub); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--fg); color: var(--bg); }
 .btn.clear { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
-/* the product: today's real ideas, votes ticking */
-.feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 48px; text-align: left; }
-.ic { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-content: start; padding: 20px; border-radius: 20px; background: var(--bg); border: 1px solid var(--line); transition: opacity .6s ease; }
-.ic.out { opacity: 0; }
-.ic small { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); }
-.ic h3 { grid-column: 1; margin: 4px 0; font-size: 17px; line-height: 24px; }
-.ic p { grid-column: 1; font-size: 15px; line-height: 20px; color: var(--sub); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ic b { grid-column: 2; grid-row: 1 / 4; align-self: start; min-width: 48px; padding: 4px 0 8px; border-radius: 12px; border: 1px solid var(--line); text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; transition: background-color .35s, color .35s; }
-.ic b::before { content: "\25B2"; display: block; font-size: 9px; line-height: 16px; }
-.ic b.up { background: var(--vote); border-color: var(--vote); color: var(--acc-ink); }
+/* the product: the app itself, no device frame */
+.demo { max-width: 760px; height: min(760px, 80svh); margin: 48px auto 0; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
+.demo iframe { display: block; width: 100%; height: 100%; border: 0; }
 .sec { max-width: 1028px; margin: 0 auto; padding: 96px 20px 0; }
 .sec h2 { text-align: center; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -.03em; }
 .sec > p { max-width: 32em; margin: 16px auto 0; text-align: center; font-size: 19px; line-height: 28px; color: var(--sub); }
@@ -68,8 +55,7 @@ h1 em { display: block; width: fit-content; font-style: normal; background: line
 .tile.w3 { grid-column: span 3; }
 .tile h3 { font-size: 21px; line-height: 28px; }
 .tile p { margin-top: 8px; font-size: 15px; line-height: 20px; color: var(--sub); }
-.phone { display: block; width: min(280px, 100%); height: auto; margin: 48px auto 0; border-radius: 36px; box-shadow: 0 0 0 8px #1d1d1f, 0 0 0 9px var(--line); }
-@media (max-width: 900px) { .hero { align-items: flex-end; min-height: max(100svh - 68px, 640px); padding: 32px 20px; } .art { object-position: center top; } .hero picture::after { background: linear-gradient(0deg, #0b0907 34%, transparent 58%); } .tile, .tile.w3 { grid-column: 1 / -1; } .sec { padding-top: 72px; } }
+@media (max-width: 900px) { .hero { padding-top: 96px; } .demo { margin: 32px 12px 0; height: 75svh; } .tile, .tile.w3 { grid-column: 1 / -1; } .sec { padding-top: 72px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <link rel="stylesheet" href="/jf.css">
@@ -78,7 +64,7 @@ h1 em { display: block; width: fit-content; font-style: normal; background: line
 <body id="top">
 <nav class="jn" aria-label="Flint">
   <a class="jn-brand" href="#top"><img src="/icon.svg" alt="" width="18" height="18">Flint</a>
-  <a class="jn-mid" href="#ideas">Ideas</a>
+  <a class="jn-mid" href="#app">Ideas</a>
   <a class="jn-mid" href="#how">How it works</a>
   <a class="jn-mid" href="#specs">Specs</a>
   <a class="jn-mid" href="https://apps.apple.com/app/id6785162492">App Store</a>
@@ -87,22 +73,13 @@ h1 em { display: block; width: fit-content; font-style: normal; background: line
 </nav>
 <main>
 <header class="hero">
-  <picture>
-    <source media="(max-width: 900px)" srcset="/lamplight-phone.webp">
-    <img class="art" src="/lamplight.webp" alt="Faces lit by one lamp in a dark room, from Joseph Wright of Derby's A Philosopher Lecturing on the Orrery, 1766" width="3000" height="1500">
-  </picture>
-  <div class="copy">
-    <h1>Ideas worth <em>building.</em></h1>
-    <p class="lead">New ideas land every day. Vote, then build the one nobody has.</p>
-    <div class="cta"><a class="btn" href="/app.html">Open the feed</a><a class="btn clear" href="https://apps.apple.com/app/id6785162492">App Store</a></div>
-  </div>
+  <h1>Ideas worth <em>building.</em></h1>
+  <p class="lead">New ideas land every day. Vote, then build the one nobody has.</p>
+  <div class="cta"><a class="btn" href="/app.html">Open the feed</a><a class="btn clear" href="https://apps.apple.com/app/id6785162492">App Store</a></div>
 </header>
 
-<section class="sec" id="ideas">
-  <h2>On the board now.</h2>
-  <p>Real ideas from the feed, with their votes.</p>
-  <div class="feed" id="feed" aria-label="Ideas on the board right now"></div>
-</section>
+<!-- The product itself is the hero: the real feed, live. -->
+<div class="demo" id="app"><iframe src="/app.html" title="The Flint app, live"></iframe></div>
 
 <section class="sec" id="how">
   <h2>From one line to a working app.</h2>
@@ -114,12 +91,6 @@ h1 em { display: block; width: fit-content; font-style: normal; background: line
     <article class="tile"><h3>See it on a device.</h3><p>Try it inside an iPhone, iPad or Mac frame, right in the feed.</p></article>
     <article class="tile"><h3>The competition.</h3><p>See what is already on the App Store before you start.</p></article>
   </div>
-</section>
-
-<section class="sec">
-  <h2>In your pocket.</h2>
-  <p>The same feed on the web, iPhone and Mac.</p>
-  <img class="phone" data-shot-light="/screenshots/spark-feed-light.png" data-shot-dark="/screenshots/spark-feed-dark.png" src="/screenshots/spark-feed-light.png" alt="The Flint feed on a phone" width="1170" height="2532" loading="lazy">
 </section>
 
 <section class="jf-specs" id="specs">
@@ -145,33 +116,6 @@ h1 em { display: block; width: fit-content; font-style: normal; background: line
 </footer>
 <script>
 (function () {
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FALLBACK = [
-    { title: 'Inspection-ready photo log for HVAC jobs', content: 'Techs snap dozens of photos per install and lose them in the camera roll. Tag each one to the job and export one PDF for the inspector.', category: 'tech', score: 4 },
-    { title: 'Recycling guide for local bins', content: 'Tells you what goes in each bin for your address, and updates when the rules change.', category: 'sustainability', score: 2 },
-    { title: 'Branded auth emails from one worker', content: 'Each app sends its confirm and reset emails in its own colours and voice.', category: 'tech', score: 3 }];
-  function fill(card, p) {
-    var sm = document.createElement('small'), b = document.createElement('b'), h = document.createElement('h3'), t = document.createElement('p');
-    sm.textContent = p.category || 'Idea'; b.textContent = p.score || 0; h.textContent = p.title;
-    t.textContent = String(p.content || '').split('\n\nSparked by')[0];
-    card.replaceChildren(sm, b, h, t); card._score = p.score || 0;
-  }
-  // Today's real feed, votes ticking up. Decoration only.
-  function start(posts) {
-    posts = posts.filter(function (p) { return p && p.title; }); if (!posts.length) posts = FALLBACK;
-    var feed = document.getElementById('feed'), cards = [], next = 0;
-    for (var i = 0; i < Math.min(3, posts.length); i++) { var c = document.createElement('div'); c.className = 'ic'; fill(c, posts[next++ % posts.length]); feed.appendChild(c); cards.push(c); }
-    if (still) return;
-    setInterval(function () {
-      var c = cards[Math.floor(Math.random() * cards.length)], b = c.querySelector('b');
-      c._score++; b.textContent = c._score; b.classList.add('up'); setTimeout(function () { b.classList.remove('up'); }, 1200);
-    }, 1500);
-    setInterval(function () {
-      var c = cards[Math.floor(Math.random() * cards.length)];
-      c.classList.add('out'); setTimeout(function () { fill(c, posts[next++ % posts.length]); c.classList.remove('out'); }, 650);
-    }, 4000);
-  }
-  fetch('/api/posts?limit=30').then(function (r) { return r.json(); }).then(function (d) { start(d.posts || []); }).catch(function () { start(FALLBACK); });
   fetch('/package.json').then(function (r) { return r.json(); }).then(function (p) { if (p.version) document.getElementById('ver').textContent = 'v' + p.version; }).catch(function () {});
 })();
 </script>

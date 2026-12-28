@@ -14,7 +14,7 @@ mkdir -p dist
 # Static pages and assets.
 cp -- *.html dist/
 cp -- *.svg dist/
-cp -- apple-touch-icon.png icon-192.png favicon-32.png *.webp dist/
+cp -- apple-touch-icon.png icon-192.png favicon-32.png dist/
 [ -f og.png ] && cp og.png dist/
 # The landing reads its version from package.json.
 cp package.json dist/

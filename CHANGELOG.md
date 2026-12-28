@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The landing page shows the real, working app under the headline instead of a painting.
+
 - Flint is yellow: clrs.cc colours across the icon, website and apps, replacing the orange.
 - Built ideas are told they run in a sandbox (no downloads or device features) and to check their sums.
 

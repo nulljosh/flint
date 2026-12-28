@@ -50,7 +50,7 @@ npm i --no-save playwright && node scripts/screenshots.mjs
 
 ## Key Files
 
-- index.html (landing page in the Joshua Tree layout, `jf.css` and `jf.js`; the hero painting is `lamplight.webp`, public domain Joseph Wright of Derby)
+- index.html (landing page in the Joshua Tree layout, `jf.css` and `jf.js`; the hero is the real app in an iframe, no device frame)
 - theme.js (shared light/dark control for every page -- see Theme below)
 - api/posts.js (GET/POST posts, seed data fallback)
 - api/ai.js (?type=generate|enrich|build|idea-base|notes|rfs -- all the AI paths, server-side)
