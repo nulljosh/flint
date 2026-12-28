@@ -306,6 +306,58 @@ async function handleEnrich(req, res) {
   return res.status(405).json({ error: 'Method not allowed' });
 }
 
+// --- rewrite (cron: shorten one older wordy AI idea) ---
+
+// The "Sparked by" credit is kept as it is and does not count towards the length.
+const CREDIT = /\n\nSparked by \S+\s*$/;
+const wordCount = t => String(t).replace(CREDIT, '').split(/\s+/).filter(Boolean).length;
+// Short enough that the worker (over 35 words) never picks the same post again.
+const hasRewrite = text => hasIdea(text) && wordCount(parseJsonish(text).content) <= 30 && !/\u2014|\p{Extended_Pictographic}/u.test(text);
+
+async function handleRewrite(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  // Daemon only: this writes over a post.
+  if (!process.env.SPARK_DAEMON_SECRET || req.headers.authorization !== 'Bearer ' + process.env.SPARK_DAEMON_SECRET) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  const { id } = req.body || {};
+  if (!id) return res.status(400).json({ error: 'id required' });
+
+  const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content,author_username,author_user_id`);
+  if (!Array.isArray(rows) || !rows.length) return res.status(404).json({ error: 'Post not found' });
+  const p = rows[0];
+  // Never touch what a person wrote.
+  if (p.author_username !== 'gemma' || p.author_user_id !== 'system' || wordCount(p.content) <= 35) {
+    return res.status(409).json({ error: 'Not a wordy AI idea' });
+  }
+  const store = globalThis.__env && globalThis.__env.BUILDS;
+  if (!store) return res.status(503).json({ error: 'Nowhere to keep the old text' });
+
+  const text = await callGemma(
+    `Rewrite this app idea. Keep the same idea, do not invent a new one.\n` +
+    `Title: "${p.title}"\n${String(p.content).replace(CREDIT, '')}\n\n` +
+    `Write it so a ten-year-old gets it in one read. Short everyday words. No jargon, no hype, no emojis, no em dashes.\n` +
+    `Title: 2 to 4 words, says what it does, no colon.\n` +
+    `Content: two short sentences, under 25 words total. First: what is annoying. Second: what you do, and what you get.\n` +
+    `Reply with ONLY JSON: {"title": "...", "content": "..."}`,
+    1000, 0.4, hasRewrite
+  );
+  if (!hasRewrite(text)) return res.status(422).json({ error: 'No usable rewrite' });
+  const idea = parseJsonish(text);
+
+  // The old words are kept first, so a bad rewrite can be put back.
+  await store.put('was:' + id, JSON.stringify({ title: p.title, content: p.content }));
+  await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: {
+      title: String(idea.title).slice(0, 200),
+      content: String(idea.content).slice(0, 1800) + (String(p.content).match(CREDIT) || [''])[0]
+    },
+    useServiceRole: true
+  });
+  return res.status(200).json({ ok: true });
+}
+
 // --- build (write a one-page working version of an idea) ---
 
 // Nothing is stored: the page goes back to the person who asked. It is model output built from text
@@ -613,7 +665,8 @@ module.exports = async function handler(req, res) {
     if (type === 'notes') return await handleNotes(req, res);
     if (type === 'rfs') return await handleRfs(req, res);
     if (type === 'generate') return await handleGenerate(req, res);
-    return res.status(400).json({ error: 'type required: enrich | build | picture | license | idea-base | notes | rfs | generate' });
+    if (type === 'rewrite') return await handleRewrite(req, res);
+    return res.status(400).json({ error: 'type required: enrich | build | picture | license | idea-base | notes | rfs | generate | rewrite' });
   } catch (err) {
     console.error('[AI]', err.message);
     return res.status(500).json({ error: 'Internal server error' });

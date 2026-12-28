@@ -43,6 +43,18 @@ async function briefOne(posts, secret) {
   if (enr.status !== 200) throw new Error(`[cron] enrich ${id} ${enr.status}: ${enr.text.slice(0, 200)}`);
 }
 
+// Shorten one older AI idea that runs long. api/ai.js checks it again and keeps the old text.
+// Does nothing once none are left.
+async function rewriteOne(posts, secret) {
+  const wordy = posts.filter(p => p.id && p.author?.username === 'gemma' &&
+    String(p.content || '').replace(/\n\nSparked by \S+\s*$/, '').split(/\s+/).filter(Boolean).length > 35);
+  if (!wordy.length) return;
+  const { id } = wordy[Math.floor(Math.random() * wordy.length)];
+  const res = await post('/api/ai?type=rewrite', secret, { id });
+  console.log(`[cron] rewrite ${id} -> ${res.status}, ${wordy.length} were wordy`);
+  if (res.status !== 200) throw new Error(`[cron] rewrite ${id} ${res.status}: ${res.text.slice(0, 200)}`);
+}
+
 // Throws when nothing was posted, so Cloudflare counts the run as failed. It used to log and return,
 // and the feed went quiet from 2026-12-02 without anyone noticing.
 // `write` is set by the schedule; a run by hand leaves it out and writes only if today has no idea.
@@ -52,7 +64,10 @@ async function run(env, write) {
 
   const feed = await (await fetch(SITE + '/api/posts')).json();
   const posts = Array.isArray(feed) ? feed : feed.posts || [];
-  if (!(write ?? !hasToday(posts))) return briefOne(posts, secret);
+  if (!(write ?? !hasToday(posts))) {
+    await briefOne(posts, secret);
+    return rewriteOne(posts, secret);
+  }
 
   const gen = await post('/api/ai?type=generate', secret);
   console.log(`[cron] generate -> ${gen.status}`);

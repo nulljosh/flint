@@ -319,6 +319,52 @@ describe('a model of our own', () => {
   });
 });
 
+describe('rewrite shortens a wordy AI idea', () => {
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.SPARK_SERVICE_KEY;
+  const credit = '\n\nSparked by https://x.com/a/status/1';
+  let row, kept, patched;
+  beforeEach(() => {
+    process.env.SPARK_DAEMON_SECRET = 'test-secret';
+    process.env.SPARK_SERVICE_KEY = 'svc';
+    row = { title: 'Long old title', content: 'word '.repeat(40) + credit, author_username: 'gemma', author_user_id: 'system' };
+    kept = []; patched = [];
+    globalThis.__env = {
+      AI: { run: async () => ({ response: '{"title": "Short Title", "content": "It is slow. Tap once."}' }) },
+      BUILDS: { put: async (k, v) => kept.push([k, JSON.parse(v).title]) }
+    };
+    globalThis.fetch = async (_, o = {}) => {
+      if (o.method === 'PATCH') patched.push(JSON.parse(o.body));
+      return Response.json([row]);
+    };
+  });
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    delete globalThis.__env;
+    if (realKey === undefined) delete process.env.SPARK_SERVICE_KEY; else process.env.SPARK_SERVICE_KEY = realKey;
+  });
+  const rewrite = async (auth = 'Bearer test-secret') => {
+    const { res, state } = mkRes();
+    await ai({ ...mkReq(auth, { id: 'post-1' }), query: { type: 'rewrite' } }, res);
+    return state.status;
+  };
+
+  it('keeps the old text and the credit', async () => {
+    expect(await rewrite()).toBe(200);
+    expect(kept).toEqual([['was:post-1', 'Long old title']]);
+    expect(patched).toEqual([{ title: 'Short Title', content: 'It is slow. Tap once.' + credit }]);
+  });
+  it('leaves what a person wrote alone', async () => {
+    row.author_user_id = 'user-ana';
+    expect(await rewrite()).toBe(409);
+    expect(patched).toEqual([]);
+  });
+  it('is for the daemon only', async () => {
+    expect(await rewrite('Bearer wrong')).toBe(401);
+    expect(patched).toEqual([]);
+  });
+});
+
 describe('daily seeds from the X bookmarks', () => {
   const { SEEDS, seedFor } = require('../api/_lib/seeds.js');
   it('hands out one seed per day in order, then none', () => {
