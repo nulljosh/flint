@@ -6,7 +6,7 @@ Was Sparkjar, then Hotaru, Hikko, Thinkpond and Melete. Flint since 2026-12-28, 
 
 ## What did not get renamed, on purpose
 - Cloudflare Pages project is `sparkjar`. Deploy with `npm run deploy`.
-- Home is `flint.jaybulb.com` (since 2026-12-28). `thinkpond.jaybulb.com` and `melete.jaybulb.com` still serve: 3.1 builds call thinkpond, older builds call hikko, and the GitHub OAuth callback stays on hikko. Never retire either.
+- Home is `flint.jaybulb.com` (since 2026-12-28). `melete`, `thinkpond` and `hikko.jaybulb.com` forward their pages to it (`functions/_middleware.js`, 2026-12-28) but keep serving `/api`, which installed apps and the GitHub OAuth callback use. Never remove those domains.
 - Bundle ids `com.heyitsmejosh.spark`, Xcode targets `Spark` / `SparkMac`, the `spark_*` localStorage keys, and the Pages project `sparkjar`.
 
 ## Money
