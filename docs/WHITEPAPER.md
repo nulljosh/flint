@@ -54,4 +54,4 @@ The web offers Pro through Stripe at $1.99 a month or $14.99 a year, 3 days free
 
 ## License
 
-MIT 2026 Joshua Trommel. See [LICENSE](LICENSE).
+MIT 2026 Joshua Trommel. See [LICENSE](../LICENSE).

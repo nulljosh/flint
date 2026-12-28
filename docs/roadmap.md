@@ -2,7 +2,7 @@
 
 > Priority tier 1 (2026-10-17): live blocker, work first. Order: live blockers, ship pushes, active features, portfolio, exploratory. See ~/Documents/Code/LOOP-HANDOFF.md.
 
-Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs until 4.0.
+Only what is still open. History lives in git and `docs/CHANGELOG.md`. The loop runs until 4.0.
 
 ## Waiting on Apple
 

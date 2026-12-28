@@ -49,8 +49,9 @@ Flint is an idea forum. People post ideas, vote and comment. A model writes a bu
 | `public/` | Not copied by the build, so Pages never serves it. |
 | `dist/` | Build output from `scripts/build-static.sh`. Not committed. |
 | `docs/` | This file, [API.md](API.md), and a ranked list of the ideas on the board. |
-| `README.md`, `WHITEPAPER.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `CHANGELOG.md`, `roadmap.md`, `MONEY.md` | Project docs. `AGENTS.md` is a symlink to `CLAUDE.md`. |
-| `architecture.svg`, `progress.svg` | Diagrams for the README. |
+| `README.md`, `CLAUDE.md`, `LICENSE` | The only docs in the root. |
+| `docs/` also holds | `WHITEPAPER.md`, `CHANGELOG.md`, `roadmap.md`, `MONEY.md`, and the diagrams `architecture.svg` and `progress.svg`. |
+| `.github/` | `CONTRIBUTING.md`, `SECURITY.md` and the workflows. |
 
 ## Backend (`api/`)
 

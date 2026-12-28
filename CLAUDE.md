@@ -2,7 +2,7 @@
 
 Web, iOS and macOS share one version (from 3.0 on).
 
-Was Sparkjar, then Hotaru, Hikko, Thinkpond and Melete. Flint since 2026-12-28, named for the stone that strikes a spark. Brand and design system: `brand/BRAND.md`. Open work lives in `roadmap.md`.
+Was Sparkjar, then Hotaru, Hikko, Thinkpond and Melete. Flint since 2026-12-28, named for the stone that strikes a spark. Brand and design system: `brand/BRAND.md`. Open work lives in `docs/roadmap.md`.
 
 ## What did not get renamed, on purpose
 - Cloudflare Pages project is `sparkjar`. Deploy with `npm run deploy`.

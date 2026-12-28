@@ -23,7 +23,7 @@ Rules that bite:
 - Mac: bottom bar (Feed, Create, Profile). Create and Brainstorm are one simple column, and builder notes fold away. Graded A from Xcode renders only.
 - Verified: web tests 121 passed, 6 skipped; Mac and iPhone apps build; footer and share page checked in a real browser on the live site.
 - Not done: Build it has not been tested signed in on the live site. The new iPhone and Mac versions are not submitted to Apple. About 108 older wordy AI ideas in the feed are not rewritten. The built "Project Folder Pack" app says its download is ready, but the preview cannot download files. flint.jaybulb.com had not loaded on this Mac yet because of a cached DNS miss.
-- Issues: mirrored from roadmap.md on 2026-12-28 (8 opened).
+- Issues: mirrored from docs/roadmap.md on 2026-12-28 (8 opened).
 
 ## Next, in order
 
@@ -33,7 +33,7 @@ Rules that bite:
 4. Rewrite the ~108 older wordy AI ideas in the feed, a few per tick.
 5. Grade the Mac app again from fresh Xcode renders until it is A+.
 6. Prepare the iPhone and Mac versions for submission. Do not send them without Joshua's yes.
-7. Work `roadmap.md` top down.
+7. Work `docs/roadmap.md` top down.
 
 ## Restart prompt
 
