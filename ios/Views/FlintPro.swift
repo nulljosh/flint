@@ -1,9 +1,9 @@
 import StoreKit
 import SwiftUI
 
-/// Melete Pro, shared by iPhone and Mac: 20 brainstorms a day instead of one, and new ideas stay at the top for 24 hours.
+/// Flint Pro, shared by iPhone and Mac: 20 brainstorms a day instead of one, and new ideas stay at the top for 24 hours.
 /// Both happen on the server, so a purchase belongs to the signed-in account and works on the web too.
-enum MeletePro {
+enum FlintPro {
     static let ids = ["com.heyitsmejosh.spark.pro.yearly", "com.heyitsmejosh.spark.pro.monthly"]
     static let words = "20 brainstorms a day instead of one, and your new ideas stay at the top of the feed for 24 hours."
 
@@ -28,29 +28,29 @@ extension View {
         task(id: appState.user?.userId) {
             appState.pro = nil
             guard appState.isLoggedIn else { return }
-            appState.pro = await MeletePro.check()
+            appState.pro = await FlintPro.check()
             for await update in StoreKit.Transaction.updates {
                 if case .verified(let tx) = update { await tx.finish() }
-                appState.pro = await MeletePro.check() ?? appState.pro
+                appState.pro = await FlintPro.check() ?? appState.pro
             }
         }
     }
 }
 
 /// Apple draws the plans, the trial line, Restore and the terms.
-struct MeleteProView: View {
+struct FlintProView: View {
     var appState: AppState
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        SubscriptionStoreView(productIDs: MeletePro.ids) {
+        SubscriptionStoreView(productIDs: FlintPro.ids) {
             VStack(spacing: 12) {
                 Image(systemName: "lightbulb.max")
                     .font(.system(size: 56))
                     .foregroundStyle(Color.sparkBlue)
                     .accessibilityHidden(true)
-                Text("Melete Pro").font(.largeTitle.bold())
-                Text(MeletePro.words)
+                Text("Flint Pro").font(.largeTitle.bold())
+                Text(FlintPro.words)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
                 Text("Reading, posting, voting and comments stay free.")
@@ -73,7 +73,7 @@ struct MeleteProView: View {
                 await tx.finish()
                 appState.pro = status
             } else {
-                appState.errorBanner = "You're all paid up, but Melete couldn't be reached. Pro turns on the next time you open the app."
+                appState.errorBanner = "You're all paid up, but Flint couldn't be reached. Pro turns on the next time you open the app."
             }
             dismiss()
         }
@@ -84,7 +84,7 @@ struct MeleteProView: View {
 }
 
 /// The row in Profile and under a brainstorm: what Pro is, or that you have it. Only for someone signed in.
-struct MeleteProSection: View {
+struct FlintProSection: View {
     var appState: AppState
     @State private var showingPlans = false
 
@@ -92,14 +92,14 @@ struct MeleteProSection: View {
         if appState.isLoggedIn, let pro = appState.pro {
             Section {
                 if pro.isPro {
-                    Label("You have Melete Pro", systemImage: "checkmark.seal.fill")
+                    Label("You have Flint Pro", systemImage: "checkmark.seal.fill")
                 } else {
-                    Button("Get Melete Pro") { showingPlans = true }
+                    Button("Get Flint Pro") { showingPlans = true }
                         .accessibilityIdentifier("getPro")
-                        .sheet(isPresented: $showingPlans) { MeleteProView(appState: appState) }   // on the button: on the Section it closes itself
+                        .sheet(isPresented: $showingPlans) { FlintProView(appState: appState) }   // on the button: on the Section it closes itself
                 }
             } footer: {
-                Text(pro.source == "early" ? "You joined before Pro existed, so you have all of it for free." : MeletePro.words)
+                Text(pro.source == "early" ? "You joined before Pro existed, so you have all of it for free." : FlintPro.words)
             }
         }
     }

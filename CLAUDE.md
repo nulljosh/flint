@@ -1,8 +1,8 @@
-# Melete
+# Flint
 
 Web, iOS and macOS share one version (from 3.0 on).
 
-Was Sparkjar, then Hotaru, Hikko and Thinkpond. Melete since 2026-10-19, named for the Muse of thought. Brand and design system: `brand/BRAND.md`. Open work lives in `roadmap.md`.
+Was Sparkjar, then Hotaru, Hikko, Thinkpond and Melete. Flint since 2026-12-28, named for the stone that strikes a spark. Brand and design system: `brand/BRAND.md`. Open work lives in `roadmap.md`.
 
 ## What did not get renamed, on purpose
 - Cloudflare Pages project is `sparkjar`. Deploy with `npm run deploy`.
@@ -50,7 +50,7 @@ npm i --no-save playwright && node scripts/screenshots.mjs
 
 ## Key Files
 
-- index.html (landing page in the Themis style: laurel field, `melete.svg` engraving, footer tiles `mt-*.webp`, engraved wordmark)
+- index.html (landing page in the Joshua Tree layout, `jf.css` and `jf.js`; the hero painting is `lamplight.webp`, public domain Joseph Wright of Derby)
 - theme.js (shared light/dark control for every page -- see Theme below)
 - api/posts.js (GET/POST posts, seed data fallback)
 - api/ai.js (?type=generate|enrich|build|idea-base|notes|rfs -- all the AI paths, server-side)
@@ -58,7 +58,7 @@ npm i --no-save playwright && node scripts/screenshots.mjs
 - worker/worker.js (cron trigger only -- calls the API above, holds no logic)
 - sw.js
 
-The app is Melete; its App Store name will be Melete Ideas, which goes out with the next version. The live listing still says Thinkpond (checked 2026-12-24). No `apple-itunes-app` tag until then: Safari's banner prints the store name.
+The app is Flint; its App Store name will be Flint Ideas, which goes out with the next version. The live listing still says Thinkpond (checked 2026-12-24). No `apple-itunes-app` tag until then: Safari's banner prints the store name.
 
 ## Content engine
 

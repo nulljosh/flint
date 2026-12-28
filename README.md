@@ -1,6 +1,6 @@
-<img src="icon.svg" width="80" height="80" alt="Melete icon">
+<img src="icon.svg" width="80" height="80" alt="Flint icon">
 
-![version](https://img.shields.io/badge/version-3.1-blue) [![tests](https://github.com/nulljosh/melete/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/melete/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-3.1-blue) [![tests](https://github.com/nulljosh/flint/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/flint/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-MIT-green)
 
 Drop an idea in. Watch it ripple.
 
@@ -20,7 +20,7 @@ A feed of ideas that people post, vote on and argue about. New ones show up on t
 - Idea Bases: clusters of ideas around one topic
 - iPhone, Mac and Apple Watch apps, with Face ID or Touch ID on iPhone
 - Dark and light themes
-- Melete Pro on the web: $1.99 a month or $14.99 a year, 3 days free, for 20 brainstorms a day and a 24-hour pin
+- Flint Pro on the web: $1.99 a month or $14.99 a year, 3 days free, for 20 brainstorms a day and a 24-hour pin
 
 ## Development
 

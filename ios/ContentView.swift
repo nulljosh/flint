@@ -59,14 +59,17 @@ struct ErrorBanner: View {
                     appState.dismissError()
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.caption2.bold())
-                        .foregroundStyle(.white.opacity(0.8))
+                        .font(.caption.bold())
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Dismiss")
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .background(Color.red.opacity(0.9), in: RoundedRectangle(cornerRadius: 10))
+            .padding(.leading, 16)
+            .padding(.vertical, 4)
+            .background(Color(hex: "c62828"), in: RoundedRectangle(cornerRadius: 16))
             .padding(.horizontal, 16)
             .padding(.top, 4)
         }
@@ -115,7 +118,7 @@ struct FeedView: View {
                 }
             }
             .background(Color.paper)
-            .navigationTitle("Melete")
+            .navigationTitle("Flint")
             .navigationDestination(for: Post.self) { post in
                 PostDetailView(post: post)
             }
@@ -140,7 +143,7 @@ struct PostCard: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
 
-            HStack(spacing: 12) {
+            HStack(spacing: 4) {
                 VoteButton(label: "up", icon: "arrow.up", postId: post.id)
                 Text("\(post.score)")
                     .font(.subheadline.monospacedDigit())
@@ -159,7 +162,9 @@ struct PostCard: View {
                 }
             }
         }
-        .padding(14)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        .padding(.bottom, 4)
         .background(Color.card, in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.hairline))
         .accessibilityElement(children: .combine)
@@ -185,6 +190,7 @@ struct VoteButton: View {
 
     var body: some View {
         Button {
+            guard appState.isLoggedIn else { appState.showAuth = true; return }
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             Task { await appState.vote(postId: postId, type: label) }
         } label: {
@@ -193,11 +199,13 @@ struct VoteButton: View {
                 .font(isMine ? .body : .subheadline)
                 .foregroundStyle(appState.isLoggedIn ? Color.sparkBlue : Color.secondary)
                 .contentTransition(.symbolEffect(.replace))
-                .frame(width: 24, height: 24)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!appState.isLoggedIn || isVoting)
+        .disabled(isVoting)
         .accessibilityLabel("Vote \(label)")
+        .accessibilityAddTraits(isMine ? .isSelected : [])
     }
 }
 
@@ -387,7 +395,7 @@ struct ProfileView: View {
                         }
                     }
 
-                    MeleteProSection(appState: appState)
+                    FlintProSection(appState: appState)
 
                     Section {
                         Button(role: .destructive) {
@@ -410,7 +418,9 @@ struct ProfileView: View {
                     Section {
                         VStack(spacing: 12) {
                             Image(systemName: "person.circle")
-                                .font(.system(size: 48))
+                                .font(.largeTitle)
+                                .imageScale(.large)
+                                .accessibilityHidden(true)
                                 .foregroundStyle(.secondary)
                             Text("Not signed in")
                                 .font(.headline)
@@ -458,6 +468,7 @@ struct ProfileView: View {
 
 struct AuthSheet: View {
     @Environment(AppState.self) private var appState
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
 
     @State private var tab = 0
@@ -509,7 +520,7 @@ struct AuthSheet: View {
                     } onCompletion: { result in
                         Task { await appState.handleAppleSignIn(result: result) }
                     }
-                    .signInWithAppleButtonStyle(.black)
+                    .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
                     .frame(height: 50)
                     .padding(.horizontal)
                 }
@@ -657,7 +668,7 @@ struct SettingsSection: View {
         } header: {
             Text("Settings")
         } footer: {
-            Text("Melete \(version)")
+            Text("Flint \(version)")
                 .frame(maxWidth: .infinity)
                 .padding(.top, 12)
         }
@@ -682,13 +693,14 @@ struct PrimaryButtonStyle: ButtonStyle {
     }
 }
 
-// A firefly that breathes while the feed loads.
+// An ember that breathes while the feed loads.
 struct FireflyLoader: View {
     let label: String
+    @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
         VStack(spacing: 18) {
-            PhaseAnimator([false, true]) { lit in
+            PhaseAnimator(still ? [true] : [false, true]) { lit in
                 Circle()
                     .fill(Color.bulb)
                     .frame(width: 22, height: 22)
@@ -709,7 +721,7 @@ struct FireflyLoader: View {
 extension Color {
     // House palette, same values as heyitsmejosh.com/tokens.css (Orchard).
     // ponytail: sparkBlue keeps its old name, it is the clay accent now.
-    static let sparkBlue = Color(light: "4d7c45", dark: "8fc286")
+    static let sparkBlue = Color(light: "b93c08", dark: "ff9a4d")
     static let paper = Color(light: "fafaf8", dark: "1c1a17")
     static let card = Color(light: "ffffff", dark: "26231f")
     static let hairline = Color(light: "e4e2dc", dark: "35312b")

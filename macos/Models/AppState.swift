@@ -6,7 +6,7 @@ import Observation
 @Observable
 final class AppState {
     var user: AuthResponse?
-    /// Melete Pro, set by `tracksPro`. Nil until the server has answered.
+    /// Flint Pro, set by `tracksPro`. Nil until the server has answered.
     var pro: ProStatus?
     var posts: [Post] = []
     var showAuth: Bool = false
@@ -50,7 +50,7 @@ final class AppState {
         api.clearToken()
         KeychainHelper.delete(key: Self.userCacheKey)
         user = nil
-        posts = []
+        for i in posts.indices { posts[i].myVote = 0 }  // the feed is public, so it stays
         showAuth = true
         errorBanner = "Session expired. Please sign in again."
     }
@@ -96,7 +96,7 @@ final class AppState {
         api.clearToken()
         KeychainHelper.delete(key: Self.userCacheKey)
         user = nil
-        posts = []
+        for i in posts.indices { posts[i].myVote = 0 }  // the feed is public, so it stays
         errorBanner = nil
     }
 
@@ -169,7 +169,7 @@ final class AppState {
 
         // Same rules as the server: the same arrow again takes the vote back,
         // the other arrow switches it.
-        let originalPosts = posts
+        let before = posts.first { $0.id == postId }
         if let idx = posts.firstIndex(where: { $0.id == postId }) {
             let prev = posts[idx].myVote ?? 0
             let v = type == "up" ? 1 : -1
@@ -181,9 +181,9 @@ final class AppState {
         do {
             try await api.vote(postId: postId, type: type)
         } catch let apiError as APIError where apiError == .unauthorized {
-            posts = originalPosts
+            undoVote(before)
         } catch {
-            posts = originalPosts
+            undoVote(before)
             self.errorBanner = error.localizedDescription
         }
 
@@ -201,6 +201,13 @@ final class AppState {
     func addComment(postId: String, content: String) async throws {
         let comment = try await api.addComment(postId: postId, content: content)
         comments[postId, default: []].append(comment)
+    }
+
+    /// Puts back one idea's score, leaving alone a feed that reloaded meanwhile.
+    private func undoVote(_ before: Post?) {
+        guard let before, let i = posts.firstIndex(where: { $0.id == before.id }) else { return }
+        posts[i].score = before.score
+        posts[i].myVote = before.myVote
     }
 
     func dismissError() {

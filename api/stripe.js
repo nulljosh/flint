@@ -1,4 +1,4 @@
-// Buying and managing Melete Pro on the web. Stripe itself is behind the shared API; see _lib/pro.js.
+// Buying and managing Flint Pro on the web. Stripe itself is behind the shared API; see _lib/pro.js.
 //   GET  ?action=status                        -> { isPro, source, trial }
 //   POST ?action=checkout { plan, trial }      -> { url }   trial: false pays today
 //   POST ?action=apple { jws }                 -> as status   StoreKit's signed transaction
@@ -8,7 +8,7 @@ const { parseToken } = require('./posts');
 const { getIp, checkRateLimit } = require('./_lib/ratelimit');
 
 const show = (s) => ({ isPro: s.pro, source: s.source, trial: s.trial });
-const SAY = { 400: 'That is not a Melete purchase', 404: 'No subscription to manage', 409: 'You already have Pro' };
+const SAY = { 400: 'That is not a Flint purchase', 404: 'No subscription to manage', 409: 'You already have Pro' };
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();

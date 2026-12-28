@@ -227,6 +227,8 @@ async function handleEnrich(req, res) {
 
     let { id, spec, plan } = req.body || {};
     if (!id) return res.status(400).json({ error: 'id required' });
+    // Only the daemon may hand in its own text; from anyone else it would overwrite a stranger's post.
+    if (!isDaemon) spec = plan = undefined;
 
     // No client-supplied spec/plan (daemon path) -> generate them with Gemma.
     if (!spec || !plan) {
@@ -302,7 +304,7 @@ async function handleBuild(req, res) {
 
 async function handleIdeaBase(req, res) {
   if (req.method === 'GET') {
-    const offset = Number.parseInt(req.query && req.query.offset, 10) || 0;
+    const offset = Math.max(0, Number.parseInt(req.query && req.query.offset, 10) || 0);
     const rows = await sparkRequest(`idea_bases?order=created_at.desc&limit=50&offset=${offset}`);
     return res.status(200).json({ ideaBases: Array.isArray(rows) ? rows : [] });
   }
@@ -470,7 +472,7 @@ async function handleNotes(req, res) {
 
   const markdown = lines.filter(l => l !== null).join('\n');
   res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-  res.setHeader('Content-Disposition', `attachment; filename="melete-${p.id}.md"`);
+  res.setHeader('Content-Disposition', `attachment; filename="flint-${p.id}.md"`);
   return res.status(200).send(markdown);
 }
 

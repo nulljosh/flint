@@ -1,11 +1,11 @@
 import StoreKitTest
 import XCTest
 
-/// The Melete Pro screen with the plans from Melete.storekit (Apple's own test copy can lag a day behind App Store Connect); the picture is also the App Review image.
+/// The Flint Pro screen with the plans from Flint.storekit (Apple's own test copy can lag a day behind App Store Connect); the picture is also the App Review image.
 @MainActor
 final class PaywallTests: XCTestCase {
     func testPaywallShowsPlansTrialAndRestore() throws {
-        let store = try SKTestSession(configurationFileNamed: "Melete")
+        let store = try SKTestSession(configurationFileNamed: "Flint")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true
@@ -24,7 +24,7 @@ final class PaywallTests: XCTestCase {
         shot.name = "paywall"
         shot.lifetime = .keepAlways
         add(shot)
-        for (what, pattern) in [("yearly price", "14\\.99"), ("title", "Melete Pro"), ("monthly price", "[^0-9]1\\.99"), ("3-day trial", "(3|three)[ -]?days?"), ("restore", "restore")] {
+        for (what, pattern) in [("yearly price", "14\\.99"), ("title", "Flint Pro"), ("monthly price", "[^0-9]1\\.99"), ("3-day trial", "(3|three)[ -]?days?"), ("restore", "restore")] {
             XCTAssertNotNil(screen.range(of: pattern, options: [.regularExpression, .caseInsensitive]), "\(what) missing from: \(screen)")
         }
     }

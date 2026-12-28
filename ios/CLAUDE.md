@@ -1,4 +1,4 @@
-# Melete iOS
+# Flint iOS
 
 ## Rules
 - Portrait-only, UIRequiresFullScreen

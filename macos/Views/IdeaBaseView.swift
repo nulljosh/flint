@@ -75,7 +75,7 @@ struct IdeaBaseView: View {
                     }
                 }
 
-                MeleteProSection(appState: appState)
+                FlintProSection(appState: appState)
             }
             .formStyle(.grouped)
         }

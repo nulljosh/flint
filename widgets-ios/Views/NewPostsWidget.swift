@@ -10,7 +10,7 @@ struct NewPostsWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("New Posts")
-        .description("Latest ideas shared on Melete.")
+        .description("Latest ideas shared on Flint.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }

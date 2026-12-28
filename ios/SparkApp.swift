@@ -7,8 +7,8 @@ enum DailyIdea {
         let center = UNUserNotificationCenter.current()
         guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Today's idea just flew in"
-        content.body = "A new one is in the jar."
+        content.title = "Today's idea is here"
+        content.body = "See what sparked this morning."
         let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: 9), repeats: true)
         try? await center.add(UNNotificationRequest(identifier: "daily-idea", content: content, trigger: trigger))
     }
@@ -32,7 +32,7 @@ struct SparkApp: App {
                     .environment(appState)
                     .overlay { WhatsNewSheet() }
                     .tracksPro(appState)
-                    .sheet(isPresented: .constant(CommandLine.arguments.contains("UITEST_PAYWALL"))) { MeleteProView(appState: appState) }  // the App Review image
+                    .sheet(isPresented: .constant(CommandLine.arguments.contains("UITEST_PAYWALL"))) { FlintProView(appState: appState) }  // the App Review image
 
                 if !tutorialDone {
                     TutorialView { withAnimation(.easeInOut(duration: 0.4)) { tutorialDone = true } }
@@ -64,39 +64,39 @@ struct SparkApp: App {
 
 struct SplashView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var lampIn = false
+    @State private var stoneIn = false
     @State private var lit = false
     @State private var titleIn = false
 
-    private let ink = Color(hex: "eef3ea")
+    private let ink = Color(hex: "ffffff")
 
     var body: some View {
         ZStack {
-            Color(hex: "1f2b1d").ignoresSafeArea()
+            Color(hex: "14181f").ignoresSafeArea()
 
             VStack(spacing: 24) {
-                // The mark in two pieces on one 200 pt canvas: the lamp settles,
-                // then its flame catches and glows.
+                // The mark in two pieces on one 200 pt canvas: the stone settles,
+                // then its edge catches fire.
                 ZStack {
-                    Image("SplashLamp")
+                    Image("SplashStone")
                         .resizable()
                         .foregroundStyle(ink)
-                        .opacity(lampIn ? 1 : 0)
-                        .offset(y: lampIn ? 0 : 12)
-                    Image("SplashFlame")
+                        .opacity(stoneIn ? 1 : 0)
+                        .offset(y: stoneIn ? 0 : 12)
+                    Image("SplashFire")
                         .resizable()
-                        .foregroundStyle(ink)
-                        .shadow(color: ink.opacity(lit ? 0.9 : 0), radius: lit ? 18 : 0)
-                        .scaleEffect(lit ? 1 : 0.2, anchor: UnitPoint(x: 0.76, y: 0.55))
+                        .foregroundStyle(Color(hex: "ff8a2b"))
+                        .shadow(color: Color(hex: "ff8a2b").opacity(lit ? 0.7 : 0), radius: lit ? 18 : 0)
+                        .scaleEffect(lit ? 1 : 0.96, anchor: .center)
                         .opacity(lit ? 1 : 0)
                 }
                 .frame(width: 200, height: 200)
 
                 VStack(spacing: 8) {
-                    Text("Melete")
-                        .font(.system(size: 40, weight: .regular, design: .serif))
+                    Text("Flint")
+                        .font(.system(size: 40, weight: .bold, design: .default))
                         .foregroundStyle(ink)
-                    Text("Ideas worth thinking about.")
+                    Text("Ideas worth building.")
                         .font(.subheadline)
                         .foregroundStyle(ink.opacity(0.65))
                 }
@@ -106,10 +106,10 @@ struct SplashView: View {
         }
         .task {
             if reduceMotion {
-                lampIn = true; lit = true; titleIn = true
+                stoneIn = true; lit = true; titleIn = true
                 return
             }
-            withAnimation(.easeOut(duration: 0.4)) { lampIn = true }
+            withAnimation(.easeOut(duration: 0.4)) { stoneIn = true }
             try? await Task.sleep(for: .seconds(0.35))
             withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { lit = true }
             try? await Task.sleep(for: .seconds(0.2))

@@ -220,7 +220,7 @@ function parseCookie(cookieHeader) {
     if (!trimmed) return acc;
     const idx = trimmed.indexOf('=');
     if (idx < 0) return acc;
-    acc[trimmed.slice(0, idx)] = decodeURIComponent(trimmed.slice(idx + 1));
+    try { acc[trimmed.slice(0, idx)] = decodeURIComponent(trimmed.slice(idx + 1)); } catch { /* a malformed cookie is no cookie */ }
     return acc;
   }, {});
 }
@@ -244,6 +244,18 @@ function setSessionCookie(res, sessionId) {
   } else {
     res.setHeader('Set-Cookie', [existing, cookie]);
   }
+}
+
+// Ends a web sign-in: stores the token the way app.html's login() does. A page, not a redirect, keeps it out of the URL.
+function sendSignedInPage(res, { token, username, userId }) {
+  const js = value => JSON.stringify(value).replace(/</g, '\\u003c');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(200).send(`<!doctype html><title>Flint</title><script>
+localStorage.setItem('spark_token', ${js(token)});
+localStorage.setItem('spark_user', ${js(JSON.stringify({ username, userId }))});
+location.replace('/app.html');
+</script>`);
 }
 
 // Find user by email (spark-api only)
@@ -343,15 +355,8 @@ async function updatePassword(username, newPassword) {
     });
     return true;
   }
-  // /tmp fallback
-  const users = readJson(USERS_FILE, []);
-  const arr = Array.isArray(users) ? users : [];
-  const user = arr.find((u) => u.username === username);
-  if (user) {
-    user.passwordHash = hash;
-    writeJson(USERS_FILE, arr);
-    return true;
-  }
+  const user = findUserLocal(username);
+  if (user) { user.passwordHash = hash; return true; }
   return false;
 }
 
@@ -361,6 +366,7 @@ function isDaemon(req) {
 }
 
 module.exports = {
+  sendSignedInPage,
   clearResetToken,
   createSession,
   createUser,

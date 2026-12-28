@@ -14,7 +14,7 @@
 <script src="/onboarding.js"></script>
     <script src="/webmcp.js" defer></script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <title>Melete</title>
+    <title>Flint</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="tokens.css">
@@ -22,10 +22,10 @@
         /* Every token below must exist in BOTH blocks: an undefined var() is
            not inherited, it drops the declaration, which is how the light
            theme used to lose the fill on .btn and the avatar circle. */
-        /* Melete palette: the logo and heyitsmejosh.com/tokens.css. */
+        /* Flint palette: the logo and heyitsmejosh.com/tokens.css. */
         :root[data-theme="dark"] {
             --bg: #1c1a17;
-    --link: #8fc286;
+    --link: #ff9a4d;
             --text: #f3ede0;
             --surface: #26231f;
             --surface2: #2f2b26;
@@ -34,13 +34,13 @@
             --text3: rgba(243,237,224,0.62); /* .36 was under 3:1 for the text that uses it */
             --text-secondary: rgba(243,237,224,0.62);
             --border: #35312b;
-            --accent: #8fc286;
+            --accent: #ff9a4d;
             --on-accent: #1c1a17;
             --modal-bg: rgba(0,0,0,0.75);
         }
         :root[data-theme="light"] {
             --bg: #fafaf8;
-    --link: #4d7c45;
+    --link: #b93c08;
             --text: #1c1a17;
             --surface: #ffffff;
             --surface2: #f0efec;
@@ -49,7 +49,7 @@
             --text3: rgba(28,26,23,0.62); /* .36 was 2.2:1 */
             --text-secondary: rgba(28,26,23,0.62);
             --border: #e4e2dc;
-            --accent: #4d7c45;
+            --accent: #b93c08;
             --on-accent: #ffffff;
             --modal-bg: rgba(28,26,23,0.45);
         }
@@ -201,7 +201,7 @@
     <main>
         <div class="header">
             <div class="header-left">
-                <h1><img src="/icon.svg" alt="" class="logo-mark">Melete</h1>
+                <h1><img src="/icon.svg" alt="" class="logo-mark">Flint</h1>
             </div>
             <div class="header-right">
                 <div class="bell-wrap" id="bellWrap" style="display:none">
@@ -304,7 +304,7 @@
         <div class="modal-box">
             <button type="button" class="close" aria-label="Close" onclick="document.getElementById('ideaBaseModal').classList.remove('show')">&times;</button>
             <h2 style="margin-bottom:20px">Generate Ideas</h2>
-            <p style="font-size:13px;color:var(--text3);margin-bottom:16px">Enter a topic and Melete will write three ideas for the feed. One brainstorm a day, or 20 with Pro.</p>
+            <p style="font-size:13px;color:var(--text3);margin-bottom:16px">Enter a topic and Flint will write three ideas for the feed. One brainstorm a day, or 20 with Pro.</p>
             <div id="ideaBaseError" class="error"></div>
             <input type="text" id="ideaBaseTopic" placeholder="Topic (e.g. sustainable cities, health tech)" maxlength="200">
             <textarea id="ideaBaseDesc" placeholder="Additional context (optional)" maxlength="500" style="margin-top:10px;height:80px"></textarea>
@@ -315,7 +315,7 @@
     <div class="modal" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
         <div class="modal-box">
             <button type="button" class="close" aria-label="Close" onclick="closePro()">&times;</button>
-            <h2 id="proTitle" style="margin-bottom:12px">Melete Pro</h2>
+            <h2 id="proTitle" style="margin-bottom:12px">Flint Pro</h2>
             <div id="proBuy">
                 <ul style="margin:0 0 16px 18px;line-height:1.6;color:var(--text2)">
                     <li>20 brainstorms a day instead of one</li>
@@ -334,9 +334,9 @@
     </div>
 
     <footer>
-        <span>&copy; 2026 Melete. All rights reserved.</span>
+        <span>&copy; 2026 Flint. All rights reserved.</span>
         <span>
-            <a href="https://github.com/nulljosh/melete" target="_blank">GitHub</a>
+            <a href="https://github.com/nulljosh/flint" target="_blank">GitHub</a>
             &nbsp;&middot;&nbsp;
             <a href="/support.html">Contact</a>
         </span>
@@ -404,7 +404,7 @@
                     dropdown.id = 'profileDropdown';
                     dropdown.className = 'profile-dropdown';
                     dropdown.innerHTML = `
-                        <div class="profile-dropdown-item" onclick="showPro()">Melete Pro</div>
+                        <div class="profile-dropdown-item" onclick="showPro()">Flint Pro</div>
                         <div class="profile-dropdown-item" onclick="logout()">Logout</div>`;
                     menuDiv.appendChild(menuBtn);
                     menuDiv.appendChild(dropdown);
@@ -467,7 +467,7 @@
             proCall('status').then(d => { document.getElementById('proBanner').style.display = d.isPro ? 'none' : 'block'; }).catch(() => {});
         }
 
-        // Melete Pro. ?pay=now skips the free days and charges today.
+        // Flint Pro. ?pay=now skips the free days and charges today.
         const payNow = new URLSearchParams(location.search).get('pay') === 'now';
         const forPro = payNow || new URLSearchParams(location.search).has('pro');
         async function proCall(action, body) {
@@ -1136,7 +1136,7 @@
             finishLabel: 'Get started',
             slides: [
                 { title: 'Ideas, out loud',
-                  body: 'Melete is a running feed of startup and project ideas. Read one, riff on it, or post your own.',
+                  body: 'Flint is a running feed of startup and project ideas. Read one, riff on it, or post your own.',
                   art: '<svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>' },
                 { title: 'Vote the good ones up',
                   body: 'Every idea can be upvoted and argued about in the comments. The best rise to the top of the feed.',
@@ -1188,9 +1188,9 @@
     <div class="modal" id="whats-new-modal" role="dialog" aria-modal="true" aria-label="What's new">
         <div class="modal-box">
             <button type="button" class="close" aria-label="Close" onclick="dismissWhatsNew()">&times;</button>
-            <h2>What's New in Melete</h2>
+            <h2>What's New in Flint</h2>
             <ul>
-                <li>A new name: Melete, the Muse of thought. A new icon to match</li>
+                <li>A new name, Flint, and a new icon to match</li>
                 <li>A simpler feed: a title, a pitch and votes</li>
                 <li>Open any idea to see what is already on the App Store</li>
                 <li>One switch for New or Trending</li>

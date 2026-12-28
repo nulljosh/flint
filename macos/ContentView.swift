@@ -104,9 +104,9 @@ struct ErrorBanner: View {
 // MARK: - Color Extension
 
 extension Color {
-    // ponytail: old name kept, value is the lily-pad green accent (#4d7c45 light, #8fc286 dark)
+    // ponytail: old name kept, value is the ember accent (#b93c08 light, #ff9a4d dark)
     static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 0.561, green: 0.761, blue: 0.525, alpha: 1) : NSColor(srgbRed: 0.302, green: 0.486, blue: 0.271, alpha: 1)
+        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1, green: 0.604, blue: 0.302, alpha: 1) : NSColor(srgbRed: 0.725, green: 0.235, blue: 0.031, alpha: 1)
     })
     static let bulb = sparkBlue
     static let paper = dynamic(light: (0.980, 0.980, 0.973), dark: (0.110, 0.102, 0.090))

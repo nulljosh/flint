@@ -11,7 +11,7 @@ final class AppState {
     }
 
     var user: AuthResponse?
-    /// Melete Pro, set by `tracksPro`. Nil until the server has answered.
+    /// Flint Pro, set by `tracksPro`. Nil until the server has answered.
     var pro: ProStatus?
     var posts: [Post] = []
     var showAuth: Bool = false
@@ -68,7 +68,7 @@ final class AppState {
         api.clearToken()
         KeychainHelper.delete(key: Self.userCacheKey)
         user = nil
-        posts = []
+        for i in posts.indices { posts[i].myVote = 0 }  // the feed is public, so it stays
         showAuth = true
         errorBanner = "Session expired. Please sign in again."
     }
@@ -119,7 +119,7 @@ final class AppState {
         KeychainHelper.delete(key: Self.userCacheKey)
         clearBiometricCredentials()
         user = nil
-        posts = []
+        for i in posts.indices { posts[i].myVote = 0 }  // the feed is public, so it stays
         errorBanner = nil
     }
 
@@ -154,7 +154,7 @@ final class AppState {
 
         let context = LAContext()
         do {
-            try await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Sign in to Melete")
+            try await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Sign in to Flint")
             guard let credentials = loadBiometricCredentials() else {
                 error = "No saved credentials found"
                 return
@@ -211,7 +211,7 @@ final class AppState {
 
         // Optimistic update, same rules as the server: the same arrow again takes
         // the vote back, the other arrow switches it.
-        let originalPosts = posts
+        let before = posts.first { $0.id == postId }
         if let idx = posts.firstIndex(where: { $0.id == postId }) {
             let prev = posts[idx].myVote ?? 0
             let v = type == "up" ? 1 : -1
@@ -223,14 +223,21 @@ final class AppState {
         do {
             try await api.vote(postId: postId, type: type)
         } catch let apiError as APIError where apiError == .unauthorized {
-            posts = originalPosts
+            undoVote(before)
         } catch {
             // Revert optimistic update
-            posts = originalPosts
+            undoVote(before)
             self.errorBanner = error.localizedDescription
         }
 
         votingPostIds.remove(postId)
+    }
+
+    /// Puts back one idea's score, leaving alone a feed that reloaded meanwhile.
+    private func undoVote(_ before: Post?) {
+        guard let before, let i = posts.firstIndex(where: { $0.id == before.id }) else { return }
+        posts[i].score = before.score
+        posts[i].myVote = before.myVote
     }
 
     func dismissError() {

@@ -36,7 +36,7 @@ struct IdeaBaseView: View {
                     }
                 }
 
-                MeleteProSection(appState: appState)
+                FlintProSection(appState: appState)
 
                 if !ideaBases.isEmpty {
                 Section("Recent topics") {

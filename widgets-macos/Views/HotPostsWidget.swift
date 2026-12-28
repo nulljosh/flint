@@ -10,7 +10,7 @@ struct HotPostsWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("Hot Ideas")
-        .description("Top trending ideas on Melete, ranked by votes.")
+        .description("Top trending ideas on Flint, ranked by votes.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }

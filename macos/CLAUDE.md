@@ -1,4 +1,4 @@
-# Melete macOS
+# Flint macOS
 
 ## Rules
 - macOS 14+, SwiftUI, @Observable

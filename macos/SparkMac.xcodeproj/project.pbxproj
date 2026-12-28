@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00DB6BAF58FE4EFFC663EF67 /* Melete.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6BFCFFE12153FAC74C7D3001 /* Melete.icon */; };
+		00DB6BAF58FE4EFFC663EF67 /* Flint.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6BFCFFE12153FAC74C7D3001 /* Flint.icon */; };
 		00E8400C6240F74C3D445849 /* WidgetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294F5DFCA4BD9F9BA9D2C9CB /* WidgetModels.swift */; };
 		0933738EE0C22BB1E013E2A9 /* IdeaBaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419B97D24AE7CEE7CD3F8834 /* IdeaBaseView.swift */; };
 		0C9B128D27ED8B7061EF1FF0 /* SparkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE6D0540F7655770DB662D8 /* SparkApp.swift */; };
@@ -33,7 +33,7 @@
 		C3719CB620F8F542E8E42854 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1370E95F92AB6AA059722D /* TutorialView.swift */; };
 		CF7D5E72CC7F1A2042D6E77D /* WidgetAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF007CBC6917A8364DF7D7A /* WidgetAPI.swift */; };
 		DF7C07C74BDE4D15CD20BAB0 /* AuthSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D30C8A2E35F2E19DE87BBD5 /* AuthSheet.swift */; };
-		E3673FBD69622F611E511F00 /* MeletePro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC65E37B20F73D7D02C2910 /* MeletePro.swift */; };
+		E3673FBD69622F611E511F00 /* FlintPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC65E37B20F73D7D02C2910 /* FlintPro.swift */; };
 		E97B22EC0244FC5E4DA1E8BD /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C41519D66928DE2043C7198 /* KeychainHelper.swift */; };
 		EE11BE0B46C8A4E2662AD43F /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412163F5ABB42D99F51418E5 /* ProfileView.swift */; };
 		F1294080B9FDFF6DBD197EE6 /* HotPostsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD19DFE2D59432C8CC826F9 /* HotPostsWidget.swift */; };
@@ -79,9 +79,9 @@
 		5C78319D7A13546FEFEF8D95 /* SparkWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkWidgets.swift; sourceTree = "<group>"; };
 		5D30C8A2E35F2E19DE87BBD5 /* AuthSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSheet.swift; sourceTree = "<group>"; };
 		5E36A7401B40D022F780B2BA /* SparkMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SparkMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5FC65E37B20F73D7D02C2910 /* MeletePro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeletePro.swift; sourceTree = "<group>"; };
+		5FC65E37B20F73D7D02C2910 /* FlintPro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintPro.swift; sourceTree = "<group>"; };
 		62495CDF2F3E83858E168557 /* NewPostsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPostsWidget.swift; sourceTree = "<group>"; };
-		6BFCFFE12153FAC74C7D3001 /* Melete.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Melete.icon; sourceTree = "<group>"; };
+		6BFCFFE12153FAC74C7D3001 /* Flint.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Flint.icon; sourceTree = "<group>"; };
 		70062A282D09A5ED750404F0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		78E6F488ADD44B2214E56FB8 /* StatsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsWidget.swift; sourceTree = "<group>"; };
 		8C41519D66928DE2043C7198 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
@@ -123,7 +123,7 @@
 			children = (
 				70062A282D09A5ED750404F0 /* Assets.xcassets */,
 				99E2F7830974DC19D2D7F5BE /* ContentView.swift */,
-				6BFCFFE12153FAC74C7D3001 /* Melete.icon */,
+				6BFCFFE12153FAC74C7D3001 /* Flint.icon */,
 				5AE6D0540F7655770DB662D8 /* SparkApp.swift */,
 				EE1370E95F92AB6AA059722D /* TutorialView.swift */,
 				D50811BE7CEB69E2F5A27385 /* API */,
@@ -222,7 +222,7 @@
 		FAD47C98CA03F591017239BC /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				5FC65E37B20F73D7D02C2910 /* MeletePro.swift */,
+				5FC65E37B20F73D7D02C2910 /* FlintPro.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -274,7 +274,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					1C31E35EDA3252DD4EEE78B1 = {
 						DevelopmentTeam = QMM486NPYC;
@@ -312,7 +312,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				74266F5299AA3C09E1E03EC5 /* Assets.xcassets in Resources */,
-				00DB6BAF58FE4EFFC663EF67 /* Melete.icon in Resources */,
+				00DB6BAF58FE4EFFC663EF67 /* Flint.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,7 +333,7 @@
 				5375E5AEA1CFBACE277A60C1 /* FeedView.swift in Sources */,
 				0933738EE0C22BB1E013E2A9 /* IdeaBaseView.swift in Sources */,
 				E97B22EC0244FC5E4DA1E8BD /* KeychainHelper.swift in Sources */,
-				E3673FBD69622F611E511F00 /* MeletePro.swift in Sources */,
+				E3673FBD69622F611E511F00 /* FlintPro.swift in Sources */,
 				5CF6CFD86638EE4BA2467E45 /* Post.swift in Sources */,
 				378C468D826ECEF28BE86A5D /* PostDetailView.swift in Sources */,
 				EE11BE0B46C8A4E2662AD43F /* ProfileView.swift in Sources */,
@@ -530,14 +530,14 @@
 		8AAC32CD8C5E3793B2524A49 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Melete;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Flint;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SparkMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "";
-				INFOPLIST_KEY_CFBundleDisplayName = Melete;
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -546,7 +546,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark;
-				PRODUCT_NAME = Melete;
+				PRODUCT_NAME = Flint;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -554,14 +554,14 @@
 		DA6BDF768962A6BA9DD1B976 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Melete;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Flint;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SparkMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "";
-				INFOPLIST_KEY_CFBundleDisplayName = Melete;
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -570,7 +570,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark;
-				PRODUCT_NAME = Melete;
+				PRODUCT_NAME = Flint;
 				SDKROOT = macosx;
 			};
 			name = Debug;

@@ -3,8 +3,8 @@
     {
       "value": {
         "linear-gradient": [
-          "extended-srgb:0.435,0.604,0.384,1.0",
-          "extended-srgb:0.231,0.388,0.204,1.0"
+          "extended-srgb:0.239,0.275,0.329,1.0",
+          "extended-srgb:0.071,0.086,0.114,1.0"
         ]
       }
     },
@@ -12,8 +12,8 @@
       "appearance": "dark",
       "value": {
         "linear-gradient": [
-          "extended-srgb:0.065,0.109,0.057,1.0",
-          "extended-srgb:0.028,0.047,0.024,1.0"
+          "extended-srgb:0.020,0.024,0.032,1.0",
+          "extended-srgb:0.008,0.010,0.014,1.0"
         ]
       }
     }
@@ -24,11 +24,11 @@
         {
           "glass": false,
           "image-name": "glyph.png",
-          "name": "Melete"
+          "name": "Flint"
         }
       ],
       "lighting": "individual",
-      "name": "Melete",
+      "name": "Flint",
       "shadow": {
         "kind": "neutral",
         "opacity": 0.3

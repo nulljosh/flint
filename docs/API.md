@@ -1,4 +1,4 @@
-# Melete API
+# Flint API
 
 Base URL: `https://melete.jaybulb.com`
 
@@ -179,7 +179,7 @@ Says whether password reset and verification mail can go out. It sends nothing. 
 
 ## WebMCP
 
-With the app open, Melete registers tools on `document.modelContext`. Each one reuses the token already in `localStorage`. Source: `webmcp.js`.
+With the app open, Flint registers tools on `document.modelContext`. Each one reuses the token already in `localStorage`. Source: `webmcp.js`.
 
 ### Read-only
 

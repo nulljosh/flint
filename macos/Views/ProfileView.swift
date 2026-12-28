@@ -63,7 +63,7 @@ struct ProfileView: View {
                         }
                     }
 
-                    MeleteProSection(appState: appState)
+                    FlintProSection(appState: appState)
 
                     Section {
                         HStack {

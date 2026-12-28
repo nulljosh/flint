@@ -12,11 +12,11 @@
 		0DA8464B782EC5057443201A /* TestConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DA6DEB697386AA92D534E1F /* TestConfig.swift */; };
 		110F709FCED373712A6A5C27 /* NewPostsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F5844D9EA389D73E389F28 /* NewPostsProvider.swift */; };
 		1821FA9110E0C2C3CBC5FE8D /* AuthResponseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D348ED375049F4C67B5FF78 /* AuthResponseTests.swift */; };
-		1BF0F0E138C630C82E0445F7 /* Melete.icon in Resources */ = {isa = PBXBuildFile; fileRef = DE13122BBDE74F1267B7DA2C /* Melete.icon */; };
+		1BF0F0E138C630C82E0445F7 /* Flint.icon in Resources */ = {isa = PBXBuildFile; fileRef = DE13122BBDE74F1267B7DA2C /* Flint.icon */; };
 		1F51D19D0D3960BB3465082C /* MockSparkAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = D097456B9B4019A62DAFD19A /* MockSparkAPI.swift */; };
 		3BE18CFD6685BBBE0A74BDE0 /* WidgetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0898E71C0CEFF299EFBFA853 /* WidgetModels.swift */; };
 		3D75CDDDAB6B65F8E190B7CE /* WhatsNewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC7338A6C51A23B1D31EB50 /* WhatsNewSheet.swift */; };
-		4034EBBED4C1506FED1E3A12 /* Melete.storekit in Resources */ = {isa = PBXBuildFile; fileRef = CEEE2E0C9F174CC022A29166 /* Melete.storekit */; };
+		4034EBBED4C1506FED1E3A12 /* Flint.storekit in Resources */ = {isa = PBXBuildFile; fileRef = CEEE2E0C9F174CC022A29166 /* Flint.storekit */; };
 		40AD05F2148EC4FE7998C284 /* IdeaBaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1501FA47BBCDCBAF7F4F3F27 /* IdeaBaseView.swift */; };
 		47A294EE4FE183EBBF7397CD /* UserProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B888EDFCBF793441DF737D48 /* UserProfileTests.swift */; };
 		558F7196EF9181CD1879CF32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B23B07DDF4343882C014BB40 /* Assets.xcassets */; };
@@ -40,7 +40,7 @@
 		97CBE740A5A457220F61E699 /* StatsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1114D8BA2035618B0257D59B /* StatsProvider.swift */; };
 		9F9F7726F543B6313CE1A5BF /* PreviewScreenshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9BF0680CE0AA4A14B68BFE5 /* PreviewScreenshot.swift */; };
 		A77AF658176A95B3518E9367 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8066E9F0AA52570427CCF917 /* TutorialView.swift */; };
-		AEA364BAFE624C0DC3045F98 /* MeletePro.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4B7C9C1603F98903F166C9 /* MeletePro.swift */; };
+		AEA364BAFE624C0DC3045F98 /* FlintPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4B7C9C1603F98903F166C9 /* FlintPro.swift */; };
 		B2C7691F3AF5015B8F832FC6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9F409F5381BF64DA334DD8 /* ContentView.swift */; };
 		BD2E236DE4521AB57EE48AB1 /* CommentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B965FAC4CDC7FEF516075210 /* CommentTests.swift */; };
 		C280CE545C52E93DEE86FA5D /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5497E6B6C0D4670DC78769C /* UserProfile.swift */; };
@@ -134,12 +134,12 @@
 		BEB8045E1001B98A7884DA94 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C42389D2B2CA4C7C815C9B52 /* SparkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkApp.swift; sourceTree = "<group>"; };
 		CC65BD59C2B1BE6E8F51A6E8 /* PaywallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallTests.swift; sourceTree = "<group>"; };
-		CEEE2E0C9F174CC022A29166 /* Melete.storekit */ = {isa = PBXFileReference; path = Melete.storekit; sourceTree = "<group>"; };
+		CEEE2E0C9F174CC022A29166 /* Flint.storekit */ = {isa = PBXFileReference; path = Flint.storekit; sourceTree = "<group>"; };
 		D097456B9B4019A62DAFD19A /* MockSparkAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSparkAPI.swift; sourceTree = "<group>"; };
 		D9BF0680CE0AA4A14B68BFE5 /* PreviewScreenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewScreenshot.swift; sourceTree = "<group>"; };
 		DDD1FBE0D0FF8E95A872574E /* SparkWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkWidgets.swift; sourceTree = "<group>"; };
-		DE13122BBDE74F1267B7DA2C /* Melete.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Melete.icon; sourceTree = "<group>"; };
-		DE4B7C9C1603F98903F166C9 /* MeletePro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeletePro.swift; sourceTree = "<group>"; };
+		DE13122BBDE74F1267B7DA2C /* Flint.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Flint.icon; sourceTree = "<group>"; };
+		DE4B7C9C1603F98903F166C9 /* FlintPro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintPro.swift; sourceTree = "<group>"; };
 		DEDB4F0354EF85FF30A02E6B /* StatsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsWidget.swift; sourceTree = "<group>"; };
 		DF0AE766ACE7A24B15BEB2FF /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
 		E728DDE98FE9515F106C533D /* HotPostsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotPostsWidget.swift; sourceTree = "<group>"; };
@@ -176,7 +176,7 @@
 			children = (
 				B23B07DDF4343882C014BB40 /* Assets.xcassets */,
 				1F9F409F5381BF64DA334DD8 /* ContentView.swift */,
-				DE13122BBDE74F1267B7DA2C /* Melete.icon */,
+				DE13122BBDE74F1267B7DA2C /* Flint.icon */,
 				BEB8045E1001B98A7884DA94 /* PrivacyInfo.xcprivacy */,
 				C42389D2B2CA4C7C815C9B52 /* SparkApp.swift */,
 				8066E9F0AA52570427CCF917 /* TutorialView.swift */,
@@ -226,7 +226,7 @@
 		64E65DF57DE103802B6BE041 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
-				CEEE2E0C9F174CC022A29166 /* Melete.storekit */,
+				CEEE2E0C9F174CC022A29166 /* Flint.storekit */,
 				CC65BD59C2B1BE6E8F51A6E8 /* PaywallTests.swift */,
 				D9BF0680CE0AA4A14B68BFE5 /* PreviewScreenshot.swift */,
 				72094F9C74ACA143D955E51E /* PromoTour.swift */,
@@ -258,7 +258,7 @@
 				8FD2C85A39659E31EED12AB1 /* AppStoreMatches.swift */,
 				533C37E3AB78C82195288961 /* CommentsView.swift */,
 				1501FA47BBCDCBAF7F4F3F27 /* IdeaBaseView.swift */,
-				DE4B7C9C1603F98903F166C9 /* MeletePro.swift */,
+				DE4B7C9C1603F98903F166C9 /* FlintPro.swift */,
 				F656FEC0FF8EC5216B8FD797 /* PostDetailView.swift */,
 			);
 			path = Views;
@@ -383,7 +383,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					40D76FD763A5379E193137FA = {
 						DevelopmentTeam = QMM486NPYC;
@@ -440,7 +440,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4034EBBED4C1506FED1E3A12 /* Melete.storekit in Resources */,
+				4034EBBED4C1506FED1E3A12 /* Flint.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -449,7 +449,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				558F7196EF9181CD1879CF32 /* Assets.xcassets in Resources */,
-				1BF0F0E138C630C82E0445F7 /* Melete.icon in Resources */,
+				1BF0F0E138C630C82E0445F7 /* Flint.icon in Resources */,
 				E73F9E09BB94CA8749EB87DB /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -496,7 +496,7 @@
 				8F53072EDDDECD2E789C5511 /* IdeaBase.swift in Sources */,
 				40AD05F2148EC4FE7998C284 /* IdeaBaseView.swift in Sources */,
 				F3249EC16F76847B4ABE6791 /* KeychainHelper.swift in Sources */,
-				AEA364BAFE624C0DC3045F98 /* MeletePro.swift in Sources */,
+				AEA364BAFE624C0DC3045F98 /* FlintPro.swift in Sources */,
 				F361F22BB3C34D1A7D88488F /* Post.swift in Sources */,
 				CE35E7446382823EF3060490 /* PostDetailView.swift in Sources */,
 				7FE504150AE2C080933FDAFF /* SparkAPI.swift in Sources */,
@@ -571,13 +571,13 @@
 		33114364F6CE0401B88E8F82 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Melete;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Flint;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Spark.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Melete;
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -812,13 +812,13 @@
 		FFF81DE56A1C2039DCE38693 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Melete;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Flint;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Spark.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Melete;
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

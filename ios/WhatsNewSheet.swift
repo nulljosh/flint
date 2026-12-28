@@ -1,11 +1,10 @@
 import SwiftUI
 
-private let whatsNewVersion = "3.2"
+private let whatsNewVersion = "3.4"
 private let whatsNewRows: [(icon: String, text: String)] = [
-    ("flame", "A new name: Melete, the Muse of thought. A new icon to match."),
-    ("rectangle.grid.1x2", "A simpler feed: a title, a pitch and votes."),
-    ("magnifyingglass", "Open any idea to see what is already on the App Store."),
-    ("arrow.up.arrow.down", "One switch for New or Trending."),
+    ("flame", "A new name: Flint. It strikes the spark. A new icon to match."),
+    ("hand.tap", "Bigger vote buttons, and voting signed out takes you to sign in."),
+    ("accessibility", "Easier to use with VoiceOver, large text and Reduce Motion."),
 ]
 
 struct WhatsNewSheet: View {
@@ -24,7 +23,7 @@ struct WhatsNewSheet: View {
             }
             .sheet(isPresented: $isPresented) {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("New in Melete \(whatsNewVersion)")
+                    Text("New in Flint \(whatsNewVersion)")
                         .font(.title2.bold())
 
                     VStack(alignment: .leading, spacing: 16) {

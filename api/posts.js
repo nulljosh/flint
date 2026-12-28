@@ -228,8 +228,8 @@ module.exports = async function handler(req, res) {
       const limit = Number.parseInt(req.query && req.query.limit, 10);
       const offset = Number.parseInt(req.query && req.query.offset, 10);
       const { posts } = await getPostsFromDataSource({
-        limit: Number.isFinite(limit) ? limit : undefined,
-        offset: Number.isFinite(offset) ? offset : undefined
+        limit: Number.isFinite(limit) ? Math.min(Math.max(limit, 1), 1000) : undefined,
+        offset: Number.isFinite(offset) ? Math.max(offset, 0) : undefined
       });
       const user = parseToken(req.headers.authorization, req.headers.cookie);
       return res.status(200).json({ posts: await attachMyVotes(posts, user) });

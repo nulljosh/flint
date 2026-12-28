@@ -10,7 +10,7 @@ struct HotPostsWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("Hot Posts")
-        .description("Top trending ideas on Melete.")
+        .description("Top trending ideas on Flint.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
@@ -174,5 +174,5 @@ struct HotPostsWidgetView: View {
 }
 
 extension Color {
-    static let sparkBlue = Color(red: 77/255, green: 124/255, blue: 69/255) // lily-pad green #4d7c45
+    static let sparkBlue = Color(red: 185/255, green: 60/255, blue: 8/255) // ember #b93c08
 }

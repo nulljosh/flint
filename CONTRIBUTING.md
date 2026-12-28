@@ -1,10 +1,10 @@
-# Contributing to Melete
+# Contributing to Flint
 
 ## Setup
 
 ```
-git clone https://github.com/nulljosh/melete.git
-cd melete
+git clone https://github.com/nulljosh/flint.git
+cd flint
 npm install
 ```
 

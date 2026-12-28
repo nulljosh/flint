@@ -96,7 +96,8 @@ final class SparkAPI: SparkAPIProtocol, Sendable {
         let (data, response) = try await session.data(for: req)
         guard let http = response as? HTTPURLResponse else { throw APIError.badResponse(0) }
 
-        if http.statusCode == 401 {
+        // A 401 on a request that carried no token is a wrong password, not an expired session.
+        if http.statusCode == 401, req.value(forHTTPHeaderField: "Authorization") != nil {
             NotificationCenter.default.post(name: Self.unauthorizedNotification, object: nil)
             throw APIError.unauthorized
         }
@@ -135,7 +136,7 @@ final class SparkAPI: SparkAPIProtocol, Sendable {
         return encoded
     }
 
-    // MARK: - Melete Pro
+    // MARK: - Flint Pro
 
     func proStatus() async throws -> ProStatus {
         try await perform(try request("/api/stripe?action=status", auth: true))

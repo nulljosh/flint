@@ -3,7 +3,7 @@
 //   GET             redirects to Apple
 //   POST            Apple's form_post callback, carrying the identity token
 const crypto = require('crypto');
-const { parseCookie } = require('../store');
+const { parseCookie, sendSignedInPage } = require('../store');
 const { APPLE_ISSUER, signInAppleUser, verifyWithApple } = require('./apple');
 
 // Lax would drop the cookie on Apple's cross-site POST, so it has to be None.
@@ -75,16 +75,7 @@ module.exports = async function handler(req, res) {
     });
     if (!account) return fail('apple_create');
 
-    // Store the token the way app.html's login() does. A page, not a redirect, keeps it out of the URL.
-    const js = value => JSON.stringify(value).replace(/</g, '\\u003c');
-    const { token, username, userId } = account;
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-store');
-    return res.status(200).send(`<!doctype html><title>Melete</title><script>
-localStorage.setItem('spark_token', ${js(token)});
-localStorage.setItem('spark_user', ${js(JSON.stringify({ username, userId }))});
-location.replace('/app.html');
-</script>`);
+    return sendSignedInPage(res, account);
   } catch (err) {
     console.error('[APPLE WEB]', err.message);
     return fail('apple_error');

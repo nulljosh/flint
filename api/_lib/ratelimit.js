@@ -1,8 +1,9 @@
 const store = new Map();
 
 function getIp(req) {
-  const fwd = req.headers['x-forwarded-for'];
-  return (fwd ? fwd.split(',')[0].trim() : null) || req.socket?.remoteAddress || 'unknown';
+  // Cloudflare sets cf-connecting-ip itself. The first x-forwarded-for entry is whatever the caller typed,
+  // so trusting it let anyone dodge every limit by sending a new one each time.
+  return (req.headers || {})['cf-connecting-ip'] || req.socket?.remoteAddress || 'unknown';
 }
 
 function checkRateLimit(key, limit, windowMs) {

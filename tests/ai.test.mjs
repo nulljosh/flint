@@ -207,7 +207,7 @@ describe('build writes a working page for an idea', () => {
   });
   const build = async (from = 'ip-' + ip++, signedIn = true) => {
     const { res, state } = mkRes();
-    const headers = { 'x-forwarded-for': from };
+    const headers = { 'cf-connecting-ip': from };
     if (signedIn) headers.authorization = 'Bearer ' + issueToken({ username: 'ana', userId: 'user-ana' });
     await ai({ method: 'POST', headers, query: { type: 'build' }, body: { id: 'post-1' } }, res);
     return state;

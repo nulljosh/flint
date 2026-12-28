@@ -9,7 +9,7 @@ struct KeychainHelper {
             kSecValueData as String: data,
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         ]
-        SecItemDelete(query as CFDictionary)
+        delete(key: key)
         SecItemAdd(query as CFDictionary, nil)
     }
 

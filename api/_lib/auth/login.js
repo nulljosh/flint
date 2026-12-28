@@ -6,43 +6,21 @@ const {
   verifyPassword
 } = require('../store');
 
-const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
-const RATE_LIMIT_MAX_ATTEMPTS = 10;
-// In-memory limiter is acceptable for this low-traffic app, but it resets on cold start.
-const loginAttemptsByIp = new Map();
-
-function getClientIp(req) {
-  const forwardedFor = (req.headers || {})['x-forwarded-for'];
-
-  if (typeof forwardedFor === 'string' && forwardedFor.trim()) {
-    return forwardedFor.split(',')[0].trim();
-  }
-
-  return req.socket?.remoteAddress || 'unknown';
-}
+const { getIp, checkRateLimit } = require('../ratelimit');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const clientIp = getClientIp(req);
-  const now = Date.now();
-  const recentAttempts = (loginAttemptsByIp.get(clientIp) || []).filter(
-    (timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS
-  );
-
-  if (recentAttempts.length >= RATE_LIMIT_MAX_ATTEMPTS) {
-    loginAttemptsByIp.set(clientIp, recentAttempts);
+  // In-memory limiter is acceptable for this low-traffic app, but it resets on cold start.
+  if (!checkRateLimit('login:' + getIp(req), 10, 5 * 60_000)) {
     return res.status(429).json({ error: 'Too many login attempts. Try again later.' });
   }
 
-  recentAttempts.push(now);
-  loginAttemptsByIp.set(clientIp, recentAttempts);
-
   const { username, password } = req.body || {};
 
-  if (!username || !password) {
+  if (!username || !password || typeof username !== 'string' || typeof password !== 'string') {
     return res.status(400).json({ error: 'Username and password are required' });
   }
 

@@ -13,7 +13,7 @@ const auth = 'Bearer ' + issueToken({ username: 'ana', userId: 'user-ana' });
 const run = async (handler, req) => {
   const out = {};
   const res = { status: c => ((out.status = c), res), json: b => ((out.body = b), res), setHeader: () => res };
-  await handler({ method: 'GET', query: {}, headers: { authorization: auth, 'x-forwarded-for': String(Math.random()) }, body: {}, ...req }, res);
+  await handler({ method: 'GET', query: {}, headers: { authorization: auth, 'cf-connecting-ip': String(Math.random()) }, body: {}, ...req }, res);
   return out;
 };
 

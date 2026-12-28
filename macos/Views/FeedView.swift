@@ -99,7 +99,7 @@ struct FeedView: View {
             }
             .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
         }
-        .navigationTitle("Melete")
+        .navigationTitle("Flint")
         .toolbar {
             ToolbarItem(placement: .automatic) {
                 Button {

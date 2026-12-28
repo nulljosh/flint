@@ -1,5 +1,5 @@
 const { sparkRequest } = require('../spark');
-const { createSession, issueToken, setSessionCookie } = require('../store');
+const { createSession, issueToken, sendSignedInPage, setSessionCookie } = require('../store');
 
 const SITE_URL = process.env.SITE_URL || 'https://melete.jaybulb.com';
 
@@ -25,14 +25,14 @@ async function getGithubUser(token) {
   const user = await userRes.json();
   const emails = await emailRes.json();
   const primary = Array.isArray(emails) ? emails.find(e => e.primary && e.verified) : null;
-  return { id: String(user.id), login: user.login, email: primary?.email || user.email || null, avatar: user.avatar_url || null };
+  return { id: String(user.id), login: user.login, email: primary?.email || null, avatar: user.avatar_url || null };
 }
 
 module.exports = async function handler(req, res) {
   const { code, error, state } = req.query;
   const expected = /(?:^|;\s*)gh_state=([a-f0-9]+)/.exec(req.headers?.cookie || '')?.[1];
   if (error || !code || !expected || state !== expected) {
-    return res.writeHead(302, { Location: `${SITE_URL}/?auth_error=github_denied` }).end();
+    return res.writeHead(302, { Location: `${SITE_URL}/app.html?auth_error=github_denied` }).end();
   }
   if (!process.env.GITHUB_CLIENT_ID || !process.env.GITHUB_CLIENT_SECRET) {
     return res.status(501).json({ error: 'GitHub OAuth not configured' });
@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const accessToken = await getGithubToken(code);
-    if (!accessToken) return res.writeHead(302, { Location: `${SITE_URL}/?auth_error=github_token` }).end();
+    if (!accessToken) return res.writeHead(302, { Location: `${SITE_URL}/app.html?auth_error=github_token` }).end();
 
     const gh = await getGithubUser(accessToken);
 
@@ -82,19 +82,17 @@ module.exports = async function handler(req, res) {
       user = Array.isArray(newRows) ? newRows[0] : newRows;
     }
 
-    if (!user) return res.writeHead(302, { Location: `${SITE_URL}/?auth_error=github_create` }).end();
+    if (!user) return res.writeHead(302, { Location: `${SITE_URL}/app.html?auth_error=github_create` }).end();
 
     const mapped = { userId: user.user_id || user.id, username: user.username, email: user.email };
     const token = issueToken(mapped);
     const session = createSession({ user: mapped, token });
     setSessionCookie(res, session.id);
 
-    // Pass JWT to frontend via query param so it can be stored in localStorage
-    res.writeHead(302, { Location: `${SITE_URL}/?github_token=${encodeURIComponent(token)}` });
-    res.end();
+    return sendSignedInPage(res, { token, username: mapped.username, userId: mapped.userId });
   } catch (err) {
     console.error('[GITHUB OAUTH]', err.message);
-    res.writeHead(302, { Location: `${SITE_URL}/?auth_error=github_error` });
+    res.writeHead(302, { Location: `${SITE_URL}/app.html?auth_error=github_error` });
     res.end();
   }
 };

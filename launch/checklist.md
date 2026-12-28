@@ -1,4 +1,4 @@
-# Launch checklist, Melete
+# Launch checklist, Flint
 
 - [ ] Pick a launch day (Tue–Thu)
 - [ ] Pick a hunter

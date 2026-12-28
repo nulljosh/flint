@@ -197,11 +197,11 @@ struct TutorialView: View {
 
     private var caption: some View {
         let (title, body): (String, String) = switch step {
-        case 0: ("New ideas every day", "Melete writes a few each day. People drop theirs in too.")
+        case 0: ("New ideas every day", "Flint writes a few each day. People drop theirs in too.")
         case 1: ("Tap the arrow", "The good ones float to the top. Tap again to take your vote back.")
         case 2: ("Open it", "Every idea gets a build brief: what to make and how, written in seconds.")
         case 3: ("Stuck? Brainstorm", "Pick a topic and it writes three ideas for you.")
-        default: ("Join Melete", "Post ideas, vote, comment, and get the 9am idea.")
+        default: ("Join Flint", "Post ideas, vote, comment, and get the 9am idea.")
         }
         return VStack(spacing: 8) {
             Text(title).font(.title2.bold())

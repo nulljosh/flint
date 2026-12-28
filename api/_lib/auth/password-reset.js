@@ -10,7 +10,7 @@ async function sendResetEmail(email, token) {
   const resetLink = `${baseUrl()}/reset-password?token=${token}`;
   return sendMail({
     to: email,
-    subject: 'Melete: reset your password',
+    subject: 'Flint: reset your password',
     text: `You requested a password reset.\n\nClick here to reset your password:\n${resetLink}\n\nThis link expires in 1 hour.\n\nIf you didn't request this, ignore this email.`,
     html: `<p>You requested a password reset.</p><p><a href="${resetLink}">Click here to reset your password</a></p><p>This link expires in 1 hour.</p><p>If you didn't request this, ignore this email.</p>`,
   });
@@ -29,7 +29,7 @@ module.exports = async function handler(req, res) {
       return res.status(429).json({ error: 'Too many requests. Try again later.' });
     }
     const { username, email } = req.body || {};
-    if (!username && !email) {
+    if ((!username && !email) || [username, email].some(v => v && typeof v !== 'string')) {
       return res.status(400).json({ error: 'Username or email is required' });
     }
     // The generic message below deliberately hides whether an account exists.
@@ -67,7 +67,7 @@ module.exports = async function handler(req, res) {
     if (!token || !password) {
       return res.status(400).json({ error: 'Token and password are required' });
     }
-    if (password.length < 6) {
+    if (typeof token !== 'string' || typeof password !== 'string' || password.length < 6) {
       return res.status(400).json({ error: 'Password must be at least 6 characters' });
     }
     try {

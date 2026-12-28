@@ -1,5 +1,5 @@
-// Melete Pro. The subscriptions live in the shared API (jaybulb-api src/pro.js), which sells through Stripe;
-// Melete has its own accounts, so this server asks on the signed-in person's behalf with the service key.
+// Flint Pro. The subscriptions live in the shared API (jaybulb-api src/pro.js), which sells through Stripe;
+// Flint has its own accounts, so this server asks on the signed-in person's behalf with the service key.
 const { getSparkConfig } = require('./spark');
 
 // Brainstorms in any 24 hours. Everything else about posting, voting and commenting is free.

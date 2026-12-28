@@ -24,7 +24,7 @@ module.exports = async function handler(req, res) {
   if (!user) return res.status(401).json({ error: 'Authentication required' });
 
   const { image, format } = req.body || {};
-  if (!image) return res.status(400).json({ error: 'image (base64) required' });
+  if (!image || typeof image !== 'string') return res.status(400).json({ error: 'image (base64) required' });
 
   const isSvg = format === 'svg';
   const ext = isSvg ? 'svg' : 'jpg';
@@ -52,6 +52,6 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true, avatarUrl });
   } catch (err) {
     console.error('[avatar] Error:', err.message);
-    return res.status(500).json({ error: err.message || 'Upload failed' });
+    return res.status(500).json({ error: 'Upload failed' });
   }
 };

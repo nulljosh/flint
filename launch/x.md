@@ -1,4 +1,4 @@
-1/ Most idea notes die in a notes app. Melete is a feed for them instead: post, vote, discuss, and every idea grows a build spec and a plan on its own, written server-side.
+1/ Most idea notes die in a notes app. Flint is a feed for them instead: post, vote, discuss, and every idea grows a build spec and a plan on its own, written server-side.
 
 2/ A cron worker also drops fresh AI-generated ideas every day, so the feed is never empty. Sort by New or Trending, and open an idea to see what is already on the App Store.
 

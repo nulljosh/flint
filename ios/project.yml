@@ -11,8 +11,8 @@ packages:
 settings:
   DEVELOPMENT_TEAM: QMM486NPYC
   SWIFT_VERSION: "6.0"
-  MARKETING_VERSION: "3.2"
-  CURRENT_PROJECT_VERSION: "202611070835"
+  MARKETING_VERSION: "3.4"
+  CURRENT_PROJECT_VERSION: "202612281400"
 schemes:
   Spark:
     build:
@@ -42,14 +42,14 @@ targets:
       - Assets.xcassets
       - PrivacyInfo.xcprivacy
       # Icon Composer document, Liquid Glass layers. AppIcon.appiconset stays as the flat fallback.
-      - path: Melete.icon
+      - path: Flint.icon
         type: file
         buildPhase: resources
     settings:
       INFOPLIST_FILE: Info.plist
       PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.spark
-      INFOPLIST_KEY_CFBundleDisplayName: Melete
-      ASSETCATALOG_COMPILER_APPICON_NAME: Melete
+      INFOPLIST_KEY_CFBundleDisplayName: Flint
+      ASSETCATALOG_COMPILER_APPICON_NAME: Flint
       ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
       CODE_SIGN_STYLE: Manual
       CODE_SIGN_IDENTITY: "iPhone Distribution"
@@ -85,7 +85,7 @@ targets:
     sources:
       - path: UITests
         excludes: ["*.storekit"]
-      - path: UITests/Melete.storekit   # the plans PaywallTests shows
+      - path: UITests/Flint.storekit   # the plans PaywallTests shows
         buildPhase: resources
     dependencies:
       - target: Spark
@@ -113,7 +113,7 @@ targets:
     info:
       path: ../widgets-ios/Info.plist
       properties:
-        CFBundleDisplayName: Melete Widgets
+        CFBundleDisplayName: Flint Widgets
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

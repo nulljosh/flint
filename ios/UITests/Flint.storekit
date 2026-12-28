@@ -1,5 +1,5 @@
 {
-  "identifier": "MELETE00",
+  "identifier": "FLINT000",
   "nonRenewingSubscriptions": [],
   "products": [],
   "settings": {
@@ -12,7 +12,7 @@
     {
       "id": "22724208",
       "localizations": [],
-      "name": "Melete Pro",
+      "name": "Flint Pro",
       "subscriptions": [
         {
           "adHocOffers": [],
@@ -29,13 +29,13 @@
           "localizations": [
             {
               "description": "20 brainstorms a day, ideas on top 24 hours",
-              "displayName": "Melete Pro Yearly",
+              "displayName": "Flint Pro Yearly",
               "locale": "en_US"
             }
           ],
           "productID": "com.heyitsmejosh.spark.pro.yearly",
           "recurringSubscriptionPeriod": "P1Y",
-          "referenceName": "Melete Pro Yearly",
+          "referenceName": "Flint Pro Yearly",
           "subscriptionGroupID": "22724208",
           "type": "RecurringSubscription",
           "winbackOffers": []
@@ -55,13 +55,13 @@
           "localizations": [
             {
               "description": "20 brainstorms a day, ideas on top 24 hours",
-              "displayName": "Melete Pro Monthly",
+              "displayName": "Flint Pro Monthly",
               "locale": "en_US"
             }
           ],
           "productID": "com.heyitsmejosh.spark.pro.monthly",
           "recurringSubscriptionPeriod": "P1M",
-          "referenceName": "Melete Pro Monthly",
+          "referenceName": "Flint Pro Monthly",
           "subscriptionGroupID": "22724208",
           "type": "RecurringSubscription",
           "winbackOffers": []

@@ -7,8 +7,8 @@ options:
 settings:
   DEVELOPMENT_TEAM: QMM486NPYC
   SWIFT_VERSION: "6.0"
-  MARKETING_VERSION: "3.2"
-  CURRENT_PROJECT_VERSION: "202611070835"
+  MARKETING_VERSION: "3.4"
+  CURRENT_PROJECT_VERSION: "202612281400"
 targets:
   SparkMac:
     type: application
@@ -22,9 +22,9 @@ targets:
       - SparkApp.swift
       - TutorialView.swift
       - Assets.xcassets
-      - path: ../ios/Views/MeletePro.swift   # one file for both apps
+      - path: ../ios/Views/FlintPro.swift   # one file for both apps
       # Icon Composer document, Liquid Glass layers. AppIcon.appiconset stays as the flat fallback.
-      - path: Melete.icon
+      - path: Flint.icon
         type: file
         buildPhase: resources
     settings:
@@ -33,7 +33,7 @@ targets:
       GENERATE_INFOPLIST_FILE: YES
       MACOSX_DEPLOYMENT_TARGET: "14.0"
       CODE_SIGN_STYLE: Automatic
-      ASSETCATALOG_COMPILER_APPICON_NAME: Melete
+      ASSETCATALOG_COMPILER_APPICON_NAME: Flint
       ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
       INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
       # iOS sets this in ios/Info.plist; macOS generates its plist, so without
@@ -45,8 +45,8 @@ targets:
       # on device as "SparkMac". "Mac" in a display name is an Apple trademark
       # violation (same rejection that hit Lexly Mac). Target/scheme/bundle ID
       # deliberately left alone — wiring, not branding.
-      INFOPLIST_KEY_CFBundleDisplayName: Melete
-      PRODUCT_NAME: Melete
+      INFOPLIST_KEY_CFBundleDisplayName: Flint
+      PRODUCT_NAME: Flint
     entitlements:
       path: SparkMac.entitlements
       properties:

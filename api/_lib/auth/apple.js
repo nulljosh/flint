@@ -117,7 +117,9 @@ async function signInAppleUser(res, { appleId, email, fullName }) {
       await sparkRequest(`users?id=eq.${user.id}`, {
         method: 'PATCH',
         useServiceRole: true,
-        body: { apple_id: appleId }
+        // Apple just proved this address. If the account never did, whoever registered it may not own it:
+        // drop their password, as github-callback.js does.
+        body: { apple_id: appleId, ...(user.verified ? {} : { verified: true, password_hash: null, password_salt: null }) }
       }).catch(() => {});
     }
   }
@@ -175,7 +177,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Apple Sign In is misconfigured' });
   }
 
-  const { identityToken, fullName, email: clientEmail } = req.body || {};
+  const { identityToken, fullName } = req.body || {};
   if (!identityToken) {
     return res.status(400).json({ error: 'identityToken is required' });
   }
@@ -188,10 +190,9 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: 'Invalid Apple credentials' });
   }
 
-  // Apple only returns email/name on the FIRST authorization. Every later
-  // sign-in carries just `sub`, so stored values are the source of truth and
-  // the client-supplied ones are a first-run fallback only.
-  const email = payload.email || clientEmail || null;
+  // Only the address inside Apple's signed token counts. The one in the request body is whatever the caller
+  // typed, and linking by it handed over any account whose email you knew.
+  const email = payload.email || null;
 
   try {
     const account = await signInAppleUser(res, { appleId: payload.sub, email, fullName });
