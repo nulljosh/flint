@@ -6,7 +6,7 @@ extension Color {
     /// Spark primary blue — matches the app's sparkBlue
 #if os(macOS)
     static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1, green: 0.863, blue: 0, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
+        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 0.949, green: 0.788, blue: 0.298, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
     })
 #else
     static let sparkBlue = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.949, green: 0.788, blue: 0.298, alpha: 1) : UIColor(white: 0.067, alpha: 1) })

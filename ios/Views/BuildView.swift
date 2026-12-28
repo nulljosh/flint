@@ -50,6 +50,8 @@ struct BuildSection: View {
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(building)
+            .frame(maxWidth: 360)
+            .frame(maxWidth: .infinity)
             if !appState.isLoggedIn {
                 Text("Free to browse. Building needs an account.")
                     .font(.footnote).foregroundStyle(.secondary)

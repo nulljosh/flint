@@ -70,7 +70,7 @@ struct FeedView: View {
                         PostRow(post: post, rank: sortMode == .hot ? place + 1 : nil)
                             .tag(post)
                     }
-                    .listStyle(.inset(alternatesRowBackgrounds: true))
+                    .listStyle(.inset)
                     // A yellow selection would put white text on yellow.
                     .tint(.gray)
                     // Open on the top idea rather than an empty pane. Every Mac

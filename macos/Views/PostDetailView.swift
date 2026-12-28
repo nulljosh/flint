@@ -29,13 +29,28 @@ struct PostDetailView: View {
                 Text(currentPost.content ?? "")
                     .font(.body)
                     .textSelection(.enabled)
-                ForEach([("Spec", currentPost.enrichmentSpec), ("Build plan", currentPost.enrichmentPlan)], id: \.0) { heading, text in
-                    if let text, !text.isEmpty {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(heading).font(.headline)
-                            Text(text).font(.body).textSelection(.enabled)
+                if !currentPost.id.hasPrefix("seed-") {
+                    BuildSection(postId: currentPost.id)
+                        .id(currentPost.id)
+                }
+
+                // Written for whoever builds it, so it stays folded away from everyone else.
+                if !(currentPost.enrichmentSpec ?? "").isEmpty || !(currentPost.enrichmentPlan ?? "").isEmpty {
+                    DisclosureGroup("Notes for builders") {
+                        VStack(alignment: .leading, spacing: 16) {
+                        ForEach([("Spec", currentPost.enrichmentSpec), ("Build plan", currentPost.enrichmentPlan)], id: \.0) { heading, text in
+                            if let text, !text.isEmpty {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(heading).font(.headline)
+                                    Text(text).font(.body).textSelection(.enabled)
+                                }
+                            }
                         }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 8)
                     }
+                    .font(.headline)
                 }
 
                 HStack(spacing: 14) {
@@ -67,11 +82,6 @@ struct PostDetailView: View {
                     ShareLink(item: "\(currentPost.title)\n\n\(currentPost.content ?? "")") {
                         Image(systemName: "square.and.arrow.up")
                     }
-                }
-
-                if !currentPost.id.hasPrefix("seed-") {
-                    BuildSection(postId: currentPost.id)
-                        .id(currentPost.id)
                 }
 
                 Divider()

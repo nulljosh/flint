@@ -25,13 +25,28 @@ struct PostDetailView: View {
                     .font(.body)
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
-                ForEach([("Spec", detail.enrichmentSpec), ("Build plan", detail.enrichmentPlan)], id: \.0) { heading, text in
-                    if let text, !text.isEmpty {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(heading).font(.headline)
-                            Text(text).font(.body).fixedSize(horizontal: false, vertical: true)
+                if !currentPost.id.hasPrefix("seed-") {
+                    BuildSection(postId: currentPost.id)
+                        .id(currentPost.id)
+                }
+
+                // Written for whoever builds it, so it stays folded away from everyone else.
+                if !(detail.enrichmentSpec ?? "").isEmpty || !(detail.enrichmentPlan ?? "").isEmpty {
+                    DisclosureGroup("Notes for builders") {
+                        VStack(alignment: .leading, spacing: 16) {
+                        ForEach([("Spec", detail.enrichmentSpec), ("Build plan", detail.enrichmentPlan)], id: \.0) { heading, text in
+                            if let text, !text.isEmpty {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(heading).font(.headline)
+                                    Text(text).font(.body).fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
                         }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 8)
                     }
+                    .font(.headline)
                 }
 
                 HStack(spacing: 14) {
@@ -42,11 +57,6 @@ struct PostDetailView: View {
                         .contentTransition(.numericText(value: Double(currentPost.score)))
                         .animation(.spring(duration: 0.3), value: currentPost.score)
                     VoteButton(label: "down", icon: "arrow.down", postId: currentPost.id)
-                }
-
-                if !currentPost.id.hasPrefix("seed-") {
-                    BuildSection(postId: currentPost.id)
-                        .id(currentPost.id)
                 }
 
                 Divider()

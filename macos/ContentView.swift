@@ -135,9 +135,9 @@ struct ErrorBanner: View {
 extension Color {
     // ponytail: old name kept. It tints text (black, or yellow in the dark); bulb is the yellow fill.
     static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1, green: 0.863, blue: 0, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
+        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 0.949, green: 0.788, blue: 0.298, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
     })
-    static let bulb = Color(nsColor: NSColor(srgbRed: 1, green: 0.863, blue: 0, alpha: 1))
+    static let bulb = Color(nsColor: NSColor(srgbRed: 0.949, green: 0.788, blue: 0.298, alpha: 1))
     static let paper = dynamic(light: (1, 1, 1), dark: (0, 0, 0))
     static let card = dynamic(light: (0.961, 0.961, 0.969), dark: (0.110, 0.110, 0.118))
     static let hairline = dynamic(light: (0.898, 0.898, 0.918), dark: (0.220, 0.220, 0.227))
@@ -180,4 +180,5 @@ struct PrimaryButtonStyle: ButtonStyle {
 #Preview {
     ContentView()
         .environment(AppState())
+        .frame(width: 900, height: 600)
 }
