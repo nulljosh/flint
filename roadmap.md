@@ -46,3 +46,10 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 
 ## Ingested 2026-12-19
 - [ ] (Note "Melete") Refresh app and promote. Store check 2026-12-23: iOS 3.2 is live and 3.3 has not been sent yet; Mac 3.2 is live. The launch drafts in `launch/` now match the app (new ideas every day, Build it on the web). Still open: sending iOS 3.3 and the promotion steps (Product Hunt post, gallery retake, see 2026-12-17), which are the owner's call.
+
+## Flint, 2026-12-28
+- [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish.
+- [ ] Send the new iPhone and Mac versions to Apple (owner's yes first).
+- [ ] Rewrite the ~108 older wordy AI ideas in the feed.
+- [ ] Project Folder Pack: the built app says its download is ready, but the preview cannot download files. Fix the download.
+- [ ] flint.jaybulb.com had not loaded on the Mac Mini (cached DNS miss). Check it resolves there.
