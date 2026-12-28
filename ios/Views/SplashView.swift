@@ -6,11 +6,11 @@ struct SplashView: View {
     @State private var lit = false
     @State private var titleIn = false
 
-    private let ink = Color(hex: "ffffff")
+    private let ink = Color.primary
 
     var body: some View {
         ZStack {
-            Color(hex: "001f3f").ignoresSafeArea()
+            Color.paper.ignoresSafeArea()
 
             VStack(spacing: 24) {
                 // The mark in two pieces on one 200 pt canvas: the stone settles,
