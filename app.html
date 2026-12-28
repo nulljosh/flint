@@ -23,50 +23,32 @@
         /* Every token below must exist in BOTH blocks: an undefined var() is
            not inherited, it drops the declaration, which is how the light
            theme used to lose the fill on .btn and the avatar circle. */
-        /* Flint palette: the logo and heyitsmejosh.com/tokens.css. */
+        /* brand/BRAND.md: white or true black, cool greys, one accent. */
         :root[data-theme="dark"] {
-            --bg: #1c1a17;
-    --link: #ff9a4d;
-            --text: #f3ede0;
-            --surface: #26231f;
-            --surface2: #2f2b26;
-            --surface3: #35312b;
-            --text2: rgba(243,237,224,0.62);
-            --text3: rgba(243,237,224,0.62); /* .36 was under 3:1 for the text that uses it */
-            --text-secondary: rgba(243,237,224,0.62);
-            --border: #35312b;
-            --accent: #ff9a4d;
-            --on-accent: #1c1a17;
+            --bg: #000000; --surface: #1c1c1e; --surface2: #2c2c2e; --surface3: #3a3a3c;
+            --text: #f5f5f7; --text2: rgba(245,245,247,0.62); --text3: rgba(245,245,247,0.62); --text-secondary: rgba(245,245,247,0.62);
+            --border: #38383a; --accent: #ff9a4d; --link: #ff9a4d; --on-accent: #1d0c02;
             --modal-bg: rgba(0,0,0,0.75);
         }
         :root[data-theme="light"] {
-            --bg: #fafaf8;
-    --link: #b93c08;
-            --text: #1c1a17;
-            --surface: #ffffff;
-            --surface2: #f0efec;
-            --surface3: #e8e6e1;
-            --text2: rgba(28,26,23,0.62);
-            --text3: rgba(28,26,23,0.62); /* .36 was 2.2:1 */
-            --text-secondary: rgba(28,26,23,0.62);
-            --border: #e4e2dc;
-            --accent: #b93c08;
-            --on-accent: #ffffff;
-            --modal-bg: rgba(28,26,23,0.45);
+            --bg: #ffffff; --surface: #f5f5f7; --surface2: #e9e9ec; --surface3: #dedee2;
+            --text: #1d1d1f; --text2: rgba(29,29,31,0.62); --text3: rgba(29,29,31,0.62); --text-secondary: rgba(29,29,31,0.62);
+            --border: #e5e5ea; --accent: #b93c08; --link: #b93c08; --on-accent: #ffffff;
+            --modal-bg: rgba(0,0,0,0.4);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { overflow-x: hidden; }
         body { font-family: var(--font-body, var(--font, -apple-system, BlinkMacSystemFont, system-ui, 'Inter', sans-serif)); font-weight: 400; background: var(--bg); color: var(--text); padding: 20px; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; transition: background 0.2s, color 0.2s; }
         main { flex: 1; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .header-left h1 { font-size: 48px; display: flex; align-items: center; gap: 12px; }
+        .header { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 680px; margin: 0 auto 8px; }
+        .header-left h1 { font-size: 34px; line-height: 41px; letter-spacing: -0.022em; display: flex; align-items: center; gap: 12px; }
         /* Sized off the heading so the mark tracks the h1 at every breakpoint. */
         .logo-mark { width: 0.9em; height: 0.9em; border-radius: 0.18em; display: block; }
-        .header-right { display: flex; gap: 10px; align-items: center; }
-        .subtitle { color: var(--text3); margin-bottom: 40px; }
-        .auth-btn { background: var(--surface2); color: var(--text); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+        .header-right { display: flex; gap: 8px; align-items: center; }
+        .subtitle { color: var(--text3); width: 100%; max-width: 680px; margin: 0 auto 24px; font-size: 17px; line-height: 24px; }
+        .auth-btn { background: var(--surface2); color: var(--text); border: none; min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer; font-size: 14px; }
         .auth-btn:hover { background: var(--surface3); }
-        .theme-btn { background: var(--surface2); color: var(--text); border: none; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+        .theme-btn { background: var(--surface2); color: var(--text); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
         .theme-btn:hover { background: var(--surface3); }
         .user-info { color: var(--text2); font-weight: 500; }
         /* One idea at a time: a single reading column, not a grid of tiles. The
@@ -80,13 +62,13 @@
             .header-left h1 { font-size: 28px; gap: 8px; }
             .header-right { gap: 6px; flex-shrink: 0; }
             .auth-btn { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
-            .theme-btn, .bell-btn { width: 32px; height: 32px; }
+            .header-left h1 { line-height: 36px; }
         }
-        .idea { background: var(--surface); padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; }
-        .idea h2, .idea h3 { margin-bottom: 10px; font-size: 15px; line-height: 1.4; }
-        .idea p { color: var(--text2); margin-bottom: 15px; font-size: 13px; line-height: 1.5; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .idea { background: var(--surface); padding: 24px; border-radius: 28px; display: flex; flex-direction: column; }
+        .idea h2, .idea h3 { margin-bottom: 8px; font-size: 22px; line-height: 28px; letter-spacing: -0.015em; }
+        .idea p { color: var(--text2); margin-bottom: 16px; font-size: 17px; line-height: 24px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
         .votes { display: flex; gap: 15px; align-items: center; }
-        .vote-btn { background: var(--surface2); border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 16px; cursor: pointer; color: var(--text3); font-weight: 700; transition: background 0.15s, color 0.15s; }
+        .vote-btn { background: var(--surface2); border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 16px; cursor: pointer; color: var(--text3); font-weight: 700; transition: background 0.15s, color 0.15s; }
         .vote-btn:hover { background: var(--surface3); color: var(--text); }
         .vote-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .new-btn { position: fixed; bottom: 30px; right: 30px; background: var(--text); color: var(--bg); border: none; padding: 15px 30px; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
@@ -94,7 +76,7 @@
         .new-btn.hidden { display: none; }
         .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--modal-bg); padding: 20px; z-index: 1000; }
         .modal.show { display: flex; align-items: center; justify-content: center; }
-        .modal-box { background: var(--surface); padding: 30px; border-radius: 15px; width: 100%; max-width: 500px; border: 1px solid var(--border); overflow-y: auto; max-height: 85vh; }
+        .modal-box { background: var(--surface); padding: 32px; border-radius: 28px; width: 100%; max-width: 500px; border: 1px solid var(--border); overflow-y: auto; max-height: 85vh; }
         .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
         .tab { background: transparent; color: var(--text3); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; }
         .tab.active { background: var(--surface2); color: var(--text); }
@@ -110,13 +92,13 @@
         .error { color: #ff453a; font-size: 14px; margin-bottom: 10px; }
         .success { color: var(--accent); font-size: 14px; margin-bottom: 10px; }
         footer { margin-top: 60px; padding: 30px 0 20px; border-top: 1px solid var(--border); color: var(--text3); font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        footer a { color: var(--text3); text-decoration: none; }
+        footer a { color: var(--text3); text-decoration: none; display: inline-block; padding: 12px 4px; }
         footer a:hover { color: var(--accent); }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Notification bell */
         .bell-wrap { position: relative; }
-        .bell-btn { background: var(--surface2); color: var(--text); border: none; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .bell-btn { background: var(--surface2); color: var(--text); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .bell-btn:hover { background: var(--surface3); }
         .bell-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .bell-badge { position: absolute; top: -4px; right: -4px; background: #ff453a; color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
@@ -134,7 +116,7 @@
 
         /* Profile/Settings menu */
         .profile-menu { position: relative; }
-        .profile-menu-btn { background: var(--surface2); color: var(--text); border: none; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .profile-menu-btn { background: var(--surface2); color: var(--text); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
         .profile-menu-btn:hover { background: var(--surface3); }
         .profile-dropdown { display: none; position: absolute; top: 44px; right: 0; width: 180px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; z-index: 999; }
         .profile-dropdown.open { display: block; }
@@ -144,10 +126,13 @@
         .profile-dropdown-item.danger { color: #ff453a; }
         .profile-dropdown-item.danger:hover { background: rgba(255, 69, 58, 0.1); }
 
+        /* Controls inside a grey card sit on the page colour. */
+        .idea .vote-btn, .idea .comment, .idea input, .idea select, .idea .sort-btn:not(.active) { background: var(--bg); }
+
         /* Cards and comments */
         .idea { cursor: pointer; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .idea:hover { transform: translateY(-2px); }
-        .comment-count { color: var(--text3); font-size: 12px; margin-left: auto; }
+        .comment-count { color: var(--text3); font-size: 13px; margin-left: auto; }
         .comments-section { margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px; display: none; }
         .comments-section.open { display: block; }
         .idea.open p { -webkit-line-clamp: unset; }
@@ -159,7 +144,7 @@
         .comment-input-row button { flex-shrink: 0; width: auto; padding: 10px 16px; margin-bottom: 0; }
 
         /* Build it: the picture while it works, then the page inside a device frame. */
-        .build-btn { margin-left: auto; width: auto; padding: 9px 18px; font-size: 13px; }
+        .build-btn { margin-left: auto; width: auto; min-height: 44px; padding: 0 24px; background: var(--accent); color: var(--on-accent); }
         .build-btn + .comment-count { margin-left: 0; }
         .build-art { display: block; width: 160px; height: 160px; object-fit: cover; border-radius: 16px; margin: 12px auto 0; }
         .build-status { text-align: center; font-size: 13px; color: var(--text3); margin-top: 10px; }
@@ -173,8 +158,9 @@
 
         .sort-group { display: flex; gap: 8px; max-width: 680px; margin: 20px auto 24px; }
         .sort-btn {
-            padding: 8px 14px;
-            border-radius: 20px;
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 999px;
             cursor: pointer;
             font-size: 14px;
             transition: all 0.2s;
