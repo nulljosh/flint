@@ -349,7 +349,8 @@ async function handlePicture(req, res) {
   if (!parseToken(req.headers.authorization, req.headers.cookie)) return res.status(401).json({ error: 'Authentication required' });
   const { id } = req.body || {};
   if (!id) return res.status(400).json({ error: 'id required' });
-  if (!checkRateLimit('picture:' + getIp(req), 4, 60_000)) return res.status(429).json({ error: 'Too many requests' });
+  const who = parseToken(req.headers.authorization, req.headers.cookie).userId;
+  if (!checkRateLimit('picture:' + getIp(req), 4, 60_000) || !checkRateLimit('pictureday:' + who, 30, 86_400_000)) return res.status(429).json({ error: 'Too many requests' });
 
   const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content`);
   if (!Array.isArray(rows) || !rows.length) return res.status(404).json({ error: 'Post not found' });

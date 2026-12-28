@@ -14,13 +14,14 @@ A feed of ideas that people post, vote on and argue about. New ones show up on t
 - Post your own idea. Sign in to post, vote and comment
 - Upvote or downvote. The good ideas rise
 - Comment threads on every idea, and a Markdown export of each one
-- Five simple AI ideas a day, every three hours from 09:00 to 21:00 UTC. A judge throws out the generic ones before they post
+- Five AI ideas a day, every three hours from 09:00 to 21:00 UTC, written so a ten-year-old gets them. Several models pitch, a judge picks one
+- Build it: one button makes a working version and shows it in an iPhone, iPad or Mac frame
 - A build spec and a step-by-step plan for every idea, written on Cloudflare Workers AI
 - App Store matches in each brief: the closest apps already out there
 - Idea Bases: clusters of ideas around one topic
 - iPhone, Mac and Apple Watch apps, with Face ID or Touch ID on iPhone
 - Dark and light themes
-- Flint Pro on the web: $1.99 a month or $14.99 a year, 3 days free, for 20 brainstorms a day and a 24-hour pin
+- Flint Pro on the web: $1.99 a month or $14.99 a year, 3 days free, for 20 brainstorms a day, a 24-hour pin and one-click licensing of what you build
 
 ## Development
 

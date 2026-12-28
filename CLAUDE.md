@@ -63,8 +63,10 @@ The app is Flint; its App Store name will be Flint Ideas, which goes out with th
 ## Content engine
 
 The feed generates and enriches itself server-side. There is no local daemon and no
-API key -- `callGemma` in `api/ai.js` runs Cloudflare Workers AI through the `AI`
-binding, the same way nimble does.
+API key -- `api/ai.js` runs Cloudflare Workers AI through the `AI`
+binding. A swarm of models (`WRITERS`) each pitches an idea, a quick model judges, and `callGemma` (gpt-oss-120b)
+is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog models get deprecated: check
+`npx wrangler ai models` if a writer keeps failing in the logs.
 
 - `POST /api/ai?type=generate` writes one idea to D1 (through the jaybulb-api Worker) as author `gemma`.
 - `POST /api/ai?type=enrich` with `{id}` fills its spec + build plan.
