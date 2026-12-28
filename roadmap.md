@@ -52,4 +52,3 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Send the new iPhone and Mac versions to Apple (owner's yes first).
 - [ ] Rewrite the ~108 older wordy AI ideas in the feed.
 - [ ] Project Folder Pack: the built app says its download is ready, but the preview cannot download files. Fix the download.
-- [ ] flint.jaybulb.com had not loaded on the Mac Mini (cached DNS miss). Check it resolves there.
