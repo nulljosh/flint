@@ -7,7 +7,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const SOURCE = readFileSync(fileURLToPath(new URL('../theme.js', import.meta.url)), 'utf8');
+const SOURCE = readFileSync(fileURLToPath(new URL('../web/theme.js', import.meta.url)), 'utf8');
 
 function el(attrs = {}) {
     const node = {

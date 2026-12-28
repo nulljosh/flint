@@ -18,7 +18,7 @@ The feed sorts by New or Trending. Tags and categories filter it. When the datab
 
 ## Architecture
 
-- **Web**: plain HTML, CSS and JavaScript with no build step. `index.html` is the landing page and `app.html` is the app. The service worker is network first.
+- **Web**: plain HTML, CSS and JavaScript with no build step. `web/index.html` is the landing page and `web/app.html` is the app. The service worker is network first.
 - **API**: Cloudflare Pages Functions. One catch-all route sends each `/api/*` call to a handler in `api/`.
 - **Data**: rows in D1 and files in KV, behind the `jaybulb-api` Worker. `api/_lib/spark.js` is the only client.
 - **Cron**: Pages cannot hold a schedule. `worker/` is a small Worker that fires every hour. At 09:00, 12:00, 15:00, 18:00 and 21:00 UTC it makes three authenticated calls: generate, enrich the new idea, then build it into a small working app. In the other hours it enriches one older idea that has no brief.

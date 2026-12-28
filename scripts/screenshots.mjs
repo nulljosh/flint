@@ -21,6 +21,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const WEB = join(ROOT, 'web');
 const OUT = join(ROOT, 'screenshots');
 const VIEWPORT = { width: 390, height: 844 };   // iPhone 15 logical pixels
 const SCALE = 3;                                 // ...at 3x, matching the device
@@ -38,7 +39,7 @@ function serve() {
         const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
         const rel = normalize(path === '/' ? '/index.html' : path).replace(/^(\.\.[/\\])+/, '');
         try {
-            const body = await readFile(join(ROOT, rel));
+            const body = await readFile(join(WEB, rel));
             res.writeHead(200, { 'Content-Type': TYPES[extname(rel)] || 'application/octet-stream' });
             res.end(body);
         } catch {

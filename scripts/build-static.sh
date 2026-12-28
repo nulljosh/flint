@@ -11,22 +11,12 @@ cd "$(dirname "$0")/.."
 rm -rf dist
 mkdir -p dist
 
-# Static pages and assets.
-cp -- *.html dist/
-cp -- *.svg dist/
-cp -- apple-touch-icon.png icon-192.png favicon-32.png dist/
-[ -f og.png ] && cp og.png dist/
+# Everything the site serves lives in web/, including the Pages control file _headers.
+# No _redirects: app.html has no client-side router, so unknown paths correctly 404.
+cp web/* dist/
 # The landing reads its version from package.json.
 cp package.json dist/
 mkdir -p dist/brand && cp brand/mark.svg brand/tokens.css dist/brand/
-cp manifest.json sw.js tokens.css devices.css theme.js webmcp.js onboarding.js jf.js jf.css dist/
-
-# Pages control files. No _redirects: vercel.json's `/(.*) -> /app.html` catch-all
-# was a Vercel routing artifact, not a feature — app.html has no client-side
-# router (its only history call is a post-OAuth replaceState to '/'). Pages serves
-# the real files directly, so unknown paths correctly 404 instead of rendering
-# the app shell.
-cp static/_headers dist/
 
 # Optional directories — only copied when present.
 # Guarded with `|| true` so a missing dir doesn't trip `set -e`.

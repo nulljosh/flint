@@ -1,4 +1,4 @@
-<img src="icon.svg" width="80" height="80" alt="Flint icon">
+<img src="web/icon.svg" width="80" height="80" alt="Flint icon">
 
 # Flint
 
