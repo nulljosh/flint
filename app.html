@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="devices.css">
     <style>
         /* Every token below must exist in BOTH blocks: an undefined var() is
            not inherited, it drops the declaration, which is how the light
@@ -160,6 +161,18 @@
         .comment-input-row { display: flex; gap: 8px; margin-top: 10px; }
         .comment-input-row input { flex: 1; margin-bottom: 0; font-size: 14px; padding: 10px; }
         .comment-input-row button { flex-shrink: 0; width: auto; padding: 10px 16px; margin-bottom: 0; }
+
+        /* Build it: the picture while it works, then the page inside a device frame. */
+        .build-btn { margin-left: auto; width: auto; padding: 9px 18px; font-size: 13px; }
+        .build-btn + .comment-count { margin-left: 0; }
+        .build-art { display: block; width: 160px; height: 160px; object-fit: cover; border-radius: 16px; margin: 12px auto 0; }
+        .build-status { text-align: center; font-size: 13px; color: var(--text3); margin-top: 10px; }
+        .build-devices { display: flex; gap: 8px; justify-content: center; margin: 14px 0; }
+        .device-screen iframe { position: absolute; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
+        .license-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+        .license-row input, .license-row select { flex: 1; min-width: 140px; width: auto; margin: 0; font-size: 14px; padding: 10px; }
+        .license-row .btn { width: auto; padding: 10px 18px; font-size: 14px; }
+        .license-note { font-size: 12px; color: var(--text3); margin-top: 8px; }
 
         .sort-group { display: flex; gap: 8px; max-width: 680px; margin: 20px auto 24px; }
         .sort-btn {
@@ -320,6 +333,7 @@
                 <ul style="margin:0 0 16px 18px;line-height:1.6;color:var(--text2)">
                     <li>20 brainstorms a day instead of one</li>
                     <li>Your ideas stay at the top for their first 24 hours</li>
+                    <li>License anything you build in one click</li>
                 </ul>
                 <button class="btn" data-plan="yearly" onclick="buyPro('yearly')">$14.99 a year</button>
                 <button class="btn" data-plan="monthly" onclick="buyPro('monthly')" style="margin-top:10px;background:var(--surface2);color:var(--text)">$1.99 a month</button>
@@ -605,15 +619,12 @@
                         <button class="vote-btn" onclick="vote('${p.id}','up'); event.stopPropagation();" ${!isLoggedIn() ? 'disabled' : ''}>&#9650;</button>
                         <span style="font-weight:600">${p.score || 0}</span>
                         <button class="vote-btn" onclick="vote('${p.id}','down'); event.stopPropagation();" ${!isLoggedIn() ? 'disabled' : ''}>&#9660;</button>
+                        ${String(p.id).startsWith('seed-') ? '' : `<button class="btn build-btn" onclick="startBuild('${p.id}'); event.stopPropagation();">Build it</button>`}
                         <span class="comment-count" id="count-${p.id}">${commentLabel(commentCount)}</span>
                     </div>
                     <div class="comments-section" id="comments-${p.id}" onclick="event.stopPropagation()">
                         <div id="prior-${p.id}" data-q="${escapeHtml(p.title)}" style="margin-bottom:16px"></div>
-                        ${isLoggedIn() && !String(p.id).startsWith('seed-') ? `
-                        <div id="build-${p.id}" style="margin-bottom:16px">
-                            <button class="btn" onclick="buildIdea('${p.id}')">Build it</button>
-                            <div class="error"></div>
-                        </div>` : ''}
+                        <div id="build-${p.id}" style="margin-bottom:16px"></div>
                         <div id="comments-list-${p.id}"></div>
                         ${isLoggedIn() ? `
                         <div class="comment-input-row">
@@ -651,29 +662,121 @@
 
         // A small working version of the idea, written on the spot. The sandbox has no allow-same-origin on
         // purpose: the page is model output and must not reach this site's login.
+        const builds = {};
+        // Real screen widths in points, so the page lays out as it would on the device, then scales into the frame.
+        const DEVICES = {
+            iphone: { name: 'iPhone', frame: 280, width: 390, top: 0.085 },
+            ipad: { name: 'iPad', frame: 420, width: 768, top: 0 },
+            mac: { name: 'Mac', frame: 620, width: 1100, top: 0 }
+        };
+
+        async function aiCall(type, body) {
+            const res = await fetch(`${API_BASE}/api/ai?type=${type}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken() },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw Object.assign(new Error(data.error || 'That did not work. Try again.'), { pro: data.pro });
+            return data;
+        }
+
+        // One click from the card: open it and build.
+        function startBuild(id) {
+            if (!isLoggedIn()) { showAuthModal(); return; }
+            const section = document.getElementById('comments-' + id);
+            if (!section.classList.contains('open')) {
+                section.classList.add('open');
+                section.closest('.idea').classList.add('open');
+                loadComments(id); loadPriorArt(id);
+            }
+            buildIdea(id);
+        }
+
         async function buildIdea(id) {
             const box = document.getElementById('build-' + id);
-            const btn = box.querySelector('button');
-            const errorEl = box.querySelector('.error');
-            errorEl.textContent = '';
-            btn.disabled = true; btn.textContent = 'Building...';
+            if (box.dataset.busy) return;
+            box.dataset.busy = '1';
+            box.innerHTML = '<div class="build-art-slot"></div><div class="build-status" role="status">Building it. This takes about a minute.</div>';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const slot = box.querySelector('.build-art-slot');
+            const status = box.querySelector('.build-status');
+            // The picture is a nicety: if it fails, the build carries on without it.
+            aiCall('picture', { id }).then(d => {
+                const img = document.createElement('img');
+                img.className = 'build-art'; img.alt = ''; img.src = d.image;
+                slot.replaceChildren(img);
+            }).catch(() => {});
             try {
-                const res = await fetch(`${API_BASE}/api/ai?type=build`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken() },
-                    body: JSON.stringify({ id })
-                });
-                const data = await res.json();
-                if (!res.ok) { errorEl.textContent = data.error || 'Failed to build this idea'; return; }
-                box.querySelector('iframe')?.remove();
-                const frame = document.createElement('iframe');
-                frame.setAttribute('sandbox', 'allow-scripts');
-                frame.title = 'Working version of this idea';
-                frame.style.cssText = 'width:100%;height:480px;margin-top:12px;border:1px solid var(--border);border-radius:8px;background:#fff';
-                frame.srcdoc = data.html;
-                box.appendChild(frame);
-            } catch (e) { errorEl.textContent = 'Network error: ' + e.message; }
-            finally { btn.disabled = false; btn.textContent = box.querySelector('iframe') ? 'Build it again' : 'Build it'; }
+                builds[id] = (await aiCall('build', { id })).html;
+                status.remove();
+                box.insertAdjacentHTML('beforeend', `
+                    <div class="build-devices">${Object.entries(DEVICES).map(([k, d]) => `<button class="sort-btn" data-device="${k}" onclick="showDevice('${id}','${k}')">${d.name}</button>`).join('')}</div>
+                    <div class="build-frame"></div>
+                    <div class="license-row">
+                        <input type="text" aria-label="Your name" placeholder="Your name" maxlength="80">
+                        <select aria-label="Licence">
+                            <option value="own">Keep all rights</option>
+                            <option value="mit">Let anyone use it (MIT)</option>
+                        </select>
+                        <button class="btn" onclick="licenseIdea('${id}')">License it</button>
+                    </div>
+                    <div class="error" role="alert"></div>
+                    <div class="license-note">Pro. Downloads your app with a licence notice inside. It does not register a copyright, and work written by AI may not be protected.</div>
+                    <button class="sort-btn" style="margin-top:10px" onclick="buildIdea('${id}')">Build it again</button>`);
+                showDevice(id, window.innerWidth < 640 ? 'iphone' : 'mac');
+            } catch (e) {
+                status.className = 'error';
+                status.textContent = e.message;
+                status.insertAdjacentHTML('afterend', `<button class="sort-btn" onclick="buildIdea('${id}')">Try again</button>`);
+            } finally { delete box.dataset.busy; }
+        }
+
+        function showDevice(id, key) {
+            const box = document.getElementById('build-' + id);
+            const d = DEVICES[key];
+            const holder = box.querySelector('.build-frame');
+            const device = document.createElement('div');
+            device.className = 'device device-' + key;
+            device.style.setProperty('--device-w', Math.min(d.frame, holder.clientWidth) + 'px');
+            if (key === 'mac') device.dataset.title = 'Preview';
+            const screen = document.createElement('div');
+            screen.className = 'device-screen';
+            if (key === 'mac') screen.style.aspectRatio = '16 / 10';
+            const frame = document.createElement('iframe');
+            frame.setAttribute('sandbox', 'allow-scripts');
+            frame.title = 'Working version of this idea on ' + d.name;
+            frame.srcdoc = builds[id];
+            screen.appendChild(frame);
+            device.appendChild(screen);
+            holder.replaceChildren(device);
+            const scale = screen.clientWidth / d.width;
+            const top = screen.clientHeight * d.top;
+            frame.style.cssText = `top:${top}px;width:${d.width}px;height:${(screen.clientHeight - top) / scale}px;transform:scale(${scale})`;
+            box.querySelectorAll('[data-device]').forEach(b => {
+                b.classList.toggle('active', b.dataset.device === key);
+                b.setAttribute('aria-pressed', b.dataset.device === key);
+            });
+        }
+
+        async function licenseIdea(id) {
+            const box = document.getElementById('build-' + id);
+            const row = box.querySelector('.license-row');
+            const errorEl = box.querySelector('.error');
+            const btn = row.querySelector('button');
+            errorEl.textContent = '';
+            btn.disabled = true;
+            try {
+                const { html } = await aiCall('license', { html: builds[id], name: row.querySelector('input').value, license: row.querySelector('select').value });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+                a.download = (box.closest('.idea').querySelector('h2').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'app') + '.html';
+                a.click();
+                URL.revokeObjectURL(a.href);
+            } catch (e) {
+                errorEl.textContent = e.message;
+                if (e.pro === false) errorEl.insertAdjacentHTML('beforeend', ' <a href="#" onclick="showPro();return false" style="color:var(--link, var(--accent))">Get Pro</a>');
+            } finally { btn.disabled = false; }
         }
 
         const FEED_BATCH_SIZE = 20;

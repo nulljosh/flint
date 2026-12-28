@@ -29,15 +29,48 @@ async function callGemma(prompt, maxTokens = 1200, temperature = 0.9, usable = B
   return runModel(GEMMA_MODEL, prompt, maxTokens, temperature);
 }
 
+// The swarm: different models pitch at the same time, so the feed does not sound like one voice.
+// Picked on a side-by-side 2026-12-28. Gemma 4 and GLM 4.7 spent the whole budget thinking.
+const WRITERS = [
+  '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+  GEMMA_MODEL,
+  '@cf/thinkingmachines/inkling-2-small',
+  '@cf/meta/llama-4-scout-17b-16e-instruct'
+];
+const BUILDER = '@cf/deepseek-ai/deepseek-v4.1-flash-1214';
+const PAINTER = '@cf/black-forest-labs/flux-1-schnell';
+
+// One prompt to every writer. A model that fails or mumbles is dropped; the rest carry on.
+async function swarm(prompt) {
+  const own = process.env.SPARK_AI_MODEL;
+  const lora = process.env.SPARK_AI_LORA;
+  const answers = await Promise.allSettled([
+    ...(own ? [runModel(own, prompt, 2000, 0.9, lora)] : []),
+    ...WRITERS.map(m => runModel(m, prompt, 2000, 0.9))
+  ]);
+  for (const a of answers) if (a.status === 'rejected') console.error('[AI] A writer failed:', a.reason && a.reason.message);
+  return answers.filter(a => a.status === 'fulfilled' && hasIdea(a.value)).map(a => parseJsonish(a.value));
+}
+
+// A model that never answers must not hold the whole swarm, or the person waiting, with it.
+function within(ms, work) {
+  let timer;
+  const late = new Promise((_, fail) => { timer = setTimeout(() => fail(new Error('model timed out')), ms); });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
+
 async function runModel(model, prompt, maxTokens, temperature, lora) {
+  // DeepSeek thinks out loud by default, which ate the whole budget and cut pages off (2026-12-28).
+  const quiet = model === BUILDER && { chat_template_kwargs: { thinking: false } };
   const ai = globalThis.__env && globalThis.__env.AI;
   if (!ai) throw new Error('AI binding unavailable');
-  const out = await ai.run(model, {
+  const out = await within(45_000, ai.run(model, {
     messages: [{ role: 'user', content: prompt }],
     temperature,
     max_tokens: maxTokens,
-    ...(lora && { lora })
-  });
+    ...(lora && { lora }),
+    ...quiet
+  }));
   const msg = out && out.choices && out.choices[0] && out.choices[0].message;
   const raw = (out && out.response) || (msg && msg.content) || (msg && msg.reasoning) || '';
   // Workers AI sometimes hands back an already-parsed object rather than text.
@@ -60,7 +93,7 @@ function parseJsonish(text) {
 
 // What each caller can use from an answer.
 const hasIdea = text => { const i = parseJsonish(text); return !!(i && i.title && i.content); };
-const hasVerdict = text => typeof (parseJsonish(text) || {}).specific === 'boolean';
+const hasPick = text => Number.isInteger((parseJsonish(text) || {}).best);
 const hasBrief = text => { const b = parseJsonish(text); return !!(b && b.spec && b.plan); };
 const ideasIn = text => ((parseJsonish(text) || {}).ideas || []).filter(i => i && i.title && i.content).slice(0, 3);
 const PAGE = /<(?:!doctype html|html)[\s\S]*<\/html>/i;
@@ -84,24 +117,38 @@ function tooSimilar(title, recentTitles) {
   return sameOpening >= 2;
 }
 
-// Second opinion before anything posts. The writer at 0.9 still slips into
-// "an app that tracks X" now and then; a cold read at 0.2 catches it. A judge
-// that errors or mumbles lets the draft through: a broken judge must not
-// silence the daily idea.
-async function judgeIdea(idea, ask = callGemma) {
-  let verdict;
+// How every idea on the board is written, for the daily swarm and for brainstorms.
+const ELI10 =
+  `Write it so a ten-year-old gets it in one read. Short everyday words. No jargon, no job slang, no hype.\n` +
+  `Title: 2 to 4 words, says what it does, no colon.\n` +
+  `Content: two short sentences, under 25 words total. First: what is annoying. Second: what you tap, type or paste, and what you get.\n` +
+  `The app must really work as one web page with no internet. No photo or voice recognition, no looking things up, no guessing.\n` +
+  `Good: {"title": "Pizza Math", "content": "Nobody knows how many pizzas to order. Type how many people are coming and see how many to get."}\n` +
+  `Do not copy the example.\n`;
+
+// A cold read picks the simplest draft before anything posts, or turns them all down.
+// A judge that errors or mumbles lets the first draft through: a broken judge must not silence the feed.
+// The quick model judges; the stock one covers when it fails or mumbles.
+async function judge(prompt, maxTokens, temperature, usable) {
+  const text = await runModel(BUILDER, prompt, maxTokens, temperature).catch(err => { console.error('[AI] Judge failed:', err.message); return ''; });
+  return usable(text) ? text : callGemma(prompt, maxTokens, temperature, usable);
+}
+
+async function pickIdea(ideas, ask = judge) {
+  let pick;
   try {
-    verdict = parseJsonish(await ask(
-      `You review ideas for a public idea board and reject generic ones.\n` +
-      `Generic: a tracker, list, reminder, dashboard, marketplace, social network or "AI assistant" anyone could name without knowing the people; a shared schedule, chore or bill app for roommates or families; or a vague problem.\n` +
-      `Specific: a real group of people, one concrete job they do by hand today, and exactly what the app does about it.\n` +
-      `Title: ${idea.title}\nContent: ${idea.content}\n\n` +
-      `Reply with ONLY JSON: {"specific": true or false, "reason": "under 12 words"}`,
-      300, 0.2, hasVerdict
+    pick = parseJsonish(await ask(
+      `You review app ideas for a public idea board and pick the single best one.\n` +
+      `Best: a ten-year-old gets it in one read, it fixes something truly annoying, and it is one screen that does one job.\n` +
+      `Reject: a tracker, list, reminder, dashboard, marketplace, social network or "AI assistant"; anything that needs a camera, live data or a gadget to work; anything vague or full of job words.\n` +
+      ideas.map((i, n) => `${n + 1}. ${i.title}: ${i.content}`).join('\n') +
+      `\n\nReply with ONLY JSON: {"best": the number, or 0 if all should be rejected, "reason": "under 12 words"}`,
+      1000, 0.2, hasPick
     ));
-  } catch { return { ok: true }; }
-  if (verdict && verdict.specific === false) return { ok: false, reason: String(verdict.reason || 'generic') };
-  return { ok: true };
+  } catch { return { idea: ideas[0] }; }
+  if (!pick || !Number.isInteger(pick.best) || pick.best > ideas.length || pick.best < 0) return { idea: ideas[0] };
+  if (pick.best === 0) return { idea: null, reason: String(pick.reason || 'generic') };
+  return { idea: ideas[pick.best - 1] };
 }
 
 const GEN_CATEGORIES = ['tech', 'productivity', 'finance', 'health', 'sustainability'];
@@ -153,7 +200,7 @@ async function handleGenerate(req, res) {
   // First try starts from today's real observation, if any; retries fall back
   // to a random group so a rejected seed never costs the day its idea.
   const todaySeed = seedFor();
-  let idea, category, text, usedSeed = null;
+  let idea, category, usedSeed = null, miss = { error: 'No model returned a usable idea' };
   for (let attempt = 0; attempt < 3; attempt++) {
     category = GEN_CATEGORIES[Math.floor(Math.random() * GEN_CATEGORIES.length)];
     usedSeed = attempt === 0 ? todaySeed : null;
@@ -161,33 +208,25 @@ async function handleGenerate(req, res) {
     const start = usedSeed
       ? `Start from this real observation, and make the idea your own rather than restating it: ${usedSeed.seed}`
       : `Start from this group of people: ${angle}.`;
-    text = await callGemma(
-      `Invent one software idea for a public idea board. Category: ${category}. ${start}\n` +
-      `Find one specific, annoying job they do by hand today that software could kill. Not a generic tracker, list, calendar, splitter or "shared X". No apps for roommates or families.\n` +
-      `Keep it stupid simple: one screen, one job, no accounts or hardware, small enough for one person to build in a weekend, and clear to a ten-year-old.\n` +
-      `Title: under 8 words, names the thing, no colon.\n` +
-      `Content: two sentences, under 45 words total. First says the pain, second says what the app does. Plain words, no hype.\n` +
+    const drafts = await swarm(
+      `Invent one tiny app for a public idea board. Category: ${category}. ${start}\n` +
+      `Pick one small annoying thing they do by hand. Keep it stupid simple: one screen, one job, no accounts, no gadgets, buildable in a weekend. Not a tracker, list, calendar, bill splitter or reminder. No apps for roommates or families.\n` +
+      ELI10 +
       likedText +
       `Already posted, do not repeat:\n${recentTitles}\n\n` +
-      `Reply with ONLY JSON: {"title": "...", "content": "..."}`,
-      undefined, undefined, hasIdea
+      `Reply with ONLY JSON: {"title": "...", "content": "..."}`
     );
-    idea = parseJsonish(text);
-    if (idea && idea.title && idea.content && !tooSimilar(idea.title, taken)) {
-      const verdict = await judgeIdea(idea);
-      if (verdict.ok) break;
-      idea = { generic: idea.title + ' (' + verdict.reason + ')' };
-      continue;
-    }
-    if (idea && idea.title && idea.content) idea = { repeat: idea.title };
+    if (!drafts.length) continue;
+    const fresh = drafts.filter(d => !tooSimilar(d.title, taken));
+    if (!fresh.length) { miss = { error: 'Idea too close to a recent post', raw: drafts[0].title }; continue; }
+    const pick = await pickIdea(fresh);
+    if (pick.idea) { idea = pick.idea; break; }
+    miss = { error: 'Judge turned every idea down', raw: pick.reason };
   }
 
   // 422, not 502: Cloudflare's edge swallows a 5xx body and serves its own
   // error page, which hid this failure entirely the first time it happened.
-  if (!idea) return res.status(422).json({ error: 'Model returned unparseable idea', raw: text.slice(0, 300) });
-  if (idea.repeat) return res.status(422).json({ error: 'Idea too close to a recent post', raw: idea.repeat });
-  if (idea.generic) return res.status(422).json({ error: 'Judge called the idea generic', raw: idea.generic });
-  if (!idea.title || !idea.content) return res.status(422).json({ error: 'Incomplete idea', raw: text.slice(0, 300) });
+  if (!idea) return res.status(422).json(miss);
 
   const rows = await sparkRequest('posts', {
     method: 'POST',
@@ -278,26 +317,89 @@ async function handleBuild(req, res) {
 
   const { id } = req.body || {};
   if (!id) return res.status(400).json({ error: 'id required' });
-  if (!checkRateLimit('build:' + getIp(req), 2, 60_000)) {
+  // ponytail: counted in memory, so a fresh isolate starts over. Count in D1 if the AI bill shows it matters.
+  if (!checkRateLimit('build:' + getIp(req), 2, 60_000) || !checkRateLimit('buildday:' + user.userId, 20, 86_400_000)) {
     return res.status(429).json({ error: 'Too many requests' });
   }
 
   const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content,enrichment_spec`);
   if (!Array.isArray(rows) || !rows.length) return res.status(404).json({ error: 'Post not found' });
   const p = rows[0];
-  const text = await callGemma(
+  const prompt =
     `Build this idea as one small working web page.\n` +
     `Idea: "${p.title}"\n${p.content}\n${p.enrichment_spec ? `Spec:\n${p.enrichment_spec}\n` : ''}\n` +
     `Keep it stupid simple: one screen, one job, and it must really work when tapped. Start with a little sample data.\n` +
     `One HTML file with its CSS and JavaScript inside. No libraries, links, images, network calls, form tags, pop-ups, cookies or localStorage; keep data in memory.\n` +
     `White background, cool greys, dark text, fits a phone. Plain English, no emojis, no em dashes.\n` +
-    `Reply with ONLY the HTML, from <!doctype html> to </html>.`,
-    6000, 0.4, t => PAGE.test(t)
-  );
+    `Make it look like a finished iPhone app: system font, one big title, large buttons, rounded cards, one accent colour. It is shown at phone, tablet and laptop width.\n` +
+    `Reply with ONLY the HTML, from <!doctype html> to </html>.`;
+  // The better builder first; the stock model covers for it when it fails or gets cut off.
+  let text = await runModel(BUILDER, prompt, 12000, 0.4).catch(err => { console.error('[AI] Builder failed:', err.message); return ''; });
+  if (!PAGE.test(text)) text = await callGemma(prompt, 8000, 0.4, t => PAGE.test(t));
   // A page cut off at the token limit has no closing tag, and half a script does nothing.
   const page = text.match(PAGE);
   if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
   return res.status(200).json({ html: page[0] });
+}
+
+// --- picture (one image for an idea, shown while its page is being built) ---
+
+async function handlePicture(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (!parseToken(req.headers.authorization, req.headers.cookie)) return res.status(401).json({ error: 'Authentication required' });
+  const { id } = req.body || {};
+  if (!id) return res.status(400).json({ error: 'id required' });
+  if (!checkRateLimit('picture:' + getIp(req), 4, 60_000)) return res.status(429).json({ error: 'Too many requests' });
+
+  const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content`);
+  if (!Array.isArray(rows) || !rows.length) return res.status(404).json({ error: 'Post not found' });
+  const p = rows[0];
+  const ai = globalThis.__env && globalThis.__env.AI;
+  if (!ai) throw new Error('AI binding unavailable');
+  // The painter letters anything that has a label and letters it badly, so it is given objects, never the idea's words.
+  const about = `${p.title}. ${String(p.content).slice(0, 400)}`;
+  const scene = await runModel(BUILDER,
+    `Name the objects to draw for a picture of this app idea: ${about}\n` +
+    `Under 15 words. Only physical things. Nothing that carries writing or numbers: no screens, phones, signs, labels, tags, paper, books, money or clocks. Reply with the objects only.`,
+    200, 0.4).catch(err => { console.error('[AI] Scene failed:', err.message); return ''; });
+  const out = await within(30_000, ai.run(PAINTER, {
+    prompt: `Simple friendly flat illustration of ${scene || about}. Soft colours, plain background, centred.`,
+    steps: 4
+  }));
+  if (!out || !out.image) return res.status(422).json({ error: 'No picture this time.' });
+  return res.status(200).json({ image: 'data:image/jpeg;base64,' + out.image });
+}
+
+// --- license (Pro: the built page, with your name and terms written into it) ---
+
+const LICENSES = {
+  own: () => 'All rights reserved. No one may copy, change or share this file without written permission.',
+  mit: () => `Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`
+};
+
+// The name goes inside an HTML comment, so nothing that could close one gets through.
+function licensed(html, name, license, year = new Date().getUTCFullYear()) {
+  const who = String(name).replace(/[<>\r\n]/g, ' ').replace(/-{2,}/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const note = `<!--\n${license === 'mit' ? 'MIT License\n\n' : ''}Copyright (c) ${year} ${who}\n\n${LICENSES[license]()}\n-->\n`;
+  return /^\s*<!doctype[^>]*>/i.test(html) ? html.replace(/^\s*<!doctype[^>]*>\s*/i, m => m.trim() + '\n' + note) : note + html;
+}
+
+async function handleLicense(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  const user = parseToken(req.headers.authorization, req.headers.cookie);
+  if (!user) return res.status(401).json({ error: 'Authentication required' });
+  const { html, license, name } = req.body || {};
+  if (typeof html !== 'string' || html.length > 200_000 || !PAGE.test(html)) return res.status(400).json({ error: 'Build it first' });
+  if (!Object.hasOwn(LICENSES, license)) return res.status(400).json({ error: 'license must be own or mit' });
+  if (typeof name !== 'string' || !/[\p{L}\p{N}]/u.test(name)) return res.status(400).json({ error: 'Type your name first' });
+  // Same rule as brainstorms: if the Pro lookup is down, nobody who paid is turned away.
+  const paid = await isPro(user).catch(err => { console.error('[AI] Pro lookup failed:', err.message); return true; });
+  if (!paid) return res.status(403).json({ error: 'Licensing comes with Pro.', pro: false });
+  return res.status(200).json({ html: licensed(html, name, license) });
 }
 
 // --- idea-base ---
@@ -337,8 +439,8 @@ async function handleIdeaBase(req, res) {
     const liked = await likedIdeas();
     const text = await callGemma(
       `Topic: ${topic}\n${description ? `Context: ${String(description).slice(0, 500)}\n` : ''}` +
-      `Invent three different software ideas on this topic. Each starts from a specific group of people and one annoying job they do by hand today. Not a generic tracker, list, calendar or "shared X".\n` +
-      `Title under 8 words, no colon. Content two sentences, under 45 words: the pain, then what the app does. Plain words, no hype.\n` +
+      `Invent three different tiny apps on this topic. Each fixes one annoying thing people do by hand. One screen, one job. Not a tracker, list, calendar or reminder.\n` +
+      ELI10 +
       likedPrompt(liked, 'stay on the topic above and do not repeat them') +
       `Reply with ONLY JSON: {"ideas": [{"title": "...", "content": "..."}]}`,
       2000, undefined, t => ideasIn(t).length > 0
@@ -483,15 +585,18 @@ module.exports = async function handler(req, res) {
     const type = req.query && req.query.type;
     if (type === 'enrich') return await handleEnrich(req, res);
     if (type === 'build') return await handleBuild(req, res);
+    if (type === 'picture') return await handlePicture(req, res);
+    if (type === 'license') return await handleLicense(req, res);
     if (type === 'idea-base') return await handleIdeaBase(req, res);
     if (type === 'notes') return await handleNotes(req, res);
     if (type === 'rfs') return await handleRfs(req, res);
     if (type === 'generate') return await handleGenerate(req, res);
-    return res.status(400).json({ error: 'type required: enrich | build | idea-base | notes | rfs | generate' });
+    return res.status(400).json({ error: 'type required: enrich | build | picture | license | idea-base | notes | rfs | generate' });
   } catch (err) {
     console.error('[AI]', err.message);
     return res.status(500).json({ error: 'Internal server error' });
   }
 };
 module.exports.tooSimilar = tooSimilar;
-module.exports.judgeIdea = judgeIdea;
+module.exports.pickIdea = pickIdea;
+module.exports.licensed = licensed;

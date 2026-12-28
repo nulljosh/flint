@@ -125,7 +125,7 @@ Every `/api/ai` call is routed by `?type=`. Unknown types return `400`.
 
 ### `POST /api/ai?type=generate`
 
-Writes one new idea as the author `gemma`. This is the call the daily cron makes. It needs the daemon secret as a bearer token, `Authorization: Bearer $SPARK_DAEMON_SECRET`. Returns `201` with `{ post }`.
+Several models each pitch an idea, a judge picks the plainest one, and it posts as the author `gemma`. This is the call the daily cron makes. It needs the daemon secret as a bearer token, `Authorization: Bearer $SPARK_DAEMON_SECRET`. Returns `201` with `{ post }`.
 
 A draft that the judge calls generic, or that repeats a recent title, is not posted. The call returns `422` with the reason.
 
@@ -135,7 +135,15 @@ Body: `{ "id": "..." }`. Writes the spec and the build plan for that idea. Accep
 
 ### `POST /api/ai?type=build`: auth
 
-Body: `{ "id": "..." }`. Writes a small working version of that idea as one web page. Returns `{ html }`. Nothing is saved. Show the page only in a sandboxed frame without `allow-same-origin`. Limited to 2 a minute per IP. Returns `422` if the model did not finish the page.
+Body: `{ "id": "..." }`. Writes a small working version of that idea as one web page. Returns `{ html }`. Nothing is saved. Show the page only in a sandboxed frame without `allow-same-origin`. Limited to 2 a minute per IP and 20 a day per account. Returns `422` if the model did not finish the page.
+
+### `POST /api/ai?type=picture`: auth
+
+Body: `{ "id": "..." }`. Draws one picture for that idea. Returns `{ image }`, a JPEG data URL. Nothing is saved. 4 a minute per IP.
+
+### `POST /api/ai?type=license`: auth, Pro
+
+Body: `html` (the built page), `name`, and `license`, `own` or `mit`. Returns `{ html }` with the notice written into the top of the page. It does not register a copyright. `403` without Pro.
 
 ### `GET /api/ai?type=idea-base`
 

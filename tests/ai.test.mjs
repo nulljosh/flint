@@ -120,18 +120,32 @@ describe('generate repeat guard', () => {
   });
 });
 
-describe('generate judge', () => {
-  const idea = { title: 'Chore tracker', content: 'Track chores.' };
-  it('rejects what the judge calls generic', async () => {
-    const v = await ai.judgeIdea(idea, async () => '{"specific": false, "reason": "generic tracker"}');
-    expect(v).toEqual({ ok: false, reason: 'generic tracker' });
+describe('the judge picks one idea from the swarm', () => {
+  const ideas = [{ title: 'A', content: 'a' }, { title: 'B', content: 'b' }];
+  it('takes the one it names', async () => {
+    expect((await ai.pickIdea(ideas, async () => '```json\n{"best": 2}\n```')).idea.title).toBe('B');
   });
-  it('passes a specific idea', async () => {
-    expect((await ai.judgeIdea(idea, async () => '```json\n{"specific": true}\n```')).ok).toBe(true);
+  it('can turn them all down', async () => {
+    expect(await ai.pickIdea(ideas, async () => '{"best": 0, "reason": "all trackers"}')).toEqual({ idea: null, reason: 'all trackers' });
   });
-  it('lets the draft through when the judge mumbles or fails', async () => {
-    expect((await ai.judgeIdea(idea, async () => 'hmm, maybe')).ok).toBe(true);
-    expect((await ai.judgeIdea(idea, async () => { throw new Error('AI down'); })).ok).toBe(true);
+  it('lets the first draft through when the judge mumbles, miscounts or fails', async () => {
+    for (const ask of [async () => 'hmm', async () => '{"best": 9}', async () => { throw new Error('AI down'); }]) {
+      expect((await ai.pickIdea(ideas, ask)).idea.title).toBe('A');
+    }
+  });
+});
+
+describe('licensed page', () => {
+  const page = '<!doctype html><html><body>x</body></html>';
+  it('keeps the doctype first and names the owner', () => {
+    const out = ai.licensed(page, 'Ana Diaz', 'mit', 2026);
+    expect(out).toMatch(/^<!doctype html>\n<!--\nMIT License\n\nCopyright \(c\) 2026 Ana Diaz/);
+    expect(out).toContain('<body>x</body>');
+  });
+  it('a name cannot break out of the comment', () => {
+    const out = ai.licensed(page, '--><script>alert(1)</script>$&', 'own', 2026);
+    expect(out.match(/-->/g)).toHaveLength(1);
+    expect(out).not.toContain('<script>');
   });
 });
 
@@ -150,7 +164,7 @@ describe('generate learns from votes', () => {
     ]);
     globalThis.__env = { AI: { run: async (_, { messages }) => {
       prompts.push(messages[0].content);
-      return { response: messages[0].content.startsWith('You review') ? '{"specific": true}' : JSON.stringify({ title: draft, content: 'Pain. Fix.' }) };
+      return { response: messages[0].content.startsWith('You review') ? '{"best": 1}' : JSON.stringify({ title: draft, content: 'Pain. Fix.' }) };
     } } };
     globalThis.fetch = async (url, o = {}) => {
       if (o.method === 'POST') return Response.json([{ id: 'post-1' }]);
