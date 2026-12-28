@@ -308,21 +308,24 @@ async function handleEnrich(req, res) {
 
 // --- build (write a one-page working version of an idea) ---
 
-// Nothing is stored: the page goes back to the person who asked. It is model output built from text
-// strangers wrote, so a client must only ever show it in a sandboxed frame.
+// The page goes back to whoever asked. It is model output built from text strangers wrote, so a
+// client must only ever show it in a sandboxed frame. The cron worker asks with the daemon secret,
+// and only then is the link put on the post, for everyone to try.
 async function handleBuild(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const user = parseToken(req.headers.authorization, req.headers.cookie);
-  if (!user) return res.status(401).json({ error: 'Authentication required' });
+  const isDaemon = !!process.env.SPARK_DAEMON_SECRET &&
+    req.headers.authorization === 'Bearer ' + process.env.SPARK_DAEMON_SECRET;
+  const user = isDaemon ? null : parseToken(req.headers.authorization, req.headers.cookie);
+  if (!isDaemon && !user) return res.status(401).json({ error: 'Authentication required' });
 
   const { id } = req.body || {};
   if (!id) return res.status(400).json({ error: 'id required' });
   // ponytail: counted in memory, so a fresh isolate starts over. Count in D1 if the AI bill shows it matters.
-  if (!checkRateLimit('build:' + getIp(req), 2, 60_000) || !checkRateLimit('buildday:' + user.userId, 20, 86_400_000)) {
+  if (!isDaemon && (!checkRateLimit('build:' + getIp(req), 2, 60_000) || !checkRateLimit('buildday:' + user.userId, 20, 86_400_000))) {
     return res.status(429).json({ error: 'Too many requests' });
   }
 
-  const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content,enrichment_spec`);
+  const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content,enrichment_spec,linked_repo`);
   if (!Array.isArray(rows) || !rows.length) return res.status(404).json({ error: 'Post not found' });
   const p = rows[0];
   const prompt =
@@ -341,7 +344,16 @@ async function handleBuild(req, res) {
   // A page cut off at the token limit has no closing tag, and half a script does nothing.
   const page = text.match(PAGE);
   if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
-  return res.status(200).json({ html: page[0], share: await keepBuild(p.title, page[0]) });
+  const share = await keepBuild(p.title, page[0]);
+  // Never replaces a link someone already put on the post.
+  if (isDaemon && share && !p.linked_repo) {
+    await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: { linked_repo: (process.env.APP_URL || 'https://flint.jaybulb.com') + '/try?k=' + share },
+      useServiceRole: true
+    });
+  }
+  return res.status(200).json({ html: page[0], share });
 }
 
 // Only pages this server made are ever stored, so /try cannot be used to host someone's own.

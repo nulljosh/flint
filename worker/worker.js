@@ -1,5 +1,5 @@
-// Hourly trigger for the Sparkjar idea feed: five new ideas a day, and a build
-// brief for one older idea in every other hour.
+// Hourly trigger for the Sparkjar idea feed: five new ideas a day, each built into
+// a small working app, and a build brief for one older idea in every other hour.
 //
 // ponytail: no AI logic lives here. The generator and enricher are already in
 // api/ai.js on the Pages project; this Worker exists solely because Cloudflare
@@ -61,6 +61,10 @@ async function run(env, write) {
 
   const enr = await post('/api/ai?type=enrich', secret, { id });
   console.log(`[cron] enrich ${id} -> ${enr.status}`);
+
+  // After the brief, because the builder reads its spec. The idea is already up, so a failed build only logs.
+  const built = await post('/api/ai?type=build', secret, { id });
+  console.log(`[cron] build ${id} -> ${built.status}${built.status === 200 ? '' : ': ' + built.text.slice(0, 200)}`);
 }
 
 export default {

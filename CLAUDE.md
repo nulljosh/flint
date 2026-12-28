@@ -70,11 +70,12 @@ is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog mo
 
 - `POST /api/ai?type=generate` writes one idea to D1 (through the jaybulb-api Worker) as author `gemma`.
 - `POST /api/ai?type=enrich` with `{id}` fills its spec + build plan.
-- Both accept `Authorization: Bearer $SPARK_DAEMON_SECRET`; enrich also accepts a
+- `POST /api/ai?type=build` with `{id}` writes a one-page working app. For the cron it also saves the link on the post.
+- All three accept `Authorization: Bearer $SPARK_DAEMON_SECRET`; enrich and build also accept a
   signed-in user token.
 
 Cloudflare Pages cannot hold a cron trigger, so the schedule lives in a sidecar Worker (`worker/`) that does nothing but call
-those two endpoints. It runs every hour: one new idea at 09:00, 12:00, 15:00, 18:00
+those three endpoints. It runs every hour: one new idea at 09:00, 12:00, 15:00, 18:00
 and 21:00 UTC, and in every other run a brief for one post that has none. Deploy it
 with `npx wrangler deploy --config worker/wrangler.jsonc`, and set its secret with
 `npx wrangler secret put SPARK_DAEMON_SECRET --config worker/wrangler.jsonc` -- the

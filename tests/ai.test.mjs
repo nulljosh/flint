@@ -237,6 +237,35 @@ describe('build writes a working page for an idea', () => {
   it('needs a signed-in person', async () => {
     expect((await build(undefined, false)).status).toBe(401);
   });
+  it('puts the link on the post for the cron worker, and never over one already there', async () => {
+    process.env.SPARK_DAEMON_SECRET = 'test-secret';
+    const saved = [];
+    globalThis.__env.BUILDS = { put: async () => {} };
+    globalThis.fetch = async (_, o = {}) => {
+      if (o.method === 'PATCH') saved.push(JSON.parse(o.body).linked_repo);
+      return Response.json(rows);
+    };
+    const scheduled = async () => {
+      const { res, state } = mkRes();
+      await ai({ ...mkReq('Bearer test-secret', { id: 'post-1' }), query: { type: 'build' } }, res);
+      return state;
+    };
+    const state = await scheduled();
+    expect(state.status).toBe(200);
+    expect(saved).toHaveLength(1);
+    expect(saved[0].endsWith('/try?k=' + state.body.share)).toBe(true);
+    rows[0].linked_repo = 'https://example.com/mine';
+    expect((await scheduled()).status).toBe(200);
+    expect((await build()).status).toBe(200);
+    expect(saved).toHaveLength(1);
+  });
+  it('leaves the post alone when a person builds it', async () => {
+    const methods = [];
+    globalThis.__env.BUILDS = { put: async () => {} };
+    globalThis.fetch = async (_, o = {}) => { methods.push(o.method); return Response.json(rows); };
+    expect((await build()).body.share).toBeTruthy();
+    expect(methods).not.toContain('PATCH');
+  });
   it('refuses a page that was cut off', async () => {
     reply = '<!doctype html><html><body><script>let a =';
     expect((await build()).status).toBe(422);
