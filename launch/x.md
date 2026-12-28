@@ -2,6 +2,6 @@
 
 2/ A cron worker also drops fresh AI-generated ideas every day, so the feed is never empty. Sort by New or Trending, and open an idea to see what is already on the App Store.
 
-3/ Web, iOS, macOS, watchOS. live on the Mac App Store and the iOS App Store. Free, with Pro at $1.99 a month on the web: melete.jaybulb.com
+3/ Web, iOS, macOS, watchOS. live on the Mac App Store and the iOS App Store. Free, with Pro at $1.99 a month on the web: flint.jaybulb.com
 
 Post: https://x.com/nulljosh1/status/2109406215965229339 (2026-10-11)

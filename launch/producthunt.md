@@ -11,7 +11,7 @@ Topics: Productivity, Artificial Intelligence, Social Networking
 Pricing: Free. Flint Pro is $1.99 a month or $14.99 a year, 3 days free, on the web.
 
 Links
-Web: https://melete.jaybulb.com
+Web: https://flint.jaybulb.com
 App Store: https://apps.apple.com/app/id6785162492
 GitHub: https://github.com/nulljosh/flint
 
