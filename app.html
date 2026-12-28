@@ -739,7 +739,8 @@
             screen.className = 'device-screen';
             if (key === 'mac') screen.style.aspectRatio = '16 / 10';
             const frame = document.createElement('iframe');
-            frame.setAttribute('sandbox', 'allow-scripts');
+            // Downloads so a built app can save its file. The shared /try page stays without them.
+            frame.setAttribute('sandbox', 'allow-scripts allow-downloads');
             frame.title = 'Working version of this idea on ' + d.name;
             frame.srcdoc = builds[id];
             screen.appendChild(frame);
