@@ -180,7 +180,7 @@ describe('Sign in with Apple on the web', () => {
   const crypto = require('crypto');
   const jwt = require('jsonwebtoken');
   const auth = require('../api/auth');
-  const URL_ = 'https://melete.jaybulb.com/api/auth/apple-web';
+  const URL_ = 'https://flint.jaybulb.com/api/auth/apple-web';
   const SERVICES_ID = 'test.services.id';
   const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
   const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'web-test' };
@@ -225,6 +225,13 @@ describe('Sign in with Apple on the web', () => {
     expect(to.searchParams.get('client_id')).toBe(SERVICES_ID);
     expect(to.searchParams.get('redirect_uri')).toBe(URL_);
     expect(res.headers.get('set-cookie')).toContain(`apple_nonce=${to.searchParams.get('nonce')};`);
+  });
+
+  it('starts over on the home host when opened on an old one', async () => {
+    const old = 'https://melete.jaybulb.com/api/auth/apple-web';
+    const res = await adapt(auth, { request: new Request(old, { headers: { host: 'melete.jaybulb.com' } }), env: {} });
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe(URL_);
   });
 
   it('signs in with a good token', async () => {

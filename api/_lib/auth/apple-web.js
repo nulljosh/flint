@@ -22,7 +22,8 @@ function parseName(user) {
 
 module.exports = async function handler(req, res) {
   const servicesId = (process.env.APPLE_SERVICES_ID || '').trim();
-  const siteUrl = process.env.SITE_URL || 'https://melete.jaybulb.com';
+  // The app's own home: the signed-in token is saved in that host's storage, and old hosts forward their pages.
+  const siteUrl = process.env.APP_URL || 'https://flint.jaybulb.com';
   const self = `${siteUrl}/api/auth/apple-web`;
 
   if (req.method === 'GET' && req.query.status) {
