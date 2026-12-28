@@ -13,71 +13,66 @@ struct IdeaBaseView: View {
     @State private var hasLoaded = false
 
     var body: some View {
-        HSplitView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Recent topics")
-                    .font(.headline)
-                    .padding()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                TextField("Pick a topic", text: $topic)
+                    .textFieldStyle(.plain)
+                    .font(.title2.bold())
+                    .padding(12)
+                    .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+                TextField("Anything to keep in mind? (optional)", text: $description)
+                    .textFieldStyle(.plain)
+                    .padding(12)
+                    .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+
+                HStack {
+                    Text(errorMsg ?? "Flint writes three ideas about it.")
+                        .font(.callout)
+                        .foregroundStyle(errorMsg != nil ? .red : .secondary)
+                    Spacer()
+                    Button(action: generate) {
+                        if isCreating { ProgressView().controlSize(.small) }
+                        else { Text("Write three ideas").fontWeight(.semibold) }
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(topic.trimmingCharacters(in: .whitespaces).isEmpty || isCreating || !appState.isLoggedIn)
+                }
+
+                VStack(alignment: .leading, spacing: 8) { FlintProSection(appState: appState) }
+                    .font(.callout)
 
                 if isLoading {
-                    ProgressView().padding()
-                } else if ideaBases.isEmpty {
-                    Text("No topics yet.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .padding()
-                } else {
-                    List(ideaBases) { ib in
+                    ProgressView().frame(maxWidth: .infinity).padding(.top, 24)
+                } else if !ideaBases.isEmpty {
+                    Text("Recent topics")
+                        .font(.headline)
+                        .padding(.top, 24)
+                    ForEach(ideaBases) { ib in
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
-                                Text(ib.topic)
-                                    .font(.subheadline.bold())
+                                Text(ib.topic).fontWeight(.semibold)
+                                Spacer()
                                 if let n = ib.postIds?.count, n > 0 {
-                                    Text("\(n) ideas")
-                                        .font(.caption2)
+                                    Text("\(n) idea\(n == 1 ? "" : "s")")
+                                        .font(.callout)
                                         .foregroundStyle(.secondary)
                                 }
                             }
-                            if let desc = ib.description {
+                            if let desc = ib.description, !desc.isEmpty {
                                 Text(desc)
-                                    .font(.caption)
+                                    .font(.callout)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(2)
                             }
                         }
-                        .padding(.vertical, 4)
+                        .accessibilityElement(children: .combine)
+                        Divider()
                     }
                 }
             }
-            .frame(minWidth: 200, idealWidth: 240)
-
-            Form {
-                Section("Brainstorm a topic") {
-                    TextField("Topic", text: $topic)
-                        .textFieldStyle(.roundedBorder)
-                    TextField("Context (optional)", text: $description)
-                        .textFieldStyle(.roundedBorder)
-
-                    if let err = errorMsg {
-                        Text(err).foregroundStyle(.red).font(.caption)
-                    }
-
-                    HStack {
-                        Spacer()
-                        Button(action: generate) {
-                            if isCreating { ProgressView().controlSize(.small) }
-                            else { Text("Write Three Ideas").fontWeight(.semibold) }
-                        }
-                        .buttonStyle(PrimaryButtonStyle())
-                        .tint(.sparkBlue)
-                        .disabled(topic.trimmingCharacters(in: .whitespaces).isEmpty || isCreating || !appState.isLoggedIn)
-                        Spacer()
-                    }
-                }
-
-                FlintProSection(appState: appState)
-            }
-            .formStyle(.grouped)
+            .frame(maxWidth: 560)
+            .padding(24)
+            .frame(maxWidth: .infinity)
         }
         .task {
             guard !hasLoaded else { return }
@@ -107,4 +102,16 @@ struct IdeaBaseView: View {
             isCreating = false
         }
     }
+}
+
+#Preview {
+    @Previewable @State var state = {
+        let state = AppState()
+        state.user = AuthResponse(token: "", username: "preview", userId: "preview")
+        state.pro = ProStatus(isPro: false, source: nil)
+        return state
+    }()
+    IdeaBaseView()
+        .environment(state)
+        .frame(width: 900, height: 600)
 }

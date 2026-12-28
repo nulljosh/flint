@@ -19,10 +19,9 @@ struct CreateView: View {
                     .foregroundStyle(.secondary)
                 Text("Sign in to post")
                     .font(.headline)
-                Text("Create an account or log in to share ideas.")
-                    .font(.subheadline)
+                Text("Free to browse. Sign in to vote, post and build.")
                     .foregroundStyle(.secondary)
-                Button("Sign In") {
+                Button("Sign in or create account") {
                     appState.showAuth = true
                 }
                 .buttonStyle(PrimaryButtonStyle())
@@ -42,66 +41,52 @@ struct CreateView: View {
             if brainstorm {
                 IdeaBaseView()
             } else {
-            Form {
-                Section("Idea") {
-                    TextField("Title", text: $title)
-                        .textFieldStyle(.roundedBorder)
+            VStack(alignment: .leading, spacing: 12) {
+                TextField("Name your idea", text: $title)
+                    .textFieldStyle(.plain)
+                    .font(.title2.bold())
+                    .padding(12)
+                    .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
 
-                    TextEditor(text: $content)
-                        .font(.body)
-                        .frame(minHeight: 120)
-                        .scrollContentBackground(.hidden)
-                        .padding(4)
-                        .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6))
-                        .overlay(alignment: .topLeading) {
-                            if content.isEmpty {
-                                Text("What is it, and who is it for?")
-                                    .foregroundStyle(.tertiary)
-                                    .padding(.horizontal, 9)
-                                    .padding(.vertical, 4)
-                                    .allowsHitTesting(false)
-                            }
+                TextEditor(text: $content)
+                    .font(.body)
+                    .scrollContentBackground(.hidden)
+                    .frame(height: 160)
+                    .padding(.horizontal, 7) // the editor insets its own text by 5
+                    .padding(.vertical, 12)
+                    .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+                    .overlay(alignment: .topLeading) {
+                        if content.isEmpty {
+                            Text("What is it, and who is it for?")
+                                .foregroundStyle(.secondary)
+                                .padding(12)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
                         }
-
-                    HStack {
-                        Spacer()
-                        Text("\(content.count)/500")
-                            .font(.caption)
-                            .foregroundStyle(content.count > 500 ? .red : .secondary)
                     }
-                }
+                    .accessibilityLabel("What is it, and who is it for?")
 
-                if let err = errorMsg {
-                    Section {
-                        Text(err)
-                            .foregroundStyle(.red)
-                            .font(.caption)
-                    }
-                }
-
-                Section {
-                    HStack {
-                        Spacer()
-                        Button(action: post) {
-                            if isPosting {
-                                ProgressView()
-                                    .controlSize(.small)
-                            } else {
-                                Text("Post")
-                                    .fontWeight(.semibold)
-                            }
+                HStack {
+                    Text(errorMsg ?? "\(content.count)/500")
+                        .font(.callout)
+                        .monospacedDigit()
+                        .foregroundStyle(errorMsg != nil || content.count > 500 ? .red : .secondary)
+                    Spacer()
+                    Button(action: post) {
+                        if isPosting {
+                            ProgressView().controlSize(.small)
+                        } else {
+                            Text("Post").fontWeight(.semibold)
                         }
-                        .buttonStyle(PrimaryButtonStyle())
-                        .tint(.sparkBlue)
-                        .controlSize(.large)
-                        .disabled(!canPost)
-                        .keyboardShortcut(.return, modifiers: .command)
-                        Spacer()
                     }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(!canPost)
+                    .keyboardShortcut(.return, modifiers: .command)
                 }
             }
-            .formStyle(.grouped)
-            .padding()
+            .frame(maxWidth: 560)
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
             }
             }
             .navigationTitle("Create")
@@ -129,4 +114,15 @@ struct CreateView: View {
             isPosting = false
         }
     }
+}
+
+#Preview {
+    @Previewable @State var state = {
+        let state = AppState()
+        state.user = AuthResponse(token: "", username: "preview", userId: "preview")
+        return state
+    }()
+    CreateView(selectedItem: .constant(.create))
+        .environment(state)
+        .frame(width: 900, height: 600)
 }

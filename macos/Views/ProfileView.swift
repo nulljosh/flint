@@ -145,3 +145,14 @@ struct ProfileView: View {
         }
     }
 }
+
+#Preview {
+    @Previewable @State var state = {
+        let state = AppState()
+        state.user = AuthResponse(token: "", username: "preview", userId: "preview")
+        return state
+    }()
+    ProfileView()
+        .environment(state)
+        .frame(width: 900, height: 600)
+}

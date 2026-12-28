@@ -2,7 +2,7 @@
 
 ## Rules
 - macOS 14+, SwiftUI, @Observable
-- Sidebar navigation: Feed, Create, Profile
+- Bottom bar: Feed, Create, Profile (settings live in Profile)
 - Accent: yellow #F2C94C with #111111 on it (brand/BRAND.md), same palette as iOS
 - No emojis
 - Keyboard shortcuts: Cmd-N (new post), Cmd-R (refresh), Cmd-Return (submit post)
@@ -16,10 +16,10 @@ xcodebuild -scheme SparkMac -destination 'platform=macOS' build
 ```
 ## Key Files
 - SparkApp.swift: App entry point, WindowGroup, menu commands
-- ContentView.swift: Sidebar navigation (Feed/Create/Profile), error banner
+- ContentView.swift: BottomBar (Feed/Create/Profile), error banner
 - Models/AppState.swift: Observable app state for auth, posts, voting
 - API/SparkAPI.swift: HTTP client for Spark APIs, JWT token via Keychain
-- Views/FeedView.swift: Post list with one New/Trending switch
+- Views/FeedView.swift: Post list with one New/Top switch
 - Views/PostDetailView.swift: Title, pitch, votes, closest App Store apps, comments; delete and share
 - Views/CreateView.swift: Title and description; every post gets its write-up
 - Views/ProfileView.swift: User profile, own posts, logout
