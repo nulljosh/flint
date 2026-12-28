@@ -27,13 +27,13 @@
         :root[data-theme="dark"] {
             --bg: #000000; --surface: #1c1c1e; --surface2: #2c2c2e; --surface3: #3a3a3c;
             --text: #f5f5f7; --text2: rgba(245,245,247,0.62); --text3: rgba(245,245,247,0.62); --text-secondary: rgba(245,245,247,0.62);
-            --border: #38383a; --accent: #FFDC00; --link: #FFDC00; --on-accent: #111111;
+            --border: #38383a; --accent: #F2C94C; --link: #F2C94C; --on-accent: #111111;
             --modal-bg: rgba(0,0,0,0.75);
         }
         :root[data-theme="light"] {
             --bg: #ffffff; --surface: #f5f5f7; --surface2: #e9e9ec; --surface3: #dedee2;
             --text: #1d1d1f; --text2: rgba(29,29,31,0.62); --text3: rgba(29,29,31,0.62); --text-secondary: rgba(29,29,31,0.62);
-            --border: #DDDDDD; --accent: #FFDC00; --link: #111111; --on-accent: #111111;
+            --border: #DDDDDD; --accent: #F2C94C; --link: #111111; --on-accent: #111111;
             --modal-bg: rgba(0,0,0,0.4);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -173,6 +173,8 @@
             background: var(--surface2);
             border-color: var(--link, var(--accent));
         }
+        #feed.ranked { counter-reset: rank; }
+        #feed.ranked .idea h2::before { counter-increment: rank; content: counter(rank) ". "; color: var(--text3); }
         /* Selected chips are flat yellow with black text. */
         .sort-btn.active {
             background: var(--accent);
@@ -220,7 +222,7 @@
         <p class="subtitle">Strike one. See what catches.</p>
         <div class="sort-group">
             <button class="sort-btn active" onclick="setSortMode('new', event)">New</button>
-            <button class="sort-btn" onclick="setSortMode('trending', event)">Trending</button>
+            <button class="sort-btn" onclick="setSortMode('trending', event)">Top</button>
         </div>
         <div id="feed">Loading...</div>
         <div id="feedSentinel"></div>
@@ -828,13 +830,10 @@
                 if (window.sortMode === 'new') {
                     posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
                 } else {
-                    const now = Date.now();
-                    posts.sort((a, b) => {
-                        const hoursA = Math.max(1, (now - new Date(a.createdAt).getTime()) / 3600000);
-                        const hoursB = Math.max(1, (now - new Date(b.createdAt).getTime()) / 3600000);
-                        return ((b.score || 0) / Math.pow(hoursB, 1.5)) - ((a.score || 0) / Math.pow(hoursA, 1.5)) || (hoursA - hoursB);
-                    });
+                    // Best first: most votes, newest breaks a tie.
+                    posts.sort((a, b) => (b.score || 0) - (a.score || 0) || new Date(b.createdAt) - new Date(a.createdAt));
                 }
+                document.getElementById('feed').classList.toggle('ranked', window.sortMode !== 'new');
 
                 window.feedPosts = posts;
                 window.feedRendered = 0;

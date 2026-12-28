@@ -2,7 +2,7 @@ import SwiftUI
 
 enum SortMode: String, CaseIterable {
     case new = "New"
-    case hot = "Trending"
+    case hot = "Top"
 }
 
 struct FeedView: View {
@@ -13,7 +13,7 @@ struct FeedView: View {
     private var filteredPosts: [Post] {
         switch sortMode {
         case .hot:
-            return appState.posts // API default sort
+            return appState.posts.sorted { $0.score > $1.score }
         case .new:
             return appState.posts.sorted { ($0.createdAt ?? "") > ($1.createdAt ?? "") }
         }
@@ -66,8 +66,8 @@ struct FeedView: View {
                     }
                     .frame(maxWidth: .infinity)
                 } else {
-                    List(filteredPosts, selection: $selectedPost) { post in
-                        PostRow(post: post)
+                    List(Array(filteredPosts.enumerated()), id: \.element, selection: $selectedPost) { place, post in
+                        PostRow(post: post, rank: sortMode == .hot ? place + 1 : nil)
                             .tag(post)
                     }
                     .listStyle(.inset(alternatesRowBackgrounds: true))
@@ -123,6 +123,7 @@ struct FeedView: View {
 struct PostRow: View {
     @Environment(AppState.self) private var appState
     let post: Post
+    var rank: Int? = nil
 
     private var currentPost: Post {
         appState.posts.first(where: { $0.id == post.id }) ?? post
@@ -130,7 +131,7 @@ struct PostRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(currentPost.title)
+            Text(rank.map { "\($0). \(currentPost.title)" } ?? currentPost.title)
                 .font(.headline)
                 .lineLimit(2)
 

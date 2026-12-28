@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Top replaces Trending: ideas ranked by votes, with their place shown.
+- The yellow is a softer gold.
+
 - The landing page shows the real, working app under the headline instead of a painting.
 
 - Flint is yellow: clrs.cc colours across the icon, website and apps, replacing the orange.

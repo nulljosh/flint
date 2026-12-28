@@ -11,11 +11,11 @@ One bold flat white glyph on an accent gradient tile. No text, no outline, no em
 - Clear space equal to the width of the glyph's thickest stroke. Smallest size 16 px.
 
 ## Colour
-Ideas are yellow. Every value comes from [clrs.cc](https://clrs.cc), plus the system greys.
+Ideas are yellow. Every value comes from [clrs.cc](https://clrs.cc), except the yellow, softened to a gold that is easier on the eyes.
 
 | Role | Value |
 |---|---|
-| Accent (fills, icon, lit vote) | Yellow `#FFDC00`, always with Black `#111111` on it |
+| Accent (fills, icon, lit vote) | Yellow `#F2C94C`, always with Black `#111111` on it |
 | Text and links | `#111111` light; `#f5f5f7` text and Yellow links dark |
 | Icon gradient | Navy `#001F3F` to Black `#111111` |
 | Stone facet, hairlines | Silver `#DDDDDD` |

@@ -101,11 +101,11 @@ struct FeedView: View {
                         .listRowBackground(Color.clear)
                         .sensoryFeedback(.selection, trigger: appState.sortMode)
 
-                        ForEach(appState.sortedPosts) { post in
+                        ForEach(Array(appState.sortedPosts.enumerated()), id: \.element.id) { place, post in
                             // ponytail: hidden link drops the row chevron so cards run full width (iOS 17 has no indicator modifier)
                             ZStack {
                                 NavigationLink(value: post) { EmptyView() }.opacity(0)
-                                PostCard(post: post)
+                                PostCard(post: post, rank: appState.sortMode == .hot ? place + 1 : nil)
                             }
                             .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                             .listRowSeparator(.hidden)
@@ -130,10 +130,11 @@ struct FeedView: View {
 struct PostCard: View {
     @Environment(AppState.self) private var appState
     let post: Post
+    var rank: Int? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(post.title)
+            Text(rank.map { "\($0). \(post.title)" } ?? post.title)
                 .font(.headline)
                 .foregroundStyle(.primary)
                 .lineLimit(2)
@@ -726,12 +727,12 @@ struct FireflyLoader: View {
 extension Color {
     // House palette, same values as heyitsmejosh.com/tokens.css (Orchard).
     // ponytail: sparkBlue keeps its old name. It tints text (black, or yellow in the dark); bulb is the yellow fill.
-    static let sparkBlue = Color(light: "111111", dark: "ffdc00")
+    static let sparkBlue = Color(light: "111111", dark: "F2C94C")
     static let paper = Color(light: "ffffff", dark: "000000")
     static let card = Color(light: "f5f5f7", dark: "1c1c1e")
     static let hairline = Color(light: "e5e5ea", dark: "38383a")
     static let paper2 = Color(light: "e9e9ec", dark: "2c2c2e")
-    static let bulb = Color(light: "ffdc00", dark: "ffdc00")
+    static let bulb = Color(light: "F2C94C", dark: "F2C94C")
     static let onAccent = Color(light: "111111", dark: "111111")
     static let bulbDeep = sparkBlue
 

@@ -22,15 +22,15 @@
 <link rel="stylesheet" href="https://jaybulb.com/tokens.css">
 <style>
 /* The Joshua Tree layout on Flint's white paper (and the shared dark) */
-:root { --fg: var(--text); --sub: var(--text2); --line: var(--border); --acc: #FFDC00; --acc-ink: #111111; --tile: #f5f5f7; --page: #fff; --vote: #FFDC00; }
+:root { --fg: var(--text); --sub: var(--text2); --line: var(--border); --acc: #F2C94C; --acc-ink: #111111; --tile: #f5f5f7; --page: #fff; --vote: #F2C94C; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; } }
 :root[data-theme="light"] { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; }
 /* The shared tokens are warm paper; brand/BRAND.md is white or true black with cool greys. */
 :root, :root[data-theme] { --color-text: #1d1d1f; --color-secondary: rgba(29,29,31,.62); --color-soft: rgba(29,29,31,.72); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg: #000; --color-bg2: #1c1c1e; --color-hairline: #2c2c2e; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); } }
 :root[data-theme="dark"] { --color-bg: #000; --color-bg2: #1c1c1e; --color-hairline: #2c2c2e; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acc: #FFDC00; --acc-ink: #111111; --tile: #1c1c1e; --vote: #FFDC00; } }
-:root[data-theme="dark"] { --acc: #FFDC00; --acc-ink: #111111; --tile: #1c1c1e; --vote: #FFDC00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acc: #F2C94C; --acc-ink: #111111; --tile: #1c1c1e; --vote: #F2C94C; } }
+:root[data-theme="dark"] { --acc: #F2C94C; --acc-ink: #111111; --tile: #1c1c1e; --vote: #F2C94C; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { background: var(--bg); color: var(--fg); font: 17px/24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }

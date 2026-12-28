@@ -3,7 +3,7 @@
 ## Rules
 - Portrait-only, UIRequiresFullScreen
 - Apple Liquid Glass: .ultraThinMaterial, blur, rounded corners, system font
-- Palette: brand/BRAND.md. White or black, one accent yellow #FFDC00 with #111111 on it. Yellow is never text on white. Primary buttons use PrimaryButtonStyle.
+- Palette: brand/BRAND.md. White or black, one accent yellow #F2C94C with #111111 on it. Yellow is never text on white. Primary buttons use PrimaryButtonStyle.
 - No emojis
 - Error banner system for auth and API failures
 - Optimistic voting with debounce and error revert

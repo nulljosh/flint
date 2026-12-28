@@ -29,7 +29,7 @@ final class AppState {
 
     enum SortMode: String, CaseIterable {
         case new = "New"
-        case hot = "Trending"
+        case hot = "Top"
     }
 
     var isLoggedIn: Bool { user != nil }
