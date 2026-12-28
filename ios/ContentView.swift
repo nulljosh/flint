@@ -579,6 +579,10 @@ struct AuthSheet: View {
                 Spacer()
             }
             .padding(.top, 24)
+            .onAppear {
+                tab = appState.authStartsOnRegister ? 1 : 0
+                appState.authStartsOnRegister = false
+            }
             .navigationTitle(tab == 0 ? "Sign In" : "Register")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -722,12 +726,12 @@ extension Color {
     // House palette, same values as heyitsmejosh.com/tokens.css (Orchard).
     // ponytail: sparkBlue keeps its old name, it is the clay accent now.
     static let sparkBlue = Color(light: "b93c08", dark: "ff9a4d")
-    static let paper = Color(light: "fafaf8", dark: "1c1a17")
-    static let card = Color(light: "ffffff", dark: "26231f")
-    static let hairline = Color(light: "e4e2dc", dark: "35312b")
-    static let paper2 = Color(light: "f0efec", dark: "26231f")
+    static let paper = Color(light: "ffffff", dark: "000000")
+    static let card = Color(light: "f5f5f7", dark: "1c1c1e")
+    static let hairline = Color(light: "e5e5ea", dark: "38383a")
+    static let paper2 = Color(light: "e9e9ec", dark: "2c2c2e")
     static let bulb = sparkBlue
-    static let onAccent = Color(light: "ffffff", dark: "1c1a17")
+    static let onAccent = Color(light: "ffffff", dark: "1d0c02")
     static let bulbDeep = sparkBlue
 
     init(light: String, dark: String) {

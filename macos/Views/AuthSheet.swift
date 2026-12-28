@@ -78,6 +78,10 @@ struct AuthSheet: View {
         }
         .padding(32)
         .frame(width: 360)
+        .onAppear {
+            tab = appState.authStartsOnRegister ? 1 : 0
+            appState.authStartsOnRegister = false
+        }
     }
 
     private var canSubmit: Bool {

@@ -187,6 +187,7 @@ struct VoteButton: View {
 
     var body: some View {
         Button {
+            guard appState.isLoggedIn else { appState.showAuth = true; return }
             Task { await appState.vote(postId: postId, type: label) }
         } label: {
             Image(systemName: isMine ? "\(icon).circle.fill" : icon)
@@ -196,6 +197,7 @@ struct VoteButton: View {
                 .frame(width: 20, height: 20)
         }
         .buttonStyle(.plain)
-        .disabled(!appState.isLoggedIn || isVoting)
+        .disabled(isVoting)
+        .accessibilityLabel("Vote \(label)")
     }
 }

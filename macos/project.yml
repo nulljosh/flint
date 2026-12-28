@@ -20,7 +20,9 @@ targets:
       - Views
       - ContentView.swift
       - SparkApp.swift
-      - TutorialView.swift
+      - path: ../ios/TutorialView.swift       # shared with iOS, like the three below
+      - path: ../ios/Views/SplashView.swift
+      - path: ../ios/Views/BuildView.swift
       - Assets.xcassets
       - path: ../ios/Views/FlintPro.swift   # one file for both apps
       # Icon Composer document, Liquid Glass layers. AppIcon.appiconset stays as the flat fallback.
@@ -77,3 +79,9 @@ targets:
         com.apple.security.app-sandbox: true
         com.apple.security.application-groups:
           - group.com.jt.spark
+
+schemes:
+  SparkMac:
+    build:
+      targets:
+        SparkMac: all

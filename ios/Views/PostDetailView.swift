@@ -44,6 +44,11 @@ struct PostDetailView: View {
                     VoteButton(label: "down", icon: "arrow.down", postId: currentPost.id)
                 }
 
+                if !currentPost.id.hasPrefix("seed-") {
+                    BuildSection(postId: currentPost.id)
+                        .id(currentPost.id)
+                }
+
                 Divider()
                 AppStoreMatches(query: currentPost.title)
 

@@ -15,6 +15,8 @@ final class AppState {
     var pro: ProStatus?
     var posts: [Post] = []
     var showAuth: Bool = false
+    /// The sign-in sheet opens on Register when the tour asks for a new account.
+    var authStartsOnRegister = false
     var isLoading: Bool = false
     var isFeedLoading: Bool = false
     var error: String?
@@ -69,8 +71,7 @@ final class AppState {
         KeychainHelper.delete(key: Self.userCacheKey)
         user = nil
         for i in posts.indices { posts[i].myVote = 0 }  // the feed is public, so it stays
-        showAuth = true
-        errorBanner = "Session expired. Please sign in again."
+        errorBanner = "You were signed out. Sign in again to vote and build."
     }
 
     func login(username: String, password: String) async {

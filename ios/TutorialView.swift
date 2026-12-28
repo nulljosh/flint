@@ -30,6 +30,7 @@ struct TutorialView: View {
                 .padding(.horizontal, 32)
                 .padding(.bottom, 24)
             actions
+                .frame(maxWidth: 400)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 16)
         }
@@ -68,7 +69,7 @@ struct TutorialView: View {
         switch step {
         case 0...2: sampleCard
         case 3: brainstorm
-        default: join
+        default: mark
         }
     }
 
@@ -82,13 +83,13 @@ struct TutorialView: View {
                     .padding(.vertical, 4)
                     .background(Color.sparkBlue.opacity(0.12), in: Capsule())
                 Spacer()
-                Text("gemma")
+                Text("Flint")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Text("Cut optimizer for electricians")
+            Text("Wire Cut Planner")
                 .font(.headline)
-            Text("Electricians measure leftover wire by hand and waste the offcuts. Enter the runs you need and it plans every cut.")
+            Text("Cutting wire wastes the ends. Type the lengths you need and see how to cut them.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -96,12 +97,10 @@ struct TutorialView: View {
             if opened {
                 VStack(alignment: .leading, spacing: 8) {
                     Divider()
-                    Text("SPEC").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                    Text("- One screen: list of runs, one Plan button\n- Cut plan with least waste per spool\n- Leave out: pricing, inventory")
-                        .font(.callout)
-                    Text("PLAN").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                    Text("1. Runs list and spool length\n2. Greedy cut planner\n3. Share the plan as a PDF")
-                        .font(.callout)
+                    Text("YOUR APP").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    LabeledContent("Spool", value: "100 ft")
+                    LabeledContent("Cuts", value: "40, 35, 20")
+                    LabeledContent("Left over", value: "5 ft")
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }
@@ -134,7 +133,7 @@ struct TutorialView: View {
                     .contentTransition(.numericText(value: voted ? 13 : 12))
                 Spacer()
                 if step == 2 && !opened {
-                    Label("Tap to open", systemImage: "hand.tap")
+                    Label("Tap to build", systemImage: "hand.tap")
                         .font(.caption)
                         .foregroundStyle(Color.sparkBlue)
                         .opacity(pulse ? 1 : 0.4)
@@ -186,7 +185,13 @@ struct TutorialView: View {
         .frame(minHeight: 260, alignment: .top)
     }
 
-    private var join: some View {
+    private func join(register: Bool) {
+        appState.authStartsOnRegister = register
+        onDone()
+        appState.showAuth = true
+    }
+
+    private var mark: some View {
         Image("Mark")
             .renderingMode(.template)
             .resizable()
@@ -199,9 +204,9 @@ struct TutorialView: View {
         let (title, body): (String, String) = switch step {
         case 0: ("New ideas every day", "Flint writes a few each day. People drop theirs in too.")
         case 1: ("Tap the arrow", "The good ones float to the top. Tap again to take your vote back.")
-        case 2: ("Open it", "Every idea gets a build brief: what to make and how, written in seconds.")
+        case 2: ("Build it", "One button turns an idea into a working app you can try. Free account needed.")
         case 3: ("Stuck? Brainstorm", "Pick a topic and it writes three ideas for you.")
-        default: ("Join Flint", "Post ideas, vote, comment, and get the 9am idea.")
+        default: ("Join Flint", "Browse for free. An account lets you vote, post and build.")
         }
         return VStack(spacing: 8) {
             Text(title).font(.title2.bold())
@@ -220,12 +225,15 @@ struct TutorialView: View {
                     Button { onDone() } label: { Text("Start").frame(maxWidth: .infinity) }
                         .buttonStyle(PrimaryButtonStyle())
                 } else {
-                    Button {
-                        onDone()
-                        appState.showAuth = true
-                    } label: { Text("Sign in or create account").frame(maxWidth: .infinity) }
-                    .buttonStyle(PrimaryButtonStyle())
+                    Button { join(register: true) } label: { Text("Create account").frame(maxWidth: .infinity) }
+                        .buttonStyle(PrimaryButtonStyle())
+                    Button("I have an account") { join(register: false) }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.sparkBlue)
+                        .buttonStyle(.plain)
+                        .frame(height: 44)
                     Button("Look around first") { onDone() }
+                        .buttonStyle(.plain)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .frame(height: 44)
@@ -254,7 +262,7 @@ struct TutorialView: View {
     private var nextLabel: String {
         switch step {
         case 1 where !voted: "Vote to continue"
-        case 2 where !opened: "Open the idea"
+        case 2 where !opened: "Build the idea"
         case 3 where topic == nil: "Pick a topic"
         default: "Next"
         }
@@ -282,4 +290,10 @@ struct TutorialView: View {
             }
         }
     }
+}
+
+#Preview {
+    TutorialView {}
+        .environment(AppState())
+        .frame(width: 900, height: 650)
 }

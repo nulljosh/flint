@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- iPhone and Mac: Build it on every idea, with the working app shown in an iPhone, iPad or Mac frame.
+- iPhone and Mac: nothing asks you to sign in on launch. Browse freely; voting and building ask for an account. The tour ends with Create account, sign in, or look around.
+- Mac: opening splash, and the vote arrows ask you to sign in instead of sitting greyed out.
+
 - Ideas are written for a ten-year-old: a 2 to 4 word name and two short sentences.
 - Several models now pitch every idea and a judge picks the best one.
 - Web: Build it sits on every card. It draws a picture while it builds, then runs the app inside an iPhone, iPad or Mac frame.

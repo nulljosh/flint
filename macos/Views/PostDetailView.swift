@@ -69,6 +69,11 @@ struct PostDetailView: View {
                     }
                 }
 
+                if !currentPost.id.hasPrefix("seed-") {
+                    BuildSection(postId: currentPost.id)
+                        .id(currentPost.id)
+                }
+
                 Divider()
                 AppStoreMatches(query: currentPost.title)
 

@@ -4,6 +4,7 @@ import SwiftUI
 struct SparkApp: App {
     @State private var appState = AppState()
     @AppStorage("tutorial_done") private var tutorialDone = false
+    @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
@@ -22,6 +23,15 @@ struct SparkApp: App {
                             .environment(appState)
                             .transition(.opacity)
                     }
+                }
+                .overlay {
+                    if showSplash {
+                        SplashView().transition(.opacity)
+                    }
+                }
+                .task {
+                    try? await Task.sleep(for: .seconds(1.8))
+                    withAnimation(.easeInOut(duration: 0.6)) { showSplash = false }
                 }
                 // Someone already signed in has used the app; the tour is for newcomers.
                 .task { if appState.isLoggedIn { tutorialDone = true } }
