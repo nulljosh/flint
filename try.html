@@ -30,7 +30,10 @@ var manifest = document.createElement('link');
 manifest.rel = 'manifest';
 manifest.href = '/api/ai?type=manifest&k=' + encodeURIComponent(key);
 document.head.appendChild(manifest);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js')
+  .then(function () { return navigator.serviceWorker.ready; })
+  .then(function (r) { r.active.postMessage({ keep: [location.href, '/built-app.js', '/api/ai?type=app&k=' + encodeURIComponent(key)] }); })
+  .catch(function () {});
 // The page was written by a model from a stranger's words: no storage, no network, no way out.
 var guard = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:">';
 fetch('/api/ai?type=app&k=' + encodeURIComponent(key))

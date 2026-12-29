@@ -76,6 +76,7 @@ is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog mo
 - `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`built-app.js`, on `/app.html`
   and `/try`) does the storing (IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back) and hands out only real PDFs. `PAGE_RULES` in `api/ai.js`
   tells the model about them. The kit is added on the way out, never stored, so older apps get the current one.
+  The same place adds a no-network guard (CSP) to every page. Keep it: a built page can hold the person's photos.
 - `shells/` holds the iPhone/Mac and Android projects people download. They run the same page and answer the kit natively.
   `scripts/build-static.sh` bundles them into `dist/shells.json`; `native.js` puts in the page, name, id and icon and zips it
   in the browser. After editing `shells/apple/project.yml` run `xcodegen generate` there and commit the `.xcodeproj`.

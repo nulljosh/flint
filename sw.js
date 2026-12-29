@@ -15,6 +15,11 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
+// A built app's first visit happens before this worker is watching, so the page says what to keep.
+self.addEventListener('message', e => {
+  if (e.data && Array.isArray(e.data.keep)) e.waitUntil(caches.open(CACHE).then(c => c.addAll(e.data.keep)));
+});
+
 self.addEventListener('fetch', e => {
   // Own pages, plus built apps, so an installed one opens with no signal. Cross-origin calls (the App Store lookup) go straight to the network.
   if (e.request.method !== 'GET' || (e.request.url.includes('/api/') && !e.request.url.includes('/api/ai?type=app&')) || new URL(e.request.url).origin !== location.origin) return;

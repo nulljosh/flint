@@ -92,13 +92,17 @@ const SOURCE = String.raw`
 })();
 `;
 const KIT = OPEN + SOURCE + '</script>';
+// A stranger's words wrote the page and it may hold someone's photos: no network, wherever it runs
+// (the preview, /try, a download, the iPhone, Mac and Android projects).
+const GUARD = '<meta data-flint-guard http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; form-action \'none\'">';
 
 const withKit = html => {
-  if (!/\b(savePDF|keep|kept)\s*\(/.test(html)) return html;
-  const head = /<!doctype[^>]*>/i.exec(html);
-  const at = head ? head.index + head[0].length : 0;
-  return html.slice(0, at) + KIT + html.slice(at);
+  // Only a doctype at the very start counts: one written inside a script later must not move the guard there.
+  const head = /^\s*<!doctype[^>]*>/i.exec(html);
+  const at = head ? head[0].length : 0;
+  const kit = /\b(savePDF|keep|kept)\s*\(/.test(html) ? KIT : '';
+  return html.slice(0, at) + GUARD + kit + html.slice(at);
 };
-const withoutKit = html => html.split(KIT).join('').replace(/<script data-flint-kit>[\s\S]*?<\/script>/g, '');
+const withoutKit = html => html.split(KIT).join('').replace(/<script data-flint-kit>[\s\S]*?<\/script>|<meta data-flint-guard[^>]*>/g, '');
 
 module.exports = { withKit, withoutKit };
