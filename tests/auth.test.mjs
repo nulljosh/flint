@@ -243,6 +243,42 @@ describe('Sign in with Apple on the web', () => {
   });
 });
 
+describe('Sign in with GitHub on the web', () => {
+  const auth = require('../api/auth');
+  const callback = (host, headers = {}) => adapt(auth, {
+    request: new Request(`https://${host}/api/auth/github-callback?code=c1&state=abc123`, { headers: { host, ...headers } }),
+    env: {}
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it('goes from the old host back to flint, where the state cookie is', async () => {
+    const res = await callback('melete.jaybulb.com');
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('https://flint.jaybulb.com/api/auth/github-callback?code=c1&state=abc123');
+  });
+
+  it('signs in on flint, and still refuses a browser without the cookie', async () => {
+    vi.stubEnv('SPARK_SERVICE_KEY', 'svc');
+    vi.stubEnv('GITHUB_CLIENT_ID', 'id');
+    vi.stubEnv('GITHUB_CLIENT_SECRET', 'secret');
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      if (String(url).includes('access_token')) return Response.json({ access_token: 't' });
+      if (String(url).endsWith('/user/emails')) return Response.json([]);
+      if (String(url).startsWith('https://api.github.com/')) return Response.json({ id: 7, login: 'muse' });
+      return Response.json([{ id: 1, user_id: 'gh-1', username: 'muse' }]);
+    }));
+    const res = await callback('flint.jaybulb.com', { cookie: 'gh_state=abc123' });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('muse');
+    const refused = await callback('flint.jaybulb.com');
+    expect(refused.headers.get('location')).toContain('auth_error=github_denied');
+  });
+});
+
 // /api/auth/password-reset?action=forgot carries TWO actions: the route
 // ("password-reset") and the sub-action password-reset.js reads ("forgot").
 // The Pages route used to inject { action: 'password-reset' } into req.query,

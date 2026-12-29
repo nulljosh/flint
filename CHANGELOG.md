@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Web: signing in with GitHub finishes on flint.jaybulb.com. If your sign-in has run out, Build it asks you to sign in again.
 - Web: change a built app by saying what you want different. Undo takes the last change back.
 - Web: your apps stay on their cards. Open app brings one back after a reload, and building your own idea puts the app on its card for everyone.
 - Web, Pro: download any built app as an Xcode project for iPhone, iPad and Mac, or an Android Studio project. Windows and Linux can install it from its link, and it then opens with no signal.

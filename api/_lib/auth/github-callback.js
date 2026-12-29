@@ -28,7 +28,13 @@ async function getGithubUser(token) {
   return { id: String(user.id), login: user.login, email: primary?.email || null, avatar: user.avatar_url || null };
 }
 
+// GitHub returns to an old host, but the state cookie and the saved login belong to flint.jaybulb.com.
+const OLD_HOST = /^(melete|thinkpond|hikko)\.jaybulb\.com$/;
+
 module.exports = async function handler(req, res) {
+  if (OLD_HOST.test(req.headers?.host || '')) {
+    return res.writeHead(302, { Location: `https://flint.jaybulb.com${req.url}` }).end();
+  }
   const { code, error, state } = req.query;
   const expected = /(?:^|;\s*)gh_state=([a-f0-9]+)/.exec(req.headers?.cookie || '')?.[1];
   if (error || !code || !expected || state !== expected) {
