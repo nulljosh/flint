@@ -45,7 +45,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt? Repo shows no PH post: the PH steps in `launch/checklist.md` (launch day, hunter, gallery retake, PH post) are all unticked. Live PH status not checked. Gallery shots are stale (old blue design, `02-feed.jpg` says Spark), so retake them first.
 
 ## Ingested 2026-12-19
-- [ ] (Note "Melete") Refresh app and promote. Store check 2026-12-23: iOS 3.2 is live and 3.3 has not been sent yet; Mac 3.2 is live. The launch drafts in `launch/` now match the app (new ideas every day, Build it on the web) and link to flint.jaybulb.com (2026-12-28). Still open: sending iOS 3.3 and the promotion steps (Product Hunt post, gallery retake, see 2026-12-17), which are the owner's call.
+- [ ] (Note "Melete") Refresh app and promote. Store check 2026-12-23: iOS 3.2 is live and 3.3 has not been sent yet; Mac 3.2 is live. The launch drafts in `launch/` now match the app (new ideas every day, Build it on the web) and link to flint.jaybulb.com (2026-12-28). The drafts and the App Store text now say Top instead of Trending, like the app (2026-12-29). Still open: sending the next iOS version (the project is at 3.4) and the promotion steps (Product Hunt post, gallery retake, see 2026-12-17), which are the owner's call.
 
 ## Flint, 2026-12-28
 - [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish. Open app, Change it and the PDF were checked on a local copy with the real models (2026-12-28).

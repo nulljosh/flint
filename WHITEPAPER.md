@@ -14,7 +14,7 @@ An idea is a post with a title, a body, a category, votes and comments. The mode
 - **Judge.** `judgeIdea` reads each draft again at low temperature, as a cold reader. It rejects generic ideas: a tracker, a list, a dashboard, a marketplace, or a problem with no named group of people. `tooSimilar` rejects a draft that repeats a recent one. If the judge fails or returns nonsense, the draft goes through. A broken judge must not stop the daily idea.
 - **Enrich.** `POST /api/ai?type=enrich` writes a spec (what the thing does) and a plan (the steps to build it). A post that has neither gets both.
 
-The feed sorts by New or Trending. Tags and categories filter it. When the database is empty or unreachable, the first page shows a few seed ideas.
+The feed sorts by New or Top. Tags and categories filter it. When the database is empty or unreachable, the first page shows a few seed ideas.
 
 ## Architecture
 

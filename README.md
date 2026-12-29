@@ -10,7 +10,7 @@ A feed of ideas that people post, vote on and argue about. New ones show up on t
 
 ## Features
 
-- A feed of ideas, sorted by New or Trending and filtered by tag or category
+- A feed of ideas, sorted by New or Top and filtered by tag or category
 - Post your own idea. Sign in to post, vote and comment
 - Upvote or downvote. The good ideas rise
 - Comment threads on every idea, and a Markdown export of each one
