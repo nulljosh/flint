@@ -22,15 +22,15 @@
 <link rel="stylesheet" href="https://jaybulb.com/tokens.css">
 <style>
 /* The Joshua Tree layout on Flint's white paper (and the shared dark) */
-:root { --fg: var(--text); --sub: var(--text2); --line: var(--border); --acc: #F2C94C; --acc-ink: #111111; --tile: #f5f5f7; --page: #fff; --vote: #F2C94C; }
+:root { --fg: var(--text); --sub: var(--text2); --line: var(--border); --acc: #FF851B; --acc-ink: #001F3F; --tile: #f5f5f7; --page: #fff; --vote: #FF851B; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; } }
 :root[data-theme="light"] { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; }
 /* The shared tokens are warm paper; brand/BRAND.md is white or true black with cool greys. */
 :root, :root[data-theme] { --color-text: #1d1d1f; --color-secondary: rgba(29,29,31,.62); --color-soft: rgba(29,29,31,.72); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg: #000; --color-bg2: #1c1c1e; --color-hairline: #2c2c2e; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); } }
-:root[data-theme="dark"] { --color-bg: #000; --color-bg2: #1c1c1e; --color-hairline: #2c2c2e; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acc: #F2C94C; --acc-ink: #111111; --tile: #1c1c1e; --vote: #F2C94C; } }
-:root[data-theme="dark"] { --acc: #F2C94C; --acc-ink: #111111; --tile: #1c1c1e; --vote: #F2C94C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg: #001530; --color-bg2: #0e2a4d; --color-hairline: #274a76; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); } }
+:root[data-theme="dark"] { --color-bg: #001530; --color-bg2: #0e2a4d; --color-hairline: #274a76; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acc: #FF851B; --acc-ink: #001F3F; --tile: #0e2a4d; --vote: #FF851B; } }
+:root[data-theme="dark"] { --acc: #FF851B; --acc-ink: #001F3F; --tile: #0e2a4d; --vote: #FF851B; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { background: var(--bg); color: var(--fg); font: 17px/24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -55,6 +55,15 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
 .tile.w3 { grid-column: span 3; }
 .tile h3 { font-size: 21px; line-height: 28px; }
 .tile p { margin-top: 8px; font-size: 15px; line-height: 20px; color: var(--sub); }
+.tiles .tile:nth-child(4n+1) { background: #fff1c2; }
+.tiles .tile:nth-child(4n+2) { background: #ffe0c4; }
+.tiles .tile:nth-child(4n+3) { background: #d6ebff; }
+.tiles .tile:nth-child(4n+4) { background: #d9f5dc; }
+:root[data-theme="dark"] .tiles .tile:nth-child(4n+1) { background: #ffe066; }
+:root[data-theme="dark"] .tiles .tile:nth-child(4n+2) { background: #ffb066; }
+:root[data-theme="dark"] .tiles .tile:nth-child(4n+3) { background: #8fd0ff; }
+:root[data-theme="dark"] .tiles .tile:nth-child(4n+4) { background: #8ee59a; }
+:root[data-theme="dark"] .tiles .tile { --sub: rgba(0,31,63,.78); color: #001F3F; }
 @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 88px; text-align: center; } .hero h1 em, .hero .lead { margin-inline: auto; } .hero .cta { justify-content: center; } .demo { height: 480px; } .tile, .tile.w3 { grid-column: 1 / -1; } .sec { padding-top: 72px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -65,6 +74,7 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
 <nav class="jn" aria-label="Flint">
   <a class="jn-brand" href="#top"><img src="/icon.svg" alt="" width="18" height="18">Flint</a>
   <a class="jn-mid" href="#app">Ideas</a>
+  <a class="jn-mid" href="#film">Trailer</a>
   <a class="jn-mid" href="#how">How it works</a>
   <a class="jn-mid" href="#specs">Specs</a>
   <a class="jn-mid" href="https://apps.apple.com/app/id6785162492">App Store</a>
@@ -80,6 +90,11 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
   <!-- The product itself is part of the hero: the real feed, live. -->
   <div class="demo" id="app"><iframe src="/app.html?embed" title="The Flint app, live"></iframe></div>
 </header>
+
+<section class="sec" id="film">
+  <h2>Watch the trailer.</h2>
+  <video controls playsinline preload="none" poster="film/poster.jpg" width="1280" height="720" aria-label="The Flint trailer" style="display:block;width:100%;height:auto;margin-top:48px;border-radius:28px"><source src="film/trailer.mp4" type="video/mp4"></video>
+</section>
 
 <section class="sec" id="how">
   <h2>From one line to a working app.</h2>

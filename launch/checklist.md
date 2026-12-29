@@ -2,7 +2,7 @@
 
 - [ ] Pick a launch day (Tue–Thu)
 - [ ] Pick a hunter
-- [ ] Retake the `launch/gallery/` shots before uploading: `01-hero.png` to `04-ideas.jpg` show the old blue design, and `02-feed.jpg` still says Spark
+- [x] Gallery retaken 2026-12-29 (`node launch/film/film.mjs --gallery`)
 - [ ] Upload the new shots to the PH post
 - [ ] Check that Build it works on the live site, since `producthunt.md` mentions it
 - [ ] Paste `producthunt.md` tagline/description/first comment into the PH new-post form
