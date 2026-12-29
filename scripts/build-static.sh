@@ -19,7 +19,7 @@ cp -- apple-touch-icon.png icon-192.png favicon-32.png dist/
 # The landing reads its version from package.json.
 cp package.json dist/
 mkdir -p dist/brand && cp brand/mark.svg brand/tokens.css dist/brand/
-cp manifest.json sw.js tokens.css devices.css theme.js webmcp.js onboarding.js jf.js jf.css dist/
+cp manifest.json sw.js tokens.css devices.css theme.js webmcp.js onboarding.js built-app.js native.js jf.js jf.css dist/
 
 # Pages control files. No _redirects: vercel.json's `/(.*) -> /app.html` catch-all
 # was a Vercel routing artifact, not a feature — app.html has no client-side
@@ -31,6 +31,16 @@ cp static/_headers dist/
 # Optional directories — only copied when present.
 # Guarded with `|| true` so a missing dir doesn't trip `set -e`.
 if [ -d screenshots ]; then cp -R screenshots dist/; fi
+
+# The iPhone, Mac and Android projects people download, as one file of { path: text }.
+node -e '
+  const fs = require("fs"), path = require("path"), out = {};
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+    const p = path.join(d, e.name);
+    if (/^(build|\.gradle|\.DS_Store|xcuserdata|project\.yml)$/.test(e.name)) return;
+    if (e.isDirectory()) walk(p); else out[path.relative("shells", p)] = fs.readFileSync(p, "utf8");
+  });
+  walk("shells"); fs.writeFileSync("dist/shells.json", JSON.stringify(out));'
 
 echo "dist/ built:"
 find dist -type f | sort | sed 's/^/  /'

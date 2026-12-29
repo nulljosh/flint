@@ -57,6 +57,8 @@ jobs:
           grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -5
       - name: Mac build
         run: xcodebuild build -quiet -project macos/SparkMac.xcodeproj -scheme SparkMac -destination 'generic/platform=macOS' -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO
+      - name: The Apple project people download
+        run: for to in 'generic/platform=iOS Simulator' 'generic/platform=macOS'; do xcodebuild build -quiet -project shells/apple/App.xcodeproj -scheme App -destination "$to" CODE_SIGNING_ALLOWED=NO PRODUCT_NAME=Test PRODUCT_BUNDLE_IDENTIFIER=app.flint.test; done
       - if: always()
         run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
       - if: always()

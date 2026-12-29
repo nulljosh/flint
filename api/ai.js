@@ -5,6 +5,7 @@ const { parseToken } = require('./posts');
 const { getIp, checkRateLimit } = require('./_lib/ratelimit');
 const { seedFor } = require('./_lib/seeds');
 const { isPro, BRAINSTORMS } = require('./_lib/pro');
+const { withKit, withoutKit } = require('./_lib/kit');
 
 // --- gemma ---
 
@@ -370,60 +371,109 @@ async function handleBuild(req, res) {
   const user = isDaemon ? null : parseToken(req.headers.authorization, req.headers.cookie);
   if (!isDaemon && !user) return res.status(401).json({ error: 'Authentication required' });
 
-  const { id } = req.body || {};
+  const { id, change, from } = req.body || {};
   if (!id) return res.status(400).json({ error: 'id required' });
+  const changing = change !== undefined;
+  if (changing && (typeof change !== 'string' || !change.trim() || change.length > 500)) {
+    return res.status(400).json({ error: 'Say what to change, in 500 letters or fewer.' });
+  }
   // ponytail: counted in memory, so a fresh isolate starts over. Count in D1 if the AI bill shows it matters.
-  if (!isDaemon && (!checkRateLimit('build:' + getIp(req), 2, 60_000) || !checkRateLimit('buildday:' + user.userId, 20, 86_400_000))) {
+  const perMinute = changing ? ['change:', 4] : ['build:', 2];
+  if (!isDaemon && (!checkRateLimit(perMinute[0] + getIp(req), perMinute[1], 60_000) || !checkRateLimit('buildday:' + user.userId, 20, 86_400_000))) {
     return res.status(429).json({ error: 'Too many requests' });
   }
 
-  const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content,enrichment_spec,linked_repo`);
+  const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content,enrichment_spec,linked_repo,author_user_id`);
   if (!Array.isArray(rows) || !rows.length) return res.status(404).json({ error: 'Post not found' });
   const p = rows[0];
-  const prompt =
-    `Build this idea as one small working web page.\n` +
-    `Idea: "${p.title}"\n${p.content}\n${p.enrichment_spec ? `Spec:\n${p.enrichment_spec}\n` : ''}\n` +
-    `Keep it stupid simple: one screen, one job, and it must really work when tapped. Start with a little sample data.\n` +
-    `One HTML file with its CSS and JavaScript inside. No libraries, links, images, network calls, form tags, pop-ups, cookies or localStorage; keep data in memory.\n` +
-    `It runs in a locked sandbox: it cannot download or open files, use the camera, location or clipboard, or show alerts. If the idea needs one, show the result on screen instead.\n` +
-    `Check the sums against the sample data: the first screen must show a sensible, correct result.\n` +
-    `White background, cool greys, dark text, fits a phone. Plain English, no emojis, no em dashes.\n` +
-    `Make it look like a finished iPhone app: system font, one big title, large buttons, rounded cards, one accent colour. It is shown at phone, tablet and laptop width.\n` +
-    `Reply with ONLY the HTML, from <!doctype html> to </html>.`;
+  // The page to change comes from our own store by key, never from the caller.
+  const before = changing ? await openBuild(from) : null;
+  if (changing && !before) return res.status(404).json({ error: 'That app is not here. Build it again.' });
+  const prompt = changing
+    ? `Here is a small working web page, made from the idea "${p.title}".\n\n${withoutKit(before.html)}\n\n` +
+      `Change this: ${change.trim()}\n\n` +
+      `Keep everything else working and looking as it does.\n` +
+      `People already have data saved by the page above, in exactly the shape it passes to keep(). kept() returns that old shape the first time. If you change the shape, turn the old one into the new one so nothing is lost.\n${PAGE_RULES}`
+    : `Build this idea as one small working web page.\n` +
+      `Idea: "${p.title}"\n${p.content}\n${p.enrichment_spec ? `Spec:\n${p.enrichment_spec}\n` : ''}\n` +
+      `Keep it stupid simple: one screen, one job, and it must really work when tapped. Start with a little sample data, unless the app is about the person's own photos: then start empty and say what to do first.\n` +
+      `Check the sums against the sample data: the first screen must show a sensible, correct result.\n${PAGE_RULES}`;
   // The better builder first; the stock model covers for it when it fails or gets cut off.
   let text = await runModel(BUILDER, prompt, 12000, 0.4).catch(err => { console.error('[AI] Builder failed:', err.message); return ''; });
   if (!PAGE.test(text)) text = await callGemma(prompt, 8000, 0.4, t => PAGE.test(t));
   // A page cut off at the token limit has no closing tag, and half a script does nothing.
   const page = text.match(PAGE);
   if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
-  const share = await keepBuild(p.title, page[0]);
-  // Never replaces a link someone already put on the post.
-  if (isDaemon && share && !p.linked_repo) {
+  // Stored without the kit and served with it, so an older app gets today's kit.
+  const html = withoutKit(page[0]);
+  // Your own changes keep the app's data slot, so people who use your app keep what they typed. A change to someone
+  // else's gets a new slot: their link must never open your data.
+  const by = isDaemon ? 'daemon' : user.userId;
+  const { share, root } = await keepBuild(p.title, html, before && before.by === by ? before.root || from : null, by);
+  // The schedule and the idea's own author put the app on the card. Never replaces a link someone added
+  // by hand; an author's newer version does replace their older app.
+  const mine = !isDaemon && p.author_user_id === user.userId;
+  const free = !p.linked_repo || (mine && /\/try\?k=[\w-]{12}$/.test(p.linked_repo));
+  if (share && free && (isDaemon || mine)) {
     await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}`, {
       method: 'PATCH',
       body: { linked_repo: (process.env.APP_URL || 'https://flint.jaybulb.com') + '/try?k=' + share },
       useServiceRole: true
     });
   }
-  return res.status(200).json({ html: page[0], share });
+  return res.status(200).json({ html: withKit(html), share, root });
 }
 
+// What every built page must stick to, for a first build and for each change.
+const PAGE_RULES =
+  `One HTML file with its CSS and JavaScript inside. No libraries, links, outside images, network calls, form tags, pop-ups, cookies or localStorage.\n` +
+  `It runs in a locked sandbox: no location, clipboard, alerts, confirm or print. These do work:\n` +
+  `- Photos: <input type="file" accept="image/*" multiple>, read with FileReader.readAsDataURL. Shrink each one on a canvas to 1400 pixels at most and keep it as a JPEG data URL.\n` +
+  `- Remembering: call keep(data) after every change with one plain object holding everything, and const data = await kept() at the start (null the first time). Both are already defined. Never define them.\n` +
+  `- Saving a PDF: await savePDF({ title, lines: ["text"], sections: [{ heading, lines: ["text"], photos: [{ src: dataUrl, caption }] }] }). Already defined. After it, a Save the PDF button shows up outside your page, so do not add your own link.\n` +
+  `Use only the ones the idea needs. Put what people type into the page with textContent, not innerHTML.\n` +
+  `White background, cool greys, dark text, fits a phone. Plain English, no emojis, no em dashes.\n` +
+  `Make it look like a finished iPhone app: system font, one big title, large buttons, rounded cards, one accent colour. It is shown at phone, tablet and laptop width.\n` +
+  `Reply with ONLY the HTML, from <!doctype html> to </html>.`;
+
 // Only pages this server made are ever stored, so /try cannot be used to host someone's own.
-// A failed save costs the share link, never the build.
-async function keepBuild(title, html) {
+// A failed save costs the share link, never the build. root is the first version's key, shared by its
+// maker's later versions. by is who made it, and is never sent out.
+async function keepBuild(title, html, root, by) {
   const store = globalThis.__env && globalThis.__env.BUILDS;
-  if (!store) return null;
+  if (!store) return { share: null, root: null };
   const key = require('node:crypto').randomBytes(9).toString('base64url');
-  try { await store.put(key, JSON.stringify({ title, html })); } catch (err) { console.error('[AI] Build not saved:', err.message); return null; }
-  return key;
+  try { await store.put(key, JSON.stringify({ title, html, root: root || key, by })); } catch (err) { console.error('[AI] Build not saved:', err.message); return { share: null, root: null }; }
+  return { share: key, root: root || key };
+}
+
+async function openBuild(key) {
+  const store = globalThis.__env && globalThis.__env.BUILDS;
+  const kept = store && /^[\w-]{12}$/.test(String(key || '')) ? await store.get(key) : null;
+  return kept ? JSON.parse(kept) : null;
 }
 
 async function handleApp(req, res) {
-  const key = String((req.query && req.query.k) || '');
-  const store = globalThis.__env && globalThis.__env.BUILDS;
-  const kept = store && /^[\w-]{12}$/.test(key) ? await store.get(key) : null;
+  const kept = await openBuild(req.query && req.query.k);
   if (!kept) return res.status(404).json({ error: 'That app is not here' });
-  return res.status(200).json(JSON.parse(kept));
+  const { by, ...app } = kept;
+  return res.status(200).json({ ...app, html: withKit(withoutKit(app.html)) });
+}
+
+// Lets a phone or computer install a built app from its own link.
+async function handleManifest(req, res) {
+  const key = req.query && req.query.k;
+  const app = await openBuild(key);
+  if (!app) return res.status(404).json({ error: 'That app is not here' });
+  const title = /<title>([^<]{1,60})<\/title>/i.exec(app.html);
+  const name = (title && title[1].trim()) || app.title;
+  const url = '/try?k=' + key;
+  res.setHeader('Content-Type', 'application/manifest+json');
+  return res.status(200).send(JSON.stringify({
+    id: '/try?k=' + (app.root || key), name, short_name: name.slice(0, 30), start_url: url, scope: '/try', display: 'standalone',
+    background_color: '#ffffff', theme_color: '#ffffff',
+    icons: [192, 512].map(n => ({ src: `/icon-${n}.svg`, sizes: `${n}x${n}`, type: 'image/svg+xml', purpose: 'any maskable' }))
+  }));
 }
 
 // --- picture (one image for an idea, shown while its page is being built) ---
@@ -671,6 +721,7 @@ module.exports = async function handler(req, res) {
     if (type === 'enrich') return await handleEnrich(req, res);
     if (type === 'build') return await handleBuild(req, res);
     if (type === 'app') return await handleApp(req, res);
+    if (type === 'manifest') return await handleManifest(req, res);
     if (type === 'picture') return await handlePicture(req, res);
     if (type === 'license') return await handleLicense(req, res);
     if (type === 'idea-base') return await handleIdeaBase(req, res);

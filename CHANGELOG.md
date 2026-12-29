@@ -2,7 +2,12 @@
 
 ## [Unreleased]
 
-- Each of the five scheduled ideas a day is now built into a small working app too. On the web its card has a Try the app link, no account needed.
+- Web: change a built app by saying what you want different. Undo takes the last change back.
+- Web: your apps stay on their cards. Open app brings one back after a reload, and building your own idea puts the app on its card for everyone.
+- Web, Pro: download any built app as an Xcode project for iPhone, iPad and Mac, or an Android Studio project. Windows and Linux can install it from its link, and it then opens with no signal.
+- Web: built apps can use your photos, remember what you put in them, and save a PDF. What you put in stays in your browser.
+
+- Each of the five scheduled ideas a day is now built into a small working app too. On the web its card says Open app, no account needed.
 - Every built app is saved and has a share link that opens it without an account.
 - Mac: Create and Brainstorm are one simple column instead of a settings form.
 - The footer scene answers touch. Log in and Sign up sit top right, and the live demo is part of the hero.

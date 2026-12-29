@@ -48,7 +48,8 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] (Note "Melete") Refresh app and promote. Store check 2026-12-23: iOS 3.2 is live and 3.3 has not been sent yet; Mac 3.2 is live. The launch drafts in `launch/` now match the app (new ideas every day, Build it on the web) and link to flint.jaybulb.com (2026-12-28). Still open: sending iOS 3.3 and the promotion steps (Product Hunt post, gallery retake, see 2026-12-17), which are the owner's call.
 
 ## Flint, 2026-12-28
-- [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish.
+- [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish. Open app, Change it and the PDF were checked on a local copy with the real models (2026-12-28).
+- [ ] iPhone and Mac: built apps cannot remember data or save a PDF in the native preview, and there is no Change it. The share link opens them in the browser, where they work. Do this before the next versions go to Apple.
 - [ ] Send the new iPhone and Mac versions to Apple (owner's yes first).
 - [ ] Rewrite the ~108 older wordy AI ideas in the feed.
 - [ ] Project Folder Pack: the built app says its download is ready, but the preview cannot download files. Fix the download.
