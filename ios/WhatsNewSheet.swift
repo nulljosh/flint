@@ -19,7 +19,8 @@ struct WhatsNewSheet: View {
                 try? await Task.sleep(for: .seconds(1.6))
                 // Newcomers get the tour instead; this sheet is for people updating.
                 if !tutorialDone { seenVersion = whatsNewVersion }
-                isPresented = seenVersion != whatsNewVersion
+                // The paywall test and App Review picture need the Pro screen uncovered, whatever version is current.
+                isPresented = seenVersion != whatsNewVersion && !CommandLine.arguments.contains("UITEST_PAYWALL")
             }
             .sheet(isPresented: $isPresented) {
                 VStack(alignment: .leading, spacing: 20) {
