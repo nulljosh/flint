@@ -11,18 +11,17 @@ One bold flat white glyph on an accent gradient tile. No text, no outline, no em
 - Clear space equal to the width of the glyph's thickest stroke. Smallest size 16 px.
 
 ## Colour
-Ideas are yellow. Every value comes from [clrs.cc](https://clrs.cc), except the yellow, softened to a gold that is easier on the eyes.
+Strike a spark: warm orange and yellow on white or navy, with blue and green beside them. Accents come from [clrs.cc](https://clrs.cc). Never black with yellow: it reads as a hazard sign.
 
 | Role | Value |
 |---|---|
-| Accent (fills, icon, lit vote) | Yellow `#F2C94C`, always with Black `#111111` on it |
-| Text and links | `#111111` light; `#f5f5f7` text and Yellow links dark |
-| Icon gradient | Navy `#001F3F` to Black `#111111` |
-| Stone facet, hairlines | Silver `#DDDDDD` |
-| Background | `#ffffff` light, `#000000` dark |
-| Surface | `#f5f5f7` light, `#1c1c1e` dark |
+| Accent (fills, lit vote) | Orange `#FF851B`, with Navy `#001F3F` on it |
+| Text and links | `#111111` text and `#0062b8` links light; `#f5f5f7` text and `#FFB066` links dark |
+| Card tints, in turn | `#fff1c2` `#ffe0c4` `#d6ebff` `#d9f5dc` light; `#ffe066` `#ffb066` `#8fd0ff` `#8ee59a` dark, with Navy text in both |
+| Background | `#ffffff` light, `#001530` dark |
+| Surface | `#f5f5f7` light, `#0e2a4d` dark |
 
-Yellow is never text on white: it cannot be read. Never red as the accent, never brown, beige, purple or teal.
+Orange is never small text on white. Never red as the accent, never brown, beige, purple or teal.
 
 ## Type
 The system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Lato, "Helvetica Neue", Helvetica, Arial, sans-serif`. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18.

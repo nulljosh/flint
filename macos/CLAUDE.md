@@ -3,7 +3,7 @@
 ## Rules
 - macOS 14+, SwiftUI, @Observable
 - Bottom bar: Feed, Create, Profile (settings live in Profile)
-- Accent: yellow #F2C94C with #111111 on it (brand/BRAND.md), same palette as iOS
+- Accent: orange #FF851B with #111111 on it (brand/BRAND.md), same palette as iOS
 - No emojis
 - Keyboard shortcuts: Cmd-N (new post), Cmd-R (refresh), Cmd-Return (submit post)
 - Error banner system for auth and API failures

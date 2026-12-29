@@ -16,6 +16,8 @@ cp -- *.html dist/
 cp -- *.svg dist/
 cp -- apple-touch-icon.png icon-192.png favicon-32.png dist/
 [ -f og.png ] && cp og.png dist/
+# The trailer on the landing page.
+cp -R film dist/
 # The landing reads its version from package.json.
 cp package.json dist/
 mkdir -p dist/brand && cp brand/mark.svg brand/tokens.css dist/brand/

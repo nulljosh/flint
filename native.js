@@ -25,7 +25,7 @@ window.NativeApp = (() => {
   async function icon(name, size) {
     const c = document.createElement('canvas'); c.width = c.height = size;
     const g = c.getContext('2d', { alpha: false });
-    g.fillStyle = '#F2C94C'; g.fillRect(0, 0, size, size);
+    g.fillStyle = '#FF851B'; g.fillRect(0, 0, size, size);
     g.fillStyle = '#111111'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     g.font = `700 ${size * .6}px -apple-system, "Segoe UI", Roboto, sans-serif`;
     const letter = [...name][0].toUpperCase(), m = g.measureText(letter);

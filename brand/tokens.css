@@ -1,7 +1,7 @@
 /* Flint brand tokens. The accent is the only colour this app owns; spacing, radii and type come from the shared system. */
 :root {
-  --accent: #F2C94C;        /* clrs.cc yellow: fills, the icon, the lit vote */
-  --accent-light: #F2C94C;
+  --accent: #FF851B;        /* clrs.cc orange: fills, the icon, the lit vote */
+  --accent-light: #FF851B;
   --accent-deep: #111111;   /* text and links on white */
-  --accent-ring: color-mix(in srgb, #F2C94C 55%, transparent);
+  --accent-ring: color-mix(in srgb, #FF851B 55%, transparent);
 }
