@@ -19,19 +19,25 @@ iframe { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; border: 0; back
 </style>
 </head>
 <body>
-<header><h1 id="title">Loading</h1><a href="/app.html">More ideas</a></header>
+<header><h1 id="title">Loading</h1><span id="pdf"></span><a href="/app.html">More ideas</a></header>
 <iframe id="app" sandbox="allow-scripts" title="The built app"></iframe>
-<p>Built by AI from an idea on Flint. Do not type passwords or card numbers into it.</p>
+<p id="note" role="status">Built by AI from an idea on Flint. Do not type passwords or card numbers into it.</p>
+<script src="/built-app.js"></script>
 <script>
+var key = new URLSearchParams(location.search).get('k') || '';
 // The page was written by a model from a stranger's words: no storage, no network, no way out.
-var guard = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:">';
-fetch('/api/ai?type=app&k=' + encodeURIComponent(new URLSearchParams(location.search).get('k') || ''))
+var guard = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:">';
+fetch('/api/ai?type=app&k=' + encodeURIComponent(key))
   .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
   .then(function (app) {
     document.title = app.title + ', built on Flint';
     document.getElementById('title').textContent = app.title;
     var doctype = app.html.match(/<!doctype[^>]*>/i), at = doctype ? doctype.index + doctype[0].length : 0;
-    document.getElementById('app').srcdoc = app.html.slice(0, at) + guard + app.html.slice(at);
+    var frame = document.getElementById('app');
+    BuiltApp.connect(frame, { share: key, root: app.root || key },
+      function (link) { document.getElementById('pdf').replaceChildren(link); },
+      function (text) { document.getElementById('note').textContent = text; });
+    frame.srcdoc = app.html.slice(0, at) + guard + app.html.slice(at);
   })
   .catch(function () { document.getElementById('title').textContent = 'That app is not here'; });
 </script>

@@ -71,6 +71,11 @@ is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog mo
 - `POST /api/ai?type=generate` writes one idea to D1 (through the jaybulb-api Worker) as author `gemma`.
 - `POST /api/ai?type=enrich` with `{id}` fills its spec + build plan.
 - `POST /api/ai?type=build` with `{id}` writes a one-page working app. For the cron it also saves the link on the post.
+- The same call with `{id, from, change}` rewrites the app stored under key `from`. The page always comes from our own
+  `BUILDS` store, never from the caller. Every version keeps the first one's key as `root`, so its data survives a change.
+- `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`built-app.js`, on `/app.html`
+  and `/try`) does the storing (IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back) and hands out only real PDFs. `PAGE_RULES` in `api/ai.js`
+  tells the model about them. Restart `wrangler pages dev` after editing `api/`: it kept serving the old code (2026-12-28).
 - All three accept `Authorization: Bearer $SPARK_DAEMON_SECRET`; enrich and build also accept a
   signed-in user token.
 - `POST /api/ai?type=rewrite` with `{id}` (daemon only) shortens a `gemma` idea over 35 words. The cron does one

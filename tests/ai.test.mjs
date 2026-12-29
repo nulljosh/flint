@@ -279,6 +279,57 @@ describe('build writes a working page for an idea', () => {
     await build('busy');
     expect((await build('busy')).status).toBe(429);
   });
+
+  describe('change it', () => {
+    const KEY = 'abcdefghij_-';
+    let store, patched;
+    beforeEach(() => {
+      store = { [KEY]: JSON.stringify({ title: 'Hive log', html: '<!doctype html><html><body>Old hive</body></html>', root: 'firstversion' }) };
+      patched = [];
+      globalThis.__env.BUILDS = { get: async k => store[k] ?? null, put: async (k, v) => { store[k] = v; } };
+      globalThis.fetch = async (_, o = {}) => { if (o.method === 'PATCH') patched.push(JSON.parse(o.body).linked_repo); return Response.json(rows); };
+    });
+    const change = async body => {
+      const { res, state } = mkRes();
+      const headers = { 'cf-connecting-ip': 'ip-' + ip++, authorization: 'Bearer ' + issueToken({ username: 'ana', userId: 'user-ana' }) };
+      await ai({ method: 'POST', headers, query: { type: 'build' }, body: { id: 'post-1', ...body } }, res);
+      return state;
+    };
+    it('edits the stored page and keeps its data slot', async () => {
+      const state = await change({ from: KEY, change: 'Make it blue' });
+      expect(state.status).toBe(200);
+      expect(prompt).toContain('Old hive');
+      expect(prompt).toContain('Make it blue');
+      expect(JSON.parse(store[state.body.share]).root).toBe('firstversion');
+      expect(state.body.root).toBe('firstversion');
+      expect(patched).toEqual([]);
+    });
+    it('refuses an app it never made, and an empty or huge change', async () => {
+      expect((await change({ from: 'nope', change: 'x' })).status).toBe(404);
+      expect((await change({ from: 'zzzzzzzzzzzz', change: 'x' })).status).toBe(404);
+      expect((await change({ from: KEY, change: ' ' })).status).toBe(400);
+      expect((await change({ from: KEY, change: 'x'.repeat(501) })).status).toBe(400);
+    });
+    it('puts the app on the card when the author builds it, but never over their own link', async () => {
+      rows[0].author_user_id = 'user-ana';
+      const first = await build();
+      expect(patched).toHaveLength(1);
+      rows[0].linked_repo = patched[0];
+      await change({ from: first.body.share, change: 'Make it blue' });
+      expect(patched).toHaveLength(2);
+      rows[0].linked_repo = 'https://github.com/ana/hive';
+      await build();
+      expect(patched).toHaveLength(2);
+    });
+    it('gives a page the kit once, and never shows it to the model', async () => {
+      reply = '<!doctype html><html><body><script>kept().then(d => keep(d))</script></body></html>';
+      const first = await build();
+      expect(first.body.html.split('data-flint-kit').length).toBe(2);
+      const second = await change({ from: first.body.share, change: 'Make it blue' });
+      expect(prompt).not.toContain('data-flint-kit');
+      expect(second.body.html.split('data-flint-kit').length).toBe(2);
+    });
+  });
 });
 
 describe('a model of our own', () => {
