@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.flint.built'
+    compileSdk 35
+    defaultConfig {
+        // Change this id to your own before you send the app to Google Play.
+        applicationId 'app.flint.__SLUG__'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}

@@ -75,7 +75,11 @@ is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog mo
   `BUILDS` store, never from the caller. Every version keeps the first one's key as `root`, so its data survives a change.
 - `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`built-app.js`, on `/app.html`
   and `/try`) does the storing (IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back) and hands out only real PDFs. `PAGE_RULES` in `api/ai.js`
-  tells the model about them. Restart `wrangler pages dev` after editing `api/`: it kept serving the old code (2026-12-28).
+  tells the model about them. The kit is added on the way out, never stored, so older apps get the current one.
+- `shells/` holds the iPhone/Mac and Android projects people download. They run the same page and answer the kit natively.
+  `scripts/build-static.sh` bundles them into `dist/shells.json`; `native.js` puts in the page, name, id and icon and zips it
+  in the browser. After editing `shells/apple/project.yml` run `xcodegen generate` there and commit the `.xcodeproj`.
+  Android is pinned to Gradle 9.5.0: its plugin breaks from 9.6. Restart `wrangler pages dev` after editing `api/`: it kept serving the old code (2026-12-28).
 - All three accept `Authorization: Bearer $SPARK_DAEMON_SECRET`; enrich and build also accept a
   signed-in user token.
 - `POST /api/ai?type=rewrite` with `{id}` (daemon only) shortens a `gemma` idea over 35 words. The cron does one

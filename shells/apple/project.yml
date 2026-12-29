@@ -1,0 +1,12 @@
+# Only for changing the template: `xcodegen generate` here, then commit App.xcodeproj. People get the finished project.
+name: App
+options: { deploymentTarget: { iOS: "17.0", macOS: "14.0" }, createIntermediateGroups: true }
+targets:
+  App:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources: [App]
+    settings: { CODE_SIGN_IDENTITY: Apple Development, "CODE_SIGN_IDENTITY[sdk=macosx*]": "-" }
+    configFiles: { Debug: App.xcconfig, Release: App.xcconfig }
+schemes:
+  App: { build: { targets: { App: all } } }

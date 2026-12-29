@@ -404,7 +404,8 @@ async function handleBuild(req, res) {
   // A page cut off at the token limit has no closing tag, and half a script does nothing.
   const page = text.match(PAGE);
   if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
-  const html = withKit(withoutKit(page[0]));
+  // Stored without the kit and served with it, so an older app gets today's kit.
+  const html = withoutKit(page[0]);
   const { share, root } = await keepBuild(p.title, html, before && (before.root || from));
   // The schedule and the idea's own author put the app on the card. Never replaces a link someone added
   // by hand; an author's newer version does replace their older app.
@@ -417,7 +418,7 @@ async function handleBuild(req, res) {
       useServiceRole: true
     });
   }
-  return res.status(200).json({ html, share, root });
+  return res.status(200).json({ html: withKit(html), share, root });
 }
 
 // What every built page must stick to, for a first build and for each change.
@@ -452,7 +453,23 @@ async function openBuild(key) {
 async function handleApp(req, res) {
   const kept = await openBuild(req.query && req.query.k);
   if (!kept) return res.status(404).json({ error: 'That app is not here' });
-  return res.status(200).json(kept);
+  return res.status(200).json({ ...kept, html: withKit(withoutKit(kept.html)) });
+}
+
+// Lets a phone or computer install a built app from its own link.
+async function handleManifest(req, res) {
+  const key = req.query && req.query.k;
+  const app = await openBuild(key);
+  if (!app) return res.status(404).json({ error: 'That app is not here' });
+  const title = /<title>([^<]{1,60})<\/title>/i.exec(app.html);
+  const name = (title && title[1].trim()) || app.title;
+  const url = '/try?k=' + key;
+  res.setHeader('Content-Type', 'application/manifest+json');
+  return res.status(200).send(JSON.stringify({
+    id: '/try?k=' + (app.root || key), name, short_name: name.slice(0, 30), start_url: url, scope: '/try', display: 'standalone',
+    background_color: '#ffffff', theme_color: '#ffffff',
+    icons: [192, 512].map(n => ({ src: `/icon-${n}.svg`, sizes: `${n}x${n}`, type: 'image/svg+xml', purpose: 'any maskable' }))
+  }));
 }
 
 // --- picture (one image for an idea, shown while its page is being built) ---
@@ -700,6 +717,7 @@ module.exports = async function handler(req, res) {
     if (type === 'enrich') return await handleEnrich(req, res);
     if (type === 'build') return await handleBuild(req, res);
     if (type === 'app') return await handleApp(req, res);
+    if (type === 'manifest') return await handleManifest(req, res);
     if (type === 'picture') return await handlePicture(req, res);
     if (type === 'license') return await handleLicense(req, res);
     if (type === 'idea-base') return await handleIdeaBase(req, res);

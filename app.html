@@ -13,6 +13,7 @@
     <script src="/theme.js"></script>
 <script src="/onboarding.js"></script>
     <script src="/built-app.js"></script>
+    <script src="/native.js"></script>
     <script src="/webmcp.js" defer></script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <title>Flint</title>
@@ -761,17 +762,22 @@
                     ${made.share ? `<a class="sort-btn build-link" href="/try?k=${made.share}">Full screen</a><button class="sort-btn" onclick="shareBuild(this,'${made.share}')">Copy share link</button>` : ''}
                     <button class="sort-btn" onclick="buildIdea('${id}')">Start over</button>
                 </div>
-                <details class="license"><summary>License and download</summary>
+                <details class="license"><summary>Get it for iPhone, Mac and Android</summary>
                 <div class="license-row">
                     <input type="text" aria-label="Your name" placeholder="Your name" maxlength="80">
                     <select aria-label="Licence">
                         <option value="own">Keep all rights</option>
                         <option value="mit">Let anyone use it (MIT)</option>
                     </select>
-                    <button class="btn" onclick="licenseIdea('${id}')">License it</button>
+                    <select class="get-kind" aria-label="What to download">
+                        <option value="apple">iPhone, iPad and Mac (Xcode project)</option>
+                        <option value="android">Android (Android Studio project)</option>
+                        <option value="web">Web page</option>
+                    </select>
+                    <button class="btn" onclick="licenseIdea('${id}')">Download</button>
                 </div>
                 <div class="error license-error" role="alert"></div>
-                <div class="license-note">Pro. Downloads your app with a licence notice inside. It does not register a copyright, and work written by AI may not be protected.</div>
+                <div class="license-note">Pro. Windows and Linux need no download: open Full screen, then install it from the browser's menu. Your download has a licence notice inside. It does not register a copyright, and work written by AI may not be protected.</div>
                 </details>`;
             showDevice(id, window.innerWidth < 640 ? 'iphone' : 'mac');
             const button = box.closest('.idea').querySelector('.votes .build-btn');
@@ -873,9 +879,11 @@
             btn.disabled = true;
             try {
                 const { html } = await aiCall('license', { html: builds[id].html, name: row.querySelector('input').value, license: row.querySelector('select').value });
+                const kind = row.querySelector('.get-kind').value;
+                const { file, name } = await NativeApp.pack(kind, html, box.closest('.idea').querySelector('h2').textContent);
                 const a = document.createElement('a');
-                a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-                a.download = (box.closest('.idea').querySelector('h2').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'app') + '.html';
+                a.href = URL.createObjectURL(file);
+                a.download = name;
                 a.click();
                 URL.revokeObjectURL(a.href);
             } catch (e) {

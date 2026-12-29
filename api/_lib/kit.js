@@ -1,15 +1,21 @@
 // What a built app may use that a locked sandbox cannot do alone: keep its data, and save a PDF.
-// Added to a page when it is stored, taken out before the page goes back to a model for a change.
-// On Flint the page around the app does the keeping and saving (built-app.js). A downloaded copy does it itself.
+// Added to a page on its way out, never stored with it and never shown to a model.
+// On Flint the page around the app does the keeping and saving (built-app.js). In the iPhone, Mac and Android
+// projects (shells/) the app does. A page downloaded on its own does it itself.
 const OPEN = '<script data-flint-kit>';
 const SOURCE = String.raw`
 (() => {
   const inside = parent !== window;
+  const apple = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.flint, android = window.FlintDevice;
   window.keep = data => {
     if (inside) return parent.postMessage({ flint: 'keep', data: JSON.parse(JSON.stringify(data)) }, '*');
+    if (apple) return void apple.postMessage({ type: 'keep', json: JSON.stringify(data) });
+    if (android) return android.keep(JSON.stringify(data));
     try { localStorage.setItem('kept:' + document.title, JSON.stringify(data)); } catch {}
   };
   window.kept = () => new Promise(done => {
+    if (apple) return apple.postMessage({ type: 'kept' }).then(s => done(s ? JSON.parse(s) : null), () => done(null));
+    if (android) return done(JSON.parse(android.kept() || 'null'));
     if (!inside) { try { return done(JSON.parse(localStorage.getItem('kept:' + document.title))); } catch { return done(null); } }
     addEventListener('message', e => { if (e.source === parent && e.data && e.data.flint === 'kept') done(e.data.data ?? null); });
     parent.postMessage({ flint: 'kept?' }, '*');
@@ -78,6 +84,8 @@ const SOURCE = String.raw`
     const bytes = Uint8Array.from(out, c => c.charCodeAt(0));
     const name = latin(doc.title || 'report').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'report';
     if (inside) return parent.postMessage({ flint: 'pdf', name, bytes }, '*');
+    if (apple) return void await apple.postMessage({ type: 'pdf', name, base64: btoa(out) });
+    if (android) return android.pdf(name, btoa(out));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })); a.download = name + '.pdf'; a.click();
   };

@@ -21,10 +21,16 @@ iframe { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; border: 0; back
 <body>
 <header><h1 id="title">Loading</h1><span id="pdf"></span><a href="/app.html">More ideas</a></header>
 <iframe id="app" sandbox="allow-scripts" title="The built app"></iframe>
-<p id="note" role="status">Built by AI from an idea on Flint. Do not type passwords or card numbers into it.</p>
+<p id="note" role="status">Install it from your browser's menu to keep it on any phone or computer. Built by AI on Flint: do not type passwords or card numbers into it.</p>
 <script src="/built-app.js"></script>
 <script>
 var key = new URLSearchParams(location.search).get('k') || '';
+// Installable from the browser menu, and it opens with no signal once it has been opened here.
+var manifest = document.createElement('link');
+manifest.rel = 'manifest';
+manifest.href = '/api/ai?type=manifest&k=' + encodeURIComponent(key);
+document.head.appendChild(manifest);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 // The page was written by a model from a stranger's words: no storage, no network, no way out.
 var guard = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:">';
 fetch('/api/ai?type=app&k=' + encodeURIComponent(key))
