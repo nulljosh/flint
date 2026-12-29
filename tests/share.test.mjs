@@ -14,10 +14,11 @@ const get = async k => {
 describe('share links', () => {
   afterEach(() => { delete globalThis.__env; });
   it('opens a kept build without signing in', async () => {
-    globalThis.__env = { BUILDS: { get: async () => JSON.stringify({ title: 'T', html: '<!doctype html>' }) } };
+    globalThis.__env = { BUILDS: { get: async () => JSON.stringify({ title: 'T', html: '<!doctype html>', by: 'user-ana' }) } };
     const { status, body } = await get('abcdefghij_-');
     expect(status).toBe(200);
     expect(body.title).toBe('T');
+    expect(body.by).toBeUndefined();
     // Served with the no-network guard, whatever was stored.
     expect(body.html).toMatch(/^<!doctype html><meta data-flint-guard /);
   });

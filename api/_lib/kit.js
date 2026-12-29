@@ -19,7 +19,8 @@ const SOURCE = String.raw`
     if (!inside) { try { return done(JSON.parse(localStorage.getItem('kept:' + document.title))); } catch { return done(null); } }
     addEventListener('message', e => { if (e.source === parent && e.data && e.data.flint === 'kept') done(e.data.data ?? null); });
     parent.postMessage({ flint: 'kept?' }, '*');
-    setTimeout(() => done(null), 3000);
+    // Long, on purpose: giving up early starts the app empty, and it would then save that over the real data.
+    setTimeout(() => done(null), 30000);
   });
 
   // savePDF({ title, lines: [text], sections: [{ heading, lines: [text], photos: [{ src, caption }] }] })

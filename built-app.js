@@ -18,6 +18,15 @@ window.BuiltApp = (() => {
     });
   };
 
+  const read = key => key ? store('readonly', s => s.get(key)).catch(() => null) : null;
+  const saved = async ({ share, root }) => await read(share && 'v:' + share) ?? await read(root);
+
+  // When you change an app, your data goes with you to the new version. It happens only in your browser.
+  async function carry(from, to) {
+    const data = await saved(from);
+    if (data != null) await store('readwrite', s => s.put(data, 'v:' + to));
+  }
+
   // Data is kept per version (share) and per app (root). A new version starts from the app's latest data;
   // one that garbles it cannot touch the older version's copy, so Undo gets everything back.
   // The page picks both keys, never the app.
@@ -28,9 +37,7 @@ window.BuiltApp = (() => {
       if (e.source !== frame.contentWindow || !e.data) return;
       const { flint, data, bytes, name } = e.data;
       if (flint === 'kept?') {
-        const read = key => key ? store('readonly', s => s.get(key)).catch(() => null) : null;
-        const saved = await read(share && 'v:' + share) ?? await read(root);
-        frame.contentWindow?.postMessage({ flint: 'kept', data: saved ?? null }, '*');
+        frame.contentWindow?.postMessage({ flint: 'kept', data: await saved({ share, root }) ?? null }, '*');
       } else if (flint === 'keep' && share && root) {
         try {
           if (JSON.stringify(data).length > LIMIT) throw new Error('too big');
@@ -47,5 +54,5 @@ window.BuiltApp = (() => {
     };
     addEventListener('message', hear);
   }
-  return { connect };
+  return { connect, carry };
 })();

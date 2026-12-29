@@ -796,15 +796,18 @@
             error.textContent = '';
             input.disabled = button.disabled = true;
             button.textContent = 'Changing';
-            const from = builds[id].share;
+            const before = builds[id], from = before.share;
             try {
                 const made = await aiCall('build', { id, from, change });
+                let lost = false;
                 if (made.share) {
+                    await BuiltApp.carry(before, made.share).catch(() => { lost = true; });
                     const keys = myApps()[id] || [];
                     const at = keys.indexOf(from);
                     saveVersions(id, [...(at < 0 ? [from] : keys.slice(0, at + 1)), made.share]);
                 }
                 showApp(id, made);
+                if (lost) box.querySelector('.build-error').textContent = 'What you typed in could not be copied over. Undo last change brings it back.';
             } catch (e) {
                 error.textContent = e.message;
                 input.disabled = button.disabled = false;

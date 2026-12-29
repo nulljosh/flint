@@ -72,9 +72,11 @@ is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog mo
 - `POST /api/ai?type=enrich` with `{id}` fills its spec + build plan.
 - `POST /api/ai?type=build` with `{id}` writes a one-page working app. For the cron it also saves the link on the post.
 - The same call with `{id, from, change}` rewrites the app stored under key `from`. The page always comes from our own
-  `BUILDS` store, never from the caller. Every version keeps the first one's key as `root`, so its data survives a change.
+  `BUILDS` store, never from the caller. Your own changes keep the first version's key as `root`, so people's data survives them;
+  a change to someone else's app gets a new one, so their link never opens your data.
 - `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`built-app.js`, on `/app.html`
-  and `/try`) does the storing (IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back) and hands out only real PDFs. `PAGE_RULES` in `api/ai.js`
+  and `/try`) does the storing (IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back;
+  after your own change `app.html` copies your data to the new version) and hands out only real PDFs. `PAGE_RULES` in `api/ai.js`
   tells the model about them. The kit is added on the way out, never stored, so older apps get the current one.
   The same place adds a no-network guard (CSP) to every page. Keep it: a built page can hold the person's photos.
 - `shells/` holds the iPhone/Mac and Android projects people download. They run the same page and answer the kit natively.

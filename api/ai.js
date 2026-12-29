@@ -406,7 +406,10 @@ async function handleBuild(req, res) {
   if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
   // Stored without the kit and served with it, so an older app gets today's kit.
   const html = withoutKit(page[0]);
-  const { share, root } = await keepBuild(p.title, html, before && (before.root || from));
+  // Your own changes keep the app's data slot, so people who use your app keep what they typed. A change to someone
+  // else's gets a new slot: their link must never open your data.
+  const by = isDaemon ? 'daemon' : user.userId;
+  const { share, root } = await keepBuild(p.title, html, before && before.by === by ? before.root || from : null, by);
   // The schedule and the idea's own author put the app on the card. Never replaces a link someone added
   // by hand; an author's newer version does replace their older app.
   const mine = !isDaemon && p.author_user_id === user.userId;
@@ -434,13 +437,13 @@ const PAGE_RULES =
   `Reply with ONLY the HTML, from <!doctype html> to </html>.`;
 
 // Only pages this server made are ever stored, so /try cannot be used to host someone's own.
-// A failed save costs the share link, never the build. root is the first version's key: every later
-// version shares it, so the data people put in the app survives a change.
-async function keepBuild(title, html, root) {
+// A failed save costs the share link, never the build. root is the first version's key, shared by its
+// maker's later versions. by is who made it, and is never sent out.
+async function keepBuild(title, html, root, by) {
   const store = globalThis.__env && globalThis.__env.BUILDS;
   if (!store) return { share: null, root: null };
   const key = require('node:crypto').randomBytes(9).toString('base64url');
-  try { await store.put(key, JSON.stringify({ title, html, root: root || key })); } catch (err) { console.error('[AI] Build not saved:', err.message); return { share: null, root: null }; }
+  try { await store.put(key, JSON.stringify({ title, html, root: root || key, by })); } catch (err) { console.error('[AI] Build not saved:', err.message); return { share: null, root: null }; }
   return { share: key, root: root || key };
 }
 
@@ -453,7 +456,8 @@ async function openBuild(key) {
 async function handleApp(req, res) {
   const kept = await openBuild(req.query && req.query.k);
   if (!kept) return res.status(404).json({ error: 'That app is not here' });
-  return res.status(200).json({ ...kept, html: withKit(withoutKit(kept.html)) });
+  const { by, ...app } = kept;
+  return res.status(200).json({ ...app, html: withKit(withoutKit(app.html)) });
 }
 
 // Lets a phone or computer install a built app from its own link.

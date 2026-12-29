@@ -106,7 +106,7 @@ describe('build writes a working page for an idea', () => {
     const KEY = 'abcdefghij_-';
     let store, patched;
     beforeEach(() => {
-      store = { [KEY]: JSON.stringify({ title: 'Hive log', html: '<!doctype html><html><body>Old hive</body></html>', root: 'firstversion' }) };
+      store = { [KEY]: JSON.stringify({ title: 'Hive log', html: '<!doctype html><html><body>Old hive</body></html>', root: 'firstversion', by: 'user-ana' }) };
       patched = [];
       globalThis.__env.BUILDS = { get: async k => store[k] ?? null, put: async (k, v) => { store[k] = v; } };
       globalThis.fetch = async (_, o = {}) => { if (o.method === 'PATCH') patched.push(JSON.parse(o.body).linked_repo); return Response.json(rows); };
@@ -125,6 +125,11 @@ describe('build writes a working page for an idea', () => {
       expect(JSON.parse(store[state.body.share]).root).toBe('firstversion');
       expect(state.body.root).toBe('firstversion');
       expect(patched).toEqual([]);
+    });
+    it('never hands a stranger\'s change the original data slot', async () => {
+      store[KEY] = store[KEY].replace('user-ana', 'user-bo');
+      const state = await change({ from: KEY, change: 'Make it blue' });
+      expect(state.body.root).toBe(state.body.share);
     });
     it('refuses an app it never made, and an empty or huge change', async () => {
       expect((await change({ from: 'nope', change: 'x' })).status).toBe(404);
