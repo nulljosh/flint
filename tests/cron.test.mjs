@@ -52,6 +52,17 @@ describe('daily idea cron', () => {
     expect(calls()).toEqual([['rewrite', 'post-2']]);
   });
 
+  it('shortens a wordy AI idea even when the brief fails, and still reports the failure', async () => {
+    const posts = [
+      { id: 'post-1', enriched: false },
+      { id: 'post-2', enriched: true, author: { username: 'gemma' }, content: 'word '.repeat(40) }
+    ];
+    vi.stubGlobal('fetch', vi.fn(async u => u.endsWith('/api/posts') ? Response.json(posts)
+      : u.includes('enrich') ? Response.json({ error: 'no brief' }, { status: 422 }) : Response.json({ ok: true })));
+    await expect(tick('2026-12-18T03:00:00Z')).rejects.toThrow('no brief');
+    expect(calls()).toEqual([['enrich', 'post-1'], ['rewrite', 'post-2']]);
+  });
+
   it('still writes the daily idea at 09:00', async () => {
     site([{ id: 'post-2', enriched: false }], Response.json({ post: { id: 'post-3' } }, { status: 201 }));
     await tick('2026-12-18T09:00:00Z');
