@@ -1,47 +1,50 @@
-/* Flint brand tokens: pine green and one spark of gold. Every page reads its colours from here.
-   field is the big green band, press is buttons only, raise is a control sitting on a card. */
+/* Flint brand tokens: the colours a Mac app has. Every page reads its colours from here.
+   press is buttons only, raise is a control sitting on a card, field is the hero and the footer. */
 :root, :root[data-theme="light"] {
-  --page: #f3f9f6;
+  --page: #f5f5f7;
   --card: #ffffff;
-  --raise: #e0efe8;
-  --line: #cbe0d6;
-  --ink: #10291f;
-  --muted: #4a665a;
-  --press: #ffb938;
-  --press-ink: #10291f;
-  --link: #0f6b4a;
-  --field: #14593f;
-  --field-ink: #ffffff;
-  --field-muted: #c9e6d9;
+  --raise: #e8e8ed;
+  --line: #d2d2d7;
+  --ink: #1d1d1f;
+  --muted: #636368;
+  --press: #0071e3;
+  --press-ink: #ffffff;
+  --link: #0066cc;
+  --bad: #d70015;
+  --field: #ffffff;
+  --field-ink: #1d1d1f;
+  --field-muted: #636368;
 }
 :root[data-theme="dark"] {
-  --page: #0f2c20;
-  --card: #193d2e;
-  --raise: #26503e;
-  --line: #37654f;
-  --ink: #ecf6f1;
-  --muted: #b3cfc3;
-  --press: #ffc044;
-  --press-ink: #10291f;
-  --link: #7fdcb4;
-  --field: #1b6046;
-  --field-ink: #ffffff;
-  --field-muted: #c4e4d6;
+  --page: #1e1e1e;
+  --card: #2c2c2e;
+  --raise: #3a3a3c;
+  --line: #48484a;
+  --ink: #f5f5f7;
+  --muted: #b0b0b5;
+  --press: #0071e3;
+  --press-ink: #ffffff;
+  --link: #4da3ff;
+  --bad: #ff6961;
+  --field: #161617;
+  --field-ink: #f5f5f7;
+  --field-muted: #b0b0b5;
 }
 /* Pages without theme.js follow the system. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --page: #0f2c20;
-    --card: #193d2e;
-    --raise: #26503e;
-    --line: #37654f;
-    --ink: #ecf6f1;
-    --muted: #b3cfc3;
-    --press: #ffc044;
-    --press-ink: #10291f;
-    --link: #7fdcb4;
-    --field: #1b6046;
-    --field-ink: #ffffff;
-    --field-muted: #c4e4d6;
+    --page: #1e1e1e;
+    --card: #2c2c2e;
+    --raise: #3a3a3c;
+    --line: #48484a;
+    --ink: #f5f5f7;
+    --muted: #b0b0b5;
+    --press: #0071e3;
+    --press-ink: #ffffff;
+    --link: #4da3ff;
+    --bad: #ff6961;
+    --field: #161617;
+    --field-ink: #f5f5f7;
+    --field-muted: #b0b0b5;
   }
 }

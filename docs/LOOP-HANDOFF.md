@@ -19,7 +19,7 @@ Rules that bite:
 
 - Repo: branch swarm, pushed to main. Home is flint.jaybulb.com, live publicly. Old hosts forward pages there and keep serving /api for installed apps.
 - Web: New and Top lists for ideas. Build it turns an idea into a small working web app in about 15 seconds, and every built app is saved with a share link. Browsing needs no account; voting, posting and building do. Landing has the headline and a smaller live demo in the hero, Log in and Sign up top right, and a footer that ripples when touched.
-- Brand (2026-12-30): pine green with gold buttons, values in `brand/tokens.css`. The orange, navy and a colour per card went because Joshua disliked them. Black with yellow read as a hazard sign, so dark mode stays clearly green.
+- Brand (2026-12-30): native macOS colours, values in `brand/tokens.css`; the apps use system colours. Joshua turned down orange and navy with coloured cards, then green and gold.
 - Trailer: `film/trailer.mp4` on the landing page, cut by `launch/film/` (see its README). `node launch/film/film.mjs --gallery` retakes og.png and launch/gallery.
 - Mac: bottom bar (Feed, Create, Profile). Create and Brainstorm are one simple column, and builder notes fold away. Graded A from Xcode renders only.
 - Verified: web tests 121 passed, 6 skipped; Mac and iPhone apps build; footer and share page checked in a real browser on the live site.

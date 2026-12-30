@@ -8,7 +8,7 @@
 - Flint's own code moves from MIT to Apache 2.0. Copies you already have stay MIT.
 - Web, Pro: Apache 2.0 is one of the licences you can put on a built app.
 - Landing: the live app stays in the hero on small windows and phones, instead of sitting below the buttons.
-- New colours everywhere: pine green with gold buttons, and every card the same colour. Text is easier to read.
+- New colours everywhere: system greys, white cards and system blue buttons, like a Mac app. Text is easier to read.
 - Web: the vote arrows ask you to sign in instead of doing nothing.
 - The trailer and share picture are recut in the new colours.
 - The watch app ships inside the iPhone app.

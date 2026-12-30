@@ -3,7 +3,7 @@
 ## Rules
 - Portrait-only, UIRequiresFullScreen
 - Apple Liquid Glass: .ultraThinMaterial, blur, rounded corners, system font
-- Colour: pine and gold, values in brand/tokens.css. Gold is buttons only and never text on white. Primary buttons use PrimaryButtonStyle.
+- Colour: Apple's system colours only, no hex. Blue is for buttons and links. Primary buttons use PrimaryButtonStyle.
 - No emojis
 - Error banner system for auth and API failures
 - Optimistic voting with debounce and error revert

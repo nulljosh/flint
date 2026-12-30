@@ -133,22 +133,14 @@ struct ErrorBanner: View {
 // MARK: - Color Extension
 
 extension Color {
-    // ponytail: old name kept. It tints text (pine, or gold in the dark); bulb is the gold fill.
-    static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1.000, green: 0.753, blue: 0.267, alpha: 1) : NSColor(srgbRed: 0.059, green: 0.420, blue: 0.290, alpha: 1)
-    })
-    static let bulb = Color(nsColor: NSColor(srgbRed: 1.000, green: 0.725, blue: 0.220, alpha: 1))
-    static let paper = dynamic(light: (0.953, 0.976, 0.965), dark: (0.059, 0.173, 0.125))
-    static let card = dynamic(light: (1.000, 1.000, 1.000), dark: (0.098, 0.239, 0.180))
-    static let hairline = dynamic(light: (0.796, 0.878, 0.839), dark: (0.216, 0.396, 0.310))
-
-    private static func dynamic(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
-        Color(nsColor: NSColor(name: nil) { a in
-            let c = a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
-            return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: 1)
-        })
-    }
-    static let onAccent = Color(nsColor: NSColor(srgbRed: 0.063, green: 0.161, blue: 0.122, alpha: 1))
+    // Apple's own colours, so the app follows the system. The web copies them in brand/tokens.css.
+    // ponytail: sparkBlue and bulb keep their old names. One tints text, the other fills buttons.
+    static let sparkBlue = Color.blue
+    static let bulb = Color.blue
+    static let paper = Color(nsColor: .windowBackgroundColor)
+    static let card = Color(nsColor: .controlBackgroundColor)
+    static let hairline = Color(nsColor: .separatorColor)
+    static let onAccent = Color.white
 
     init(hex: String) {
         let scanner = Scanner(string: hex)

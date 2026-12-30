@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">User Profile — Flint</title>
+    <title id="pageTitle">User Profile | Flint</title>
     <script src="/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,7 +163,7 @@
         
         .empty { text-align: center; color: var(--text3); padding: 40px 20px; }
         
-        .error { color: #dc2626; text-align: center; padding: 40px 20px; }
+        .error { color: var(--bad); text-align: center; padding: 40px 20px; }
         
         .loading { text-align: center; padding: 40px 20px; color: var(--text3); }
         
@@ -286,7 +286,7 @@
         }
 
         function render(user, posts) {
-            document.getElementById('pageTitle').textContent = `${user.username} — Flint`;
+            document.getElementById('pageTitle').textContent = `${user.username} | Flint`;
             const joined = new Date(user.joinedAt).toLocaleDateString();
             const safeUsername = escapeHtml(user.username);
             const initial = escapeHtml(user.username.charAt(0).toUpperCase());

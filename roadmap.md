@@ -20,6 +20,8 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Two probe accounts from August: `probe1786367989`, `probe1786367990b`. Needs Joshua's yes before deleting.
 
 ## Toward 4.0
+- [ ] Web: the floating Generate Ideas and New Idea buttons cover the feed on phones. Give them a place of their own.
+- [ ] QA every web screen again, light and dark, desktop and phone, when 4.0 is ready.
 - [ ] Launch colour: the simulator shows a white launch frame before the laurel splash although `UILaunchScreen` names `LaunchBackground` and the asset compiles. Check on a phone before 3.2 ships.
 - [ ] Store listing: check that the live icon and screenshots show the Flint icon and name. The name is settled: Flint in the app, Flint Ideas in the store from the next version (the live listing still says Thinkpond).
 

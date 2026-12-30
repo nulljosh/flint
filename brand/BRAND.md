@@ -11,24 +11,25 @@ One bold flat white glyph on an accent gradient tile. No text, no outline, no em
 - Clear space equal to the width of the glyph's thickest stroke. Smallest size 16 px.
 
 ## Colour
-A dark pine field and one spark of gold. The gold is only on things you press, so Build it is always the first thing you see. Every web colour is in `tokens.css`; the apps copy the same values.
+The colours a Mac app has: system greys, white cards and system blue on the one thing you press. Every web colour is in `tokens.css`. The iPhone, Mac and Watch apps use Apple's system colours directly, so they follow the system.
 
 | Role | Light | Dark |
 |---|---|---|
-| Page | `#f3f9f6` | `#0f2c20` |
-| Card | `#ffffff` | `#193d2e` |
-| Control on a card | `#e0efe8` | `#26503e` |
-| Line | `#cbe0d6` | `#37654f` |
-| Text | `#10291f` | `#ecf6f1` |
-| Quiet text | `#4a665a` | `#b3cfc3` |
-| Press (buttons only) | `#ffb938` | `#ffc044` |
-| Text on press | `#10291f` | `#10291f` |
-| Links | `#0f6b4a` | `#7fdcb4` |
-| Field (hero band) | `#14593f` | `#1b6046` |
-| Text on field | `#ffffff` | `#ffffff` |
-| Quiet text on field | `#c9e6d9` | `#c4e4d6` |
+| Page | `#f5f5f7` | `#1e1e1e` |
+| Card | `#ffffff` | `#2c2c2e` |
+| Control on a card | `#e8e8ed` | `#3a3a3c` |
+| Line | `#d2d2d7` | `#48484a` |
+| Text | `#1d1d1f` | `#f5f5f7` |
+| Quiet text | `#636368` | `#b0b0b5` |
+| Press (buttons only) | `#0071e3` | `#0071e3` |
+| Text on press | `#ffffff` | `#ffffff` |
+| Links | `#0066cc` | `#4da3ff` |
+| Errors | `#d70015` | `#ff6961` |
+| Hero and footer | `#ffffff` | `#161617` |
+| Text there | `#1d1d1f` | `#f5f5f7` |
+| Quiet text there | `#636368` | `#b0b0b5` |
 
-Every card is the same colour. Gold is never text on white. Never red as the accent, never brown, beige, purple or teal.
+Every card is the same colour. Other system colours (orange, green, red, grey) only sit behind small glyphs. No green and gold, no navy and orange, no coloured cards.
 
 ## Type
 The system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Lato, "Helvetica Neue", Helvetica, Arial, sans-serif`. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18.

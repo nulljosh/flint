@@ -727,15 +727,15 @@ struct FireflyLoader: View {
 // MARK: - Color Extension
 
 extension Color {
-    // Pine and gold, same values as brand/tokens.css.
-    // ponytail: sparkBlue keeps its old name. It tints text (pine, or gold in the dark); bulb is the gold fill.
-    static let sparkBlue = Color(light: "0f6b4a", dark: "ffc044")
-    static let paper = Color(light: "f3f9f6", dark: "0f2c20")
-    static let card = Color(light: "ffffff", dark: "193d2e")
-    static let hairline = Color(light: "cbe0d6", dark: "37654f")
-    static let paper2 = Color(light: "e0efe8", dark: "26503e")
-    static let bulb = Color(light: "ffb938", dark: "ffc044")
-    static let onAccent = Color(light: "10291f", dark: "10291f")
+    // Apple's own colours, so the app follows the system. The web copies them in brand/tokens.css.
+    // ponytail: sparkBlue and bulb keep their old names. One tints text, the other fills buttons.
+    static let sparkBlue = Color.blue
+    static let paper = Color(uiColor: .systemGroupedBackground)
+    static let card = Color(uiColor: .secondarySystemGroupedBackground)
+    static let hairline = Color(uiColor: .separator)
+    static let paper2 = Color(uiColor: .tertiarySystemFill)
+    static let bulb = Color.blue
+    static let onAccent = Color.white
     static let bulbDeep = sparkBlue
 
     init(light: String, dark: String) {
