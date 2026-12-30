@@ -7,40 +7,40 @@ text{font-family:-apple-system,"SF Pro Display",system-ui;text-anchor:middle}</s
 <rect id=bg width=1920 height=1920 />
 <g id=sparks stroke-linecap=round fill=none></g>
 <g id=art><g id=pics clip-path=url(#point)></g></g>
-<g id=mark><path fill=#fff d="M512 172C440 270 340 440 282 640L372 690 424 652 408 812 512 852Z"/><path fill=#FF851B d="M512 172C584 270 684 440 742 640L652 690 600 652 616 812 512 852Z"/><path fill=#FFDC00 d="M512 172V560L606 408C574 318 542 226 512 172Z"/><path fill=#DDD d="M512 560L372 690 282 640C300 578 322 520 346 466Z"/></g>
+<g id=mark><path fill=#fff d="M512 172C440 270 340 440 282 640L372 690 424 652 408 812 512 852Z"/><path fill=#0A4FA3 d="M512 172C584 270 684 440 742 640L652 690 600 652 616 812 512 852Z"/><path fill=#8EC5FF d="M512 172V560L606 408C574 318 542 226 512 172Z"/><path fill=#D2D2D7 d="M512 560L372 690 282 640C300 578 322 520 346 466Z"/></g>
 <image id=reveal x=0 y=0 clip-path=url(#hole) />
 <text id=card font-weight=700 letter-spacing=-3></text>
-<g id=end><image id=icon href="icon.svg"/><text id=nm font-size=120 font-weight=700 fill=#001F3F letter-spacing=-3>Flint</text><text id=tag font-size=44 font-weight=600 fill=#1d1d1f>Strike one. See what catches.</text><text id=url font-size=34 fill=#0062b8>flint.jaybulb.com</text></g>
+<g id=end><image id=icon href="icon.svg"/><text id=nm font-size=120 font-weight=700 fill=#1D1D1F letter-spacing=-3>Flint</text><text id=tag font-size=44 font-weight=600 fill=#636368>Strike one. See what catches.</text><text id=url font-size=34 fill=#0066CC>flint.jaybulb.com</text></g>
 </svg><script>
 const $=i=>document.getElementById(i),ease=t=>(t=Math.max(0,Math.min(1,t)),t*t*(3-2*t)),io=t=>(t=Math.max(0,Math.min(1,t)),t<.5?16*t**5:1-(-2*t+2)**5/2)
 const W=__W__,H=__H__,CX=W/2,CY=H/2,V=H>W,ART=__ART__,K=V?1.8:1.3
 $('pics').innerHTML=ART.map(i=>`<image id="i${i}" href="art/${i}.jpg" x=152 y=152 width=720 height=720 preserveAspectRatio="xMidYMid slice" visibility=hidden />`).join('')
-const BG=['#FF851B','#0074D9','#FFDC00','#2ECC40','#7FDBFF','#001F3F']
+const BG=['#0071E3','#FF9500','#34C759','#1D1D1F','#D2D2D7','#0066CC']
 const set=(id,o)=>{for(const k in o)$(id).setAttribute(k,o[k])}
 const show=(...on)=>['art','mark','sparks','reveal','card','end'].forEach(i=>$(i).setAttribute('display',on.includes(i)?'inline':'none'))
 const at=(s,dy=0,cy=512)=>`translate(${CX} ${CY+dy}) scale(${s}) translate(-512 ${-cy})`
 set('s',{width:W,height:H,viewBox:`0 0 ${W} ${H}`})
 // [start, end, picture]: slow, twice as fast, twice again (the score climbs one note to a picture)
 const CUTS=[];let n=0;for(const [a,b,step] of [[1,4,1],[4,6,.5],[6,7.5,.25],[7.5,8,.125],[20,20.5,.5],[21,21.5,.5],[22,24,.125]])for(let t=a;t<b-1e-6;t+=step)CUTS.push([t,t+step,n++])
-const CARDS=[[11,12,'New ideas every day.','#FFDC00','#001F3F'],[12,13,'Vote for the good ones.','#FF851B','#001F3F'],[13,14,'Build yours.','#0074D9','#fff']]
+const CARDS=[[11,12,'New ideas every day.','#F5F5F7','#1D1D1F'],[12,13,'Vote for the good ones.','#0071E3','#fff'],[13,14,'Build yours.','#1D1D1F','#fff']]
 function draw(t){
  const cut=CUTS.find(c=>t>=c[0]-1e-6&&t<c[1]-1e-6),card=CARDS.find(c=>t>=c[0]-1e-6&&t<c[1]-1e-6)
  if(t<1){ // the point drops and strikes, sparks fly off its tip
-  show('mark','sparks');$('bg').setAttribute('fill',t>=.4&&t<.46?'#2a93ee':'#0074D9')
+  show('mark','sparks');$('bg').setAttribute('fill',t>=.4&&t<.46?'#2a8ff0':'#0071E3')
   const fall=Math.min(1,t/.4)**2,u=Math.max(0,(t-.4)/.55),kick=t>=.4?Math.sin(u*14)*Math.exp(-u*6)*26:0,s=K*.9
   $('mark').setAttribute('transform',at(s,-(1-fall)*H-kick))
   let out='';if(t>=.4)for(let i=0;i<22;i++){const a=(i*137.5)%360*Math.PI/180,far=(260+(i*71)%520)*ease(u*1.3),len=150*(1-Math.min(1,u)),x=CX,y=CY+340*s,c=Math.cos(a),q=Math.sin(a)
-   out+=`<line x1="${x+c*(60+far)}" y1="${y+q*(60+far)}" x2="${x+c*(60+far+len)}" y2="${y+q*(60+far+len)}" stroke="${['#FFDC00','#fff','#FF851B'][i%3]}" stroke-width="${7+i%4*3}" opacity="${1-ease((u-.5)*2)}"/>`}
+   out+=`<line x1="${x+c*(60+far)}" y1="${y+q*(60+far)}" x2="${x+c*(60+far+len)}" y2="${y+q*(60+far+len)}" stroke="${['#8EC5FF','#fff','#FF9500'][i%3]}" stroke-width="${7+i%4*3}" opacity="${1-ease((u-.5)*2)}"/>`}
   $('sparks').innerHTML=out;return}
  if(cut){show('art');$('bg').setAttribute('fill',BG[cut[2]%BG.length]);ART.forEach((i,k)=>$('i'+i).setAttribute('visibility',k===cut[2]%ART.length?'visible':'hidden'));$('art').setAttribute('transform',at(K*(1.05-.05*ease((t-cut[0])*6))));return}
  if(card){show('card');$('bg').setAttribute('fill',card[3]);const p=ease((t-card[0]+.04)/.2);$('card').textContent=card[2];set('card',{x:CX,y:CY+40+22*(1-p),'font-size':V?84:136,fill:card[4],opacity:p});return}
- if(t>=24-1e-6){show('end');const u=t-24;$('bg').setAttribute('fill','#fff')
+ if(t>=24-1e-6){show('end');const u=t-24;$('bg').setAttribute('fill','#F5F5F7')
   const p=io(u/1.5),small=V?440:340,size=3600*(1-p)+small*p,cy=CY-(V?220:170)*p
   set('icon',{x:CX-size/2,y:cy-size/2,width:size,height:size})
   for(const [id,y,when] of [['nm',cy+small/2+150,1.4],['tag',cy+small/2+240,2],['url',cy+small/2+320,2.6]]){const w=ease((u-when)/.6);set(id,{x:CX,y:y+14*(1-w),opacity:w})}}
 }
 // the arrow grows into the app: the app's frame shows through the point as it opens past the edges
-async function reveal(url,p){show('reveal');$('bg').setAttribute('fill','#FF851B');const img=new Image();img.src=url;await img.decode()
+async function reveal(url,p){show('reveal');$('bg').setAttribute('fill','#0071E3');const img=new Image();img.src=url;await img.decode()
  set('reveal',{href:url,width:W,height:H});const e=ease(p);$('hp').setAttribute('transform',at(K*Math.pow(18/K,e*e),0,512+48*e))}
 window.ready=Promise.all([...ART.map(i=>`art/${i}.jpg`),'icon.svg'].map(src=>{const i=new Image();i.src=src;return i.decode()}));draw(0)
 </script>

@@ -14,61 +14,52 @@
 <meta property="og:image" content="https://flint.jaybulb.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://flint.jaybulb.com/og.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="https://jaybulb.com/tokens.css">
+<link rel="stylesheet" href="/brand/tokens.css">
 <style>
-/* The Joshua Tree layout on Flint's white paper (and the shared dark) */
-:root { --fg: var(--text); --sub: var(--text2); --line: var(--border); --acc: #FF851B; --acc-ink: #001F3F; --tile: #f5f5f7; --page: #fff; --vote: #FF851B; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; } }
-:root[data-theme="light"] { --color-bg: #fff; --color-bg2: #f5f5f7; --color-hairline: #e5e5ea; }
-/* The shared tokens are warm paper; brand/BRAND.md is white or true black with cool greys. */
-:root, :root[data-theme] { --color-text: #1d1d1f; --color-secondary: rgba(29,29,31,.62); --color-soft: rgba(29,29,31,.72); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bg: #001530; --color-bg2: #0e2a4d; --color-hairline: #274a76; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); } }
-:root[data-theme="dark"] { --color-bg: #001530; --color-bg2: #0e2a4d; --color-hairline: #274a76; --color-text: #f5f5f7; --color-secondary: rgba(245,245,247,.62); --color-soft: rgba(245,245,247,.72); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acc: #FF851B; --acc-ink: #001F3F; --tile: #0e2a4d; --vote: #FF851B; } }
-:root[data-theme="dark"] { --acc: #FF851B; --acc-ink: #001F3F; --tile: #0e2a4d; --vote: #FF851B; }
+/* Colours live in brand/tokens.css; these are the names the shared layout reads. */
+:root, :root[data-theme] { --bg: var(--page); --fg: var(--ink); --sub: var(--muted); --acc: var(--press); --acc-ink: var(--press-ink); --color-bg: var(--page); --color-text: var(--ink); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { background: var(--bg); color: var(--fg); font: 17px/24px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
-.hero { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 48px; align-items: center; max-width: 1028px; margin: 0 auto; padding: 96px 20px 0; }
-h1 { font-size: clamp(34px, 3.9vw, 50px); line-height: 1; letter-spacing: -.04em; }
-h1 em { display: block; width: fit-content; font-style: normal; text-decoration: underline var(--acc) .09em; text-underline-offset: .14em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: clamp(24px, 4.6vw, 48px); align-items: center; max-width: 1028px; margin: 0 auto; padding: 96px 20px 56px; background: var(--field); color: var(--field-ink); box-shadow: 0 0 0 100vmax var(--field); clip-path: inset(0 -100vmax); --sub: var(--field-muted); }
+h1 { font-size: clamp(32px, 3.9vw, 50px); line-height: 1; letter-spacing: -.04em; }
+h1 em { display: block; width: fit-content; font-style: normal; }
 .lead { max-width: 24em; margin-top: 24px; font-size: 19px; line-height: 28px; color: var(--sub); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--fg); color: var(--bg); }
-.btn.clear { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--press); color: var(--press-ink); }
+.btn.clear { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
 /* the product: the app itself, no device frame */
-.demo { width: 100%; height: min(560px, 70svh); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
+.demo { width: 100%; height: min(560px, 70svh); background: var(--page); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
 .jn-login { font-size: 13px; padding: 12px 8px; text-decoration: none; }
 .demo iframe { display: block; width: 100%; height: 100%; border: 0; }
 .sec { max-width: 1028px; margin: 0 auto; padding: 96px 20px 0; }
 .sec h2 { text-align: center; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -.03em; }
 .sec > p { max-width: 32em; margin: 16px auto 0; text-align: center; font-size: 19px; line-height: 28px; color: var(--sub); }
 .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 48px; }
-.tile { grid-column: span 2; padding: 24px; border-radius: 28px; background: var(--tile); }
+.tile { grid-column: span 2; padding: 24px; border-radius: 28px; background: var(--card); }
+/* Glyphs on system colours, the way System Settings draws its list. */
+.tile svg { display: block; width: 40px; height: 40px; margin-bottom: 16px; padding: 8px; border-radius: 10px; background: var(--c); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tile.w3 { grid-column: span 3; }
 .tile h3 { font-size: 21px; line-height: 28px; }
 .tile p { margin-top: 8px; font-size: 15px; line-height: 20px; color: var(--sub); }
-.tiles .tile:nth-child(4n+1) { background: #fff1c2; }
-.tiles .tile:nth-child(4n+2) { background: #ffe0c4; }
-.tiles .tile:nth-child(4n+3) { background: #d6ebff; }
-.tiles .tile:nth-child(4n+4) { background: #d9f5dc; }
-:root[data-theme="dark"] .tiles .tile:nth-child(4n+1) { background: #ffe066; }
-:root[data-theme="dark"] .tiles .tile:nth-child(4n+2) { background: #ffb066; }
-:root[data-theme="dark"] .tiles .tile:nth-child(4n+3) { background: #8fd0ff; }
-:root[data-theme="dark"] .tiles .tile:nth-child(4n+4) { background: #8ee59a; }
-:root[data-theme="dark"] .tiles .tile { --sub: rgba(0,31,63,.78); color: #001F3F; }
-@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 88px; text-align: center; } .hero h1 em, .hero .lead { margin-inline: auto; } .hero .cta { justify-content: center; } .demo { height: 480px; } .tile, .tile.w3 { grid-column: 1 / -1; } .sec { padding-top: 72px; } }
+@media (max-width: 900px) { .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 72px; } .tile, .tile.w3 { grid-column: 1 / -1; } .sec { padding-top: 72px; } }
+/* Phones: the app comes straight after the headline, so it is on screen before any scrolling. */
+@media (max-width: 719px) { .hero { display: flex; flex-direction: column; gap: 0; text-align: center; } .copy { display: contents; } .hero h1 em { margin-inline: auto; } .demo { order: 1; height: 50svh; min-height: 300px; margin-top: 24px; } .hero .lead { order: 2; } .hero .cta { order: 3; justify-content: center; margin-top: 24px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <link rel="stylesheet" href="/jf.css">
-<style>.jf-bar button, .jf-specs a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }</style>
+<style>/* The page ends on the colour it opened with. */
+.jf { --bg: var(--field); --fg: var(--field-ink); --sub: var(--field-muted); --line: color-mix(in srgb, var(--field-ink) 14%, transparent); }
+.jf .jf-heart { color: var(--bad); }
+.jf-bar button, .jf-specs a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }</style>
 </head>
 <body id="top">
 <nav class="jn" aria-label="Flint">
@@ -100,11 +91,11 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
   <h2>From one line to a working app.</h2>
   <p>Pick an idea and press Build it.</p>
   <div class="tiles">
-    <article class="tile w3"><h3>New every day.</h3><p>Several models pitch, a judge picks one, and it is written so a ten-year-old gets it.</p></article>
-    <article class="tile w3"><h3>Vote it up or down.</h3><p>The good ones rise. Switch between New and Top.</p></article>
-    <article class="tile"><h3>Build it.</h3><p>One button makes a working version, with a picture to go with it.</p></article>
-    <article class="tile"><h3>See it on a device.</h3><p>Try it inside an iPhone, iPad or Mac frame, right in the feed.</p></article>
-    <article class="tile"><h3>The competition.</h3><p>See what is already on the App Store before you start.</p></article>
+    <article class="tile w3"><svg viewBox="0 0 24 24" style="--c:#ff9500" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg><h3>New every day.</h3><p>Several models pitch, a judge picks one, and it is written so a ten-year-old gets it.</p></article>
+    <article class="tile w3"><svg viewBox="0 0 24 24" style="--c:#007aff" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg><h3>Vote it up or down.</h3><p>The good ones rise. Switch between New and Top.</p></article>
+    <article class="tile"><svg viewBox="0 0 24 24" style="--c:#34c759" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><h3>Build it.</h3><p>One button makes a working version, with a picture to go with it.</p></article>
+    <article class="tile"><svg viewBox="0 0 24 24" style="--c:#8e8e93" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><h3>See it on a device.</h3><p>Try it inside an iPhone, iPad or Mac frame, right in the feed.</p></article>
+    <article class="tile"><svg viewBox="0 0 24 24" style="--c:#ff3b30" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21"/></svg><h3>The competition.</h3><p>See what is already on the App Store before you start.</p></article>
   </div>
 </section>
 
@@ -115,7 +106,8 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
     <div><dt>Ideas</dt><dd>Five new ones a day, in plain words</dd></div>
     <div><dt>Account</dt><dd>Free to read. Sign up to vote and post</dd></div>
     <div><dt>Price</dt><dd>Free. Pro on the web is $1.99 a month or $14.99 a year, 3 days free. It adds one-click licensing and more brainstorms</dd></div>
-    <div><dt>Source</dt><dd><a href="https://github.com/nulljosh/flint">Open on GitHub</a>, MIT</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/nulljosh/flint">Open on GitHub</a>, Apache 2.0</dd></div>
+    <div><dt>Licence</dt><dd>Every idea is Apache 2.0 from the moment it is posted. Build it, change it, sell it</dd></div>
   </dl>
 </section>
 </main>
@@ -126,7 +118,7 @@ h1 em { display: block; width: fit-content; font-style: normal; text-decoration:
     <div><h3>Project</h3><ul><li><a href="https://github.com/nulljosh/flint">Source</a></li><li><a href="/support.html">Support</a></li><li><a href="/tos.html">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
     <div><h3>More</h3><ul><li><a href="https://jaybulb.com">More apps</a></li><li><a href="mailto:info@jaybulb.com?subject=Flint">Feedback</a></li><li><a href="#top">Back to top</a></li></ul></div>
   </nav>
-  <div class="jf-bar"><p>Flint <span id="ver"></span> &middot; MIT &middot; &copy; 2026 Joshua Trommel &middot; Made with <span class="jf-heart">&hearts;</span> in Langley, BC &middot; <button type="button" data-theme-toggle>Switch theme</button></p></div>
+  <div class="jf-bar"><p>Flint <span id="ver"></span> &middot; Apache 2.0 &middot; &copy; 2026 Joshua Trommel &middot; Made with <span class="jf-heart">&hearts;</span> in Langley, BC &middot; <button type="button" data-theme-toggle>Switch theme</button></p></div>
   <div class="jf-scene" data-mark="/brand/mark.svg" aria-hidden="true"><canvas></canvas></div>
 </footer>
 <script>

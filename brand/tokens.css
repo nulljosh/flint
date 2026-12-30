@@ -1,7 +1,50 @@
-/* Flint brand tokens. The accent is the only colour this app owns; spacing, radii and type come from the shared system. */
-:root {
-  --accent: #FF851B;        /* clrs.cc orange: fills, the icon, the lit vote */
-  --accent-light: #FF851B;
-  --accent-deep: #111111;   /* text and links on white */
-  --accent-ring: color-mix(in srgb, #FF851B 55%, transparent);
+/* Flint brand tokens: the colours a Mac app has. Every page reads its colours from here.
+   press is buttons only, raise is a control sitting on a card, field is the hero and the footer. */
+:root, :root[data-theme="light"] {
+  --page: #f5f5f7;
+  --card: #ffffff;
+  --raise: #e8e8ed;
+  --line: #d2d2d7;
+  --ink: #1d1d1f;
+  --muted: #636368;
+  --press: #0071e3;
+  --press-ink: #ffffff;
+  --link: #0066cc;
+  --bad: #d70015;
+  --field: #ffffff;
+  --field-ink: #1d1d1f;
+  --field-muted: #636368;
+}
+:root[data-theme="dark"] {
+  --page: #1e1e1e;
+  --card: #2c2c2e;
+  --raise: #3a3a3c;
+  --line: #48484a;
+  --ink: #f5f5f7;
+  --muted: #b0b0b5;
+  --press: #0071e3;
+  --press-ink: #ffffff;
+  --link: #4da3ff;
+  --bad: #ff6961;
+  --field: #161617;
+  --field-ink: #f5f5f7;
+  --field-muted: #b0b0b5;
+}
+/* Pages without theme.js follow the system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --page: #1e1e1e;
+    --card: #2c2c2e;
+    --raise: #3a3a3c;
+    --line: #48484a;
+    --ink: #f5f5f7;
+    --muted: #b0b0b5;
+    --press: #0071e3;
+    --press-ink: #ffffff;
+    --link: #4da3ff;
+    --bad: #ff6961;
+    --field: #161617;
+    --field-ink: #f5f5f7;
+    --field-muted: #b0b0b5;
+  }
 }

@@ -1,7 +1,7 @@
 // Unified AI handler — enrich, idea-base, notes
 // Routes by ?type= to stay under Vercel Hobby 12-function limit.
 const { sparkRequest } = require('./_lib/spark');
-const { parseToken } = require('./posts');
+const { parseToken, IDEA_LICENSE } = require('./posts');
 const { getIp, checkRateLimit } = require('./_lib/ratelimit');
 const { seedFor } = require('./_lib/seeds');
 const { isPro, BRAINSTORMS } = require('./_lib/pro');
@@ -508,6 +508,11 @@ async function handlePicture(req, res) {
 // --- license (Pro: the built page, with your name and terms written into it) ---
 
 const LICENSES = {
+  apache: () => `Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.`,
   own: () => 'All rights reserved. No one may copy, change or share this file without written permission.',
   mit: () => `Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -529,7 +534,7 @@ async function handleLicense(req, res) {
   if (!user) return res.status(401).json({ error: 'Authentication required' });
   const { html, license, name } = req.body || {};
   if (typeof html !== 'string' || html.length > 200_000 || !PAGE.test(html)) return res.status(400).json({ error: 'Build it first' });
-  if (!Object.hasOwn(LICENSES, license)) return res.status(400).json({ error: 'license must be own or mit' });
+  if (!Object.hasOwn(LICENSES, license)) return res.status(400).json({ error: 'license must be own, apache or mit' });
   if (typeof name !== 'string' || !/[\p{L}\p{N}]/u.test(name)) return res.status(400).json({ error: 'Type your name first' });
   // Same rule as brainstorms: if the Pro lookup is down, nobody who paid is turned away.
   const paid = await isPro(user).catch(err => { console.error('[AI] Pro lookup failed:', err.message); return true; });
@@ -697,6 +702,7 @@ async function handleNotes(req, res) {
     `score: ${p.score || 0}`,
     p.linked_repo ? `repo: ${p.linked_repo}` : null,
     `created_at: ${p.created_at}`,
+    `license: ${IDEA_LICENSE}`,
     `---`,
     ``,
     `# ${p.title}`,

@@ -12,8 +12,14 @@ beforeEach(() => {
   require('../api/_lib/store')._resetMemoryStore();
 });
 
-const { parseToken, seedPosts } = require('../api/posts');
+const { parseToken, seedPosts, rowToPost } = require('../api/posts');
 const { issueToken, createUser, createSession } = require('../api/_lib/store');
+
+describe('licence', () => {
+  it('every idea is Apache 2.0, old rows included', () => {
+    expect(seedPosts.map(rowToPost).every(p => p.license === 'Apache-2.0')).toBe(true);
+  });
+});
 
 describe('parseToken', () => {
   it('should parse a valid JWT bearer token', () => {

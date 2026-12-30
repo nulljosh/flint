@@ -12,6 +12,9 @@ Was Sparkjar, then Hotaru, Hikko, Thinkpond and Melete. Flint since 2026-12-28, 
 ## Money
 Free, plus Pro on the web: $1.99 a month or $14.99 a year, 3 days free (2026-12-18, replaced the $1 unlock). Stripe lives behind api.jaybulb.com (`api/_lib/pro.js`). Accounts older than that day have Pro free. Nothing sold in the native apps yet.
 
+## Licence
+Apache 2.0 since 2026-12-30, not the MIT the other repos use. Every idea is Apache 2.0 too: `IDEA_LICENSE` in `api/posts.js`, and section 3 of `tos.html`.
+
 ## Rules
 
 - No emojis

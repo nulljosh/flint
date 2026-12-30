@@ -3,7 +3,7 @@
 ## Rules
 - Portrait-only, UIRequiresFullScreen
 - Apple Liquid Glass: .ultraThinMaterial, blur, rounded corners, system font
-- Palette: brand/BRAND.md. White or navy, one accent orange #FF851B with #111111 on it. Orange is never text on white. Primary buttons use PrimaryButtonStyle.
+- Colour: Apple's system colours only, no hex. Blue is for buttons and links. Primary buttons use PrimaryButtonStyle.
 - No emojis
 - Error banner system for auth and API failures
 - Optimistic voting with debounce and error revert

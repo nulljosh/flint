@@ -11,17 +11,25 @@ One bold flat white glyph on an accent gradient tile. No text, no outline, no em
 - Clear space equal to the width of the glyph's thickest stroke. Smallest size 16 px.
 
 ## Colour
-Strike a spark: warm orange and yellow on white or navy, with blue and green beside them. Accents come from [clrs.cc](https://clrs.cc). Never black with yellow: it reads as a hazard sign.
+The colours a Mac app has: system greys, white cards and system blue on the one thing you press. Every web colour is in `tokens.css`. The iPhone, Mac and Watch apps use Apple's system colours directly, so they follow the system.
 
-| Role | Value |
-|---|---|
-| Accent (fills, lit vote) | Orange `#FF851B`, with Navy `#001F3F` on it |
-| Text and links | `#111111` text and `#0062b8` links light; `#f5f5f7` text and `#FFB066` links dark |
-| Card tints, in turn | `#fff1c2` `#ffe0c4` `#d6ebff` `#d9f5dc` light; `#ffe066` `#ffb066` `#8fd0ff` `#8ee59a` dark, with Navy text in both |
-| Background | `#ffffff` light, `#001530` dark |
-| Surface | `#f5f5f7` light, `#0e2a4d` dark |
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#f5f5f7` | `#1e1e1e` |
+| Card | `#ffffff` | `#2c2c2e` |
+| Control on a card | `#e8e8ed` | `#3a3a3c` |
+| Line | `#d2d2d7` | `#48484a` |
+| Text | `#1d1d1f` | `#f5f5f7` |
+| Quiet text | `#636368` | `#b0b0b5` |
+| Press (buttons only) | `#0071e3` | `#0071e3` |
+| Text on press | `#ffffff` | `#ffffff` |
+| Links | `#0066cc` | `#4da3ff` |
+| Errors | `#d70015` | `#ff6961` |
+| Hero and footer | `#ffffff` | `#161617` |
+| Text there | `#1d1d1f` | `#f5f5f7` |
+| Quiet text there | `#636368` | `#b0b0b5` |
 
-Orange is never small text on white. Never red as the accent, never brown, beige, purple or teal.
+Every card is the same colour. Other system colours (orange, green, red, grey) only sit behind small glyphs. No green and gold, no navy and orange, no coloured cards.
 
 ## Type
 The system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Lato, "Helvetica Neue", Helvetica, Arial, sans-serif`. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18.

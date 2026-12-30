@@ -19,7 +19,7 @@
     var LEGACY_KEY = 'theme';       // user.html's old key, migrated on first read
     var MOON = '&#9790;';
     var SUN = '&#9728;';
-    var BAR = { dark: '#001530', light: '#fafafa' };
+    var BAR = { dark: '#1e1e1e', light: '#f5f5f7' };
 
     // localStorage throws in Safari private mode rather than returning null.
     function readStored() {

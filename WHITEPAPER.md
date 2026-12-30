@@ -54,4 +54,4 @@ The web offers Pro through Stripe at $1.99 a month or $14.99 a year, 3 days free
 
 ## License
 
-MIT 2026 Joshua Trommel. See [LICENSE](LICENSE).
+Apache 2.0, copyright 2026 Joshua Trommel. See [LICENSE](LICENSE). Every idea on Flint is Apache 2.0 too, from the moment it is posted.

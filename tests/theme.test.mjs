@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const SOURCE = readFileSync(fileURLToPath(new URL('../theme.js', import.meta.url)), 'utf8');
+const TOKENS = readFileSync(fileURLToPath(new URL('../brand/tokens.css', import.meta.url)), 'utf8');
 
 function el(attrs = {}) {
     const node = {
@@ -121,8 +122,12 @@ describe('theme.js', () => {
         const plain = el({ name: 'theme-color', content: '#111' });
         const scoped = el({ name: 'theme-color', content: '#fafafa', media: '(prefers-color-scheme: light)' });
         const { window } = load({ nodes: { 'meta[name="theme-color"]': [plain, scoped] } });
+        // The browser bar has to match the page colour in brand/tokens.css.
+        const [light, dark] = [...TOKENS.matchAll(/--page: (#\w{6})/g)].map(m => m[1]);
         window.SparkTheme.set('light');
-        expect(plain.getAttribute('content')).toBe('#fafafa');
+        expect(plain.getAttribute('content')).toBe(light);
+        window.SparkTheme.set('dark');
+        expect(plain.getAttribute('content')).toBe(dark);
         expect(scoped.getAttribute('content')).toBe('#fafafa');
         expect(scoped.getAttribute('media')).toBe('(prefers-color-scheme: light)');
     });
