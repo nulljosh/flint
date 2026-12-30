@@ -78,6 +78,7 @@ is the backup everywhere. DeepSeek builds pages, flux draws pictures. Catalog mo
   `BUILDS` store, never from the caller. Your own changes keep the first version's key as `root`, so people's data survives them;
   a change to someone else's app gets a new one, so their link never opens your data.
 - `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`built-app.js`, on `/app.html`
+- On iPhone and Mac the same three calls are answered by `ios/Views/BuildView.swift` (one file for both apps). Keys come from the server, never from the page. Keep its rules in step with `built-app.js`.
   and `/try`) does the storing (IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back;
   after your own change `app.html` copies your data to the new version) and hands out only real PDFs. `PAGE_RULES` in `api/ai.js`
   tells the model about them. The kit is added on the way out, never stored, so older apps get the current one.

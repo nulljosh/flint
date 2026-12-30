@@ -19,9 +19,11 @@ schemes:
       targets:
         Spark: all
         SparkUITests: [test]
+        SparkTests: [test]
     test:
       targets:
         - SparkUITests
+        - SparkTests
     run:
       config: Debug
     shared: true
