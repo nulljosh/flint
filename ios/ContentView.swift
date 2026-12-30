@@ -260,6 +260,8 @@ struct CreateView: View {
                         }
                     }
                     .disabled(!canPost)
+                } footer: {
+                    Text("Your idea is posted under Apache 2.0, so anyone can build it.")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -725,15 +727,15 @@ struct FireflyLoader: View {
 // MARK: - Color Extension
 
 extension Color {
-    // House palette, same values as heyitsmejosh.com/tokens.css (Orchard).
-    // ponytail: sparkBlue keeps its old name. It tints text (black, or yellow in the dark); bulb is the yellow fill.
-    static let sparkBlue = Color(light: "111111", dark: "FF851B")
-    static let paper = Color(light: "ffffff", dark: "000000")
-    static let card = Color(light: "f5f5f7", dark: "1c1c1e")
-    static let hairline = Color(light: "e5e5ea", dark: "38383a")
-    static let paper2 = Color(light: "e9e9ec", dark: "2c2c2e")
-    static let bulb = Color(light: "FF851B", dark: "FF851B")
-    static let onAccent = Color(light: "111111", dark: "111111")
+    // Pine and gold, same values as brand/tokens.css.
+    // ponytail: sparkBlue keeps its old name. It tints text (pine, or gold in the dark); bulb is the gold fill.
+    static let sparkBlue = Color(light: "0f6b4a", dark: "ffc044")
+    static let paper = Color(light: "f3f9f6", dark: "0f2c20")
+    static let card = Color(light: "ffffff", dark: "193d2e")
+    static let hairline = Color(light: "cbe0d6", dark: "37654f")
+    static let paper2 = Color(light: "e0efe8", dark: "26503e")
+    static let bulb = Color(light: "ffb938", dark: "ffc044")
+    static let onAccent = Color(light: "10291f", dark: "10291f")
     static let bulbDeep = sparkBlue
 
     init(light: String, dark: String) {

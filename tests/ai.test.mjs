@@ -142,6 +142,11 @@ describe('licensed page', () => {
     expect(out).toMatch(/^<!doctype html>\n<!--\nMIT License\n\nCopyright \(c\) 2026 Ana Diaz/);
     expect(out).toContain('<body>x</body>');
   });
+  it('writes the Apache notice', () => {
+    const out = ai.licensed(page, 'Ana Diaz', 'apache', 2026);
+    expect(out).toContain('Copyright (c) 2026 Ana Diaz\n\nLicensed under the Apache License, Version 2.0');
+    expect(out.match(/-->/g)).toHaveLength(1);
+  });
   it('a name cannot break out of the comment', () => {
     const out = ai.licensed(page, '--><script>alert(1)</script>$&', 'own', 2026);
     expect(out.match(/-->/g)).toHaveLength(1);

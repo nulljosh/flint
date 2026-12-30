@@ -21,12 +21,12 @@ window.NativeApp = (() => {
     return new Blob([...parts, ...list, ints([4, 0x06054b50], [2, 0], [2, 0], [2, count], [2, count], [4, size], [4, at], [2, 0])], { type: 'application/zip' });
   }
 
-  // The first letter of the app on Flint yellow. No see-through pixels, or Apple turns it down.
+  // The first letter of the app on Flint gold. No see-through pixels, or Apple turns it down.
   async function icon(name, size) {
     const c = document.createElement('canvas'); c.width = c.height = size;
     const g = c.getContext('2d', { alpha: false });
-    g.fillStyle = '#FF851B'; g.fillRect(0, 0, size, size);
-    g.fillStyle = '#111111'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#FFC044'; g.fillRect(0, 0, size, size);
+    g.fillStyle = '#10291F'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     g.font = `700 ${size * .6}px -apple-system, "Segoe UI", Roboto, sans-serif`;
     const letter = [...name][0].toUpperCase(), m = g.measureText(letter);
     g.fillText(letter, size / 2, size / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);

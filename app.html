@@ -9,7 +9,7 @@
     <!-- Single unscoped tag: the media-scoped pair followed the OS setting, so
          the status bar could sit light while the app was in dark mode. theme.js
          keeps this in step with the chosen theme instead. -->
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0f2c20">
     <script src="/theme.js"></script>
 <script src="/onboarding.js"></script>
     <script src="/built-app.js"></script>
@@ -20,24 +20,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="/brand/tokens.css">
     <link rel="stylesheet" href="devices.css">
     <style>
         /* Every token below must exist in BOTH blocks: an undefined var() is
            not inherited, it drops the declaration, which is how the light
            theme used to lose the fill on .btn and the avatar circle. */
-        /* brand/BRAND.md: white or navy, orange accent, a colour per card. */
-        :root[data-theme="dark"] {
-            --bg: #001530; --surface: #0e2a4d; --surface2: #1b3a62; --surface3: #274a76;
-            --text: #f5f5f7; --text2: rgba(245,245,247,0.62); --text3: rgba(245,245,247,0.62); --text-secondary: rgba(245,245,247,0.62);
-            --border: #274a76; --accent: #FF851B; --link: #FFB066; --on-accent: #001F3F;
-            --modal-bg: rgba(0,0,0,0.75);
+        /* Colours live in brand/tokens.css; these are the names this page uses. */
+        :root, :root[data-theme] {
+            --bg: var(--page); --surface: var(--card); --surface2: var(--raise); --surface3: var(--line);
+            --text: var(--ink); --text2: var(--muted); --text3: var(--muted); --text-secondary: var(--muted);
+            --border: var(--line); --accent: var(--press); --on-accent: var(--press-ink);
         }
-        :root[data-theme="light"] {
-            --bg: #ffffff; --surface: #f5f5f7; --surface2: #e9e9ec; --surface3: #dedee2;
-            --text: #1d1d1f; --text2: rgba(29,29,31,0.62); --text3: rgba(29,29,31,0.62); --text-secondary: rgba(29,29,31,0.62);
-            --border: #DDDDDD; --accent: #FF851B; --link: #0062b8; --on-accent: #001F3F;
-            --modal-bg: rgba(0,0,0,0.4);
-        }
+        :root[data-theme="dark"] { --modal-bg: rgba(0,0,0,0.75); }
+        :root[data-theme="light"] { --modal-bg: rgba(0,0,0,0.4); }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { overflow-x: hidden; }
         body { font-family: var(--font-body, var(--font, -apple-system, BlinkMacSystemFont, system-ui, 'Inter', sans-serif)); font-weight: 400; background: var(--bg); color: var(--text); padding: 20px; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; transition: background 0.2s, color 0.2s; }
@@ -66,13 +62,12 @@
             .auth-btn { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
             .header-left h1 { line-height: 36px; }
         }
-        .idea { background: var(--surface); padding: 24px; border-radius: 28px; display: flex; flex-direction: column; }
+        .idea { background: var(--surface); border: 1px solid var(--border); padding: 24px; border-radius: 28px; display: flex; flex-direction: column; }
         .idea h2, .idea h3 { margin-bottom: 8px; font-size: 22px; line-height: 28px; letter-spacing: -0.015em; }
         .idea p { color: var(--text2); margin-bottom: 16px; font-size: 17px; line-height: 24px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
         .votes { display: flex; gap: 15px; align-items: center; }
         .vote-btn { background: var(--surface2); border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 16px; cursor: pointer; color: var(--text3); font-weight: 700; transition: background 0.15s, color 0.15s; }
         .vote-btn:hover { background: var(--surface3); color: var(--text); }
-        .vote-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .new-btn { position: fixed; bottom: 30px; right: 30px; background: var(--text); color: var(--bg); border: none; padding: 15px 30px; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
         .new-btn:hover { transform: translateY(-2px); }
         .new-btn.hidden { display: none; }
@@ -128,13 +123,14 @@
         .profile-dropdown-item.danger { color: #ff453a; }
         .profile-dropdown-item.danger:hover { background: rgba(255, 69, 58, 0.1); }
 
-        /* Controls inside a grey card sit on the page colour. */
-        .idea .vote-btn, .idea .comment, .idea input, .idea select, .idea .sort-btn:not(.active) { background: var(--bg); }
+        /* Fields inside a card sit on the page colour. */
+        .idea .comment, .idea input, .idea select, .idea .sort-btn:not(.active) { background: var(--bg); }
 
         /* Cards and comments */
         .idea { cursor: pointer; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .idea:hover { transform: translateY(-2px); }
         .comment-count { color: var(--text3); font-size: 13px; margin-left: auto; }
+        .comment-count:empty { display: none; }
         .comments-section { margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px; display: none; }
         .comments-section.open { display: block; }
         .idea.open p { -webkit-line-clamp: unset; }
@@ -181,24 +177,12 @@
         }
         #feed.ranked { counter-reset: rank; }
         #feed.ranked .idea h2::before { counter-increment: rank; content: counter(rank) ". "; color: var(--text3); }
-        /* Selected chips are flat orange with navy text. */
+        /* The picked tab is ink, so the press colour is left for Build it. */
         .sort-btn.active {
-            background: var(--accent);
-            backdrop-filter: blur(10px);
-            border-color: var(--accent);
-            color: var(--on-accent);
+            background: var(--text);
+            border-color: var(--text);
+            color: var(--bg);
         }
-        /* A colour per card, in turn. */
-        #feed .idea:nth-child(4n+1) { background: #fff1c2; }
-        #feed .idea:nth-child(4n+2) { background: #ffe0c4; }
-        #feed .idea:nth-child(4n+3) { background: #d6ebff; }
-        #feed .idea:nth-child(4n+4) { background: #d9f5dc; }
-        :root[data-theme="dark"] #feed .idea:nth-child(4n+1) { background: #ffe066; }
-        :root[data-theme="dark"] #feed .idea:nth-child(4n+2) { background: #ffb066; }
-        :root[data-theme="dark"] #feed .idea:nth-child(4n+3) { background: #8fd0ff; }
-        :root[data-theme="dark"] #feed .idea:nth-child(4n+4) { background: #8ee59a; }
-        /* Night: the cards stay bright on navy, so what is on them turns navy. */
-        :root[data-theme="dark"] #feed .idea { --text: #001F3F; --text2: rgba(0,31,63,0.78); --text3: rgba(0,31,63,0.68); --bg: #ffffff; --surface: #ffffff; --surface2: #ffffff; --surface3: #eef2f7; --border: rgba(0,31,63,0.18); --link: #001F3F; color: var(--text); }
         /* Apple Liquid Glass -- post cards */
         .post {
             background: var(--surface);
@@ -311,6 +295,7 @@
             <input type="text" id="title" placeholder="Title">
             <textarea id="content" placeholder="Describe your idea..." maxlength="500" oninput="updateCharCount()"></textarea>
             <div id="charCount" style="font-size:12px;color:var(--text-secondary);text-align:right;margin-top:-10px;margin-bottom:10px">0 / 500</div>
+            <p style="font-size:13px;color:var(--text3);margin-bottom:14px">Your idea is posted under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener" style="color:var(--text2)">Apache 2.0</a>, so anyone can build it.</p>
             <button class="btn" onclick="submitIdea()">Submit</button>
         </div>
     </div>
@@ -350,7 +335,7 @@
     </div>
 
     <footer>
-        <span>&copy; 2026 Flint. All rights reserved.</span>
+        <span>&copy; 2026 Joshua Trommel. Ideas and code are <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>.</span>
         <span>
             <a href="https://github.com/nulljosh/flint" target="_blank">GitHub</a>
             &nbsp;&middot;&nbsp;
@@ -618,15 +603,16 @@
                     <h2>${escapeHtml(p.title)}</h2>
                     <p>${escapeHtml(p.content)}</p>
                     <div class="votes">
-                        <button class="vote-btn" onclick="vote('${p.id}','up'); event.stopPropagation();" ${!isLoggedIn() ? 'disabled' : ''}>&#9650;</button>
+                        <button class="vote-btn" aria-label="Vote up" onclick="vote('${p.id}','up'); event.stopPropagation();">&#9650;</button>
                         <span style="font-weight:600">${p.score || 0}</span>
-                        <button class="vote-btn" onclick="vote('${p.id}','down'); event.stopPropagation();" ${!isLoggedIn() ? 'disabled' : ''}>&#9660;</button>
+                        <button class="vote-btn" aria-label="Vote down" onclick="vote('${p.id}','down'); event.stopPropagation();">&#9660;</button>
                         ${String(p.id).startsWith('seed-') ? '' : `<button class="btn build-btn" onclick="startBuild('${p.id}'); event.stopPropagation();">${appKey(p) ? 'Open app' : 'Build it'}</button>`}
                         <span class="comment-count" id="count-${p.id}">${commentLabel(commentCount)}</span>
                     </div>
                     <div class="comments-section" id="comments-${p.id}" onclick="event.stopPropagation()">
                         <div id="prior-${p.id}" data-q="${escapeHtml(p.title)}" style="margin-bottom:16px"></div>
                         <div id="build-${p.id}" style="margin-bottom:16px"></div>
+                        ${p.license ? '<div style="font-size:12px;color:var(--text3);margin-bottom:16px">This idea is <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener" style="color:var(--text2)">Apache 2.0</a>. Anyone can build it.</div>' : ''}
                         <div id="comments-list-${p.id}"></div>
                         ${isLoggedIn() ? `
                         <div class="comment-input-row">
@@ -778,6 +764,7 @@
                     <input type="text" aria-label="Your name" placeholder="Your name" maxlength="80">
                     <select aria-label="Licence">
                         <option value="own">Keep all rights</option>
+                        <option value="apache">Let anyone use it (Apache 2.0)</option>
                         <option value="mit">Let anyone use it (MIT)</option>
                     </select>
                     <select class="get-kind" aria-label="What to download">

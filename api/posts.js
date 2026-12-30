@@ -20,6 +20,9 @@ const seedPosts = [
   { id: 'seed-12', title: 'Walking directions that prioritize shade in summer', content: 'Google Maps finds the fastest route but in August I want the route with the most tree cover. Use satellite imagery to estimate shade coverage on each street.', category: 'tech', author_username: 'lex', author_user_id: 'system', score: 144, created_at: '2026-03-25T12:00:00Z' }
 ];
 
+// Every idea carries the same licence (tos.html, section 3), so it is a constant and not a column.
+const IDEA_LICENSE = 'Apache-2.0';
+
 const LIST_COLUMNS = 'id,title,content,category,author_username,author_user_id,score,created_at,enriched,linked_repo,date,time,pinned_until';
 
 function parseToken(authHeader, cookieHeader) {
@@ -40,6 +43,7 @@ function rowToPost(r) {
     id: r.id,
     title: r.title,
     content: r.content,
+    license: IDEA_LICENSE,
     category: r.category || 'tech',
     author: {
       username: r.author_username || 'spark',
@@ -78,6 +82,7 @@ async function addPostToDataSource({ title, content, category, linked_repo, date
   const post = {
     title,
     content,
+    license: IDEA_LICENSE,
     category: category || 'tech',
     author: { username: user.username, userId: user.userId },
     score: 0,
@@ -283,6 +288,7 @@ module.exports = async function handler(req, res) {
   return res.status(405).json({ error: 'Method not allowed' });
 };
 
+module.exports.IDEA_LICENSE = IDEA_LICENSE;
 module.exports.seedPosts = seedPosts;
 module.exports.parseToken = parseToken;
 module.exports.rowToPost = rowToPost;

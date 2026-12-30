@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/brand/tokens.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 300; }
@@ -16,29 +17,8 @@
            `theme` localStorage entry, so this page could sit in light mode
            while the rest of Flint was dark. Now it reads the same
            data-theme attribute theme.js sets everywhere else. */
-        :root[data-theme="light"] {
-            --bg1: #ffffff;
-            --bg2: #f4f4f5;
-            --bg3: #e4e4e7;
-            --text1: #18181b;
-            --text2: #71717a;
-            --text3: #a1a1aa;
-            --border: #d4d4d8;
-            --accent: #3B82F6;
-  --link: #316ccc;
-        }
+        :root, :root[data-theme] { --bg1: var(--page); --bg2: var(--card); --bg3: var(--raise); --text1: var(--ink); --text2: var(--muted); --text3: var(--muted); --border: var(--line); --accent: var(--link); }
 
-        :root[data-theme="dark"] {
-            --bg1: #09090b;
-            --bg2: #18181b;
-            --bg3: #27272a;
-            --text1: #f4f4f5;
-            --text2: #a1a1aa;
-            --text3: #71717a;
-            --border: #27272a;
-            --accent: #60A5FA;
-        }
-        
         body { background: var(--bg1); color: var(--text1); }
         
         .container {

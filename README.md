@@ -1,6 +1,6 @@
 <img src="icon.svg" width="80" height="80" alt="Flint icon">
 
-![version](https://img.shields.io/badge/version-3.1-blue) [![tests](https://github.com/nulljosh/flint/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/flint/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-3.4-blue) [![tests](https://github.com/nulljosh/flint/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/flint/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
 Drop an idea in. Watch it ripple.
 
@@ -47,4 +47,4 @@ The Pages project still has the old name, `sparkjar`. The native apps are genera
 
 ## License
 
-MIT 2026 Joshua Trommel. See [LICENSE](LICENSE).
+Apache 2.0, copyright 2026 Joshua Trommel. See [LICENSE](LICENSE). Every idea on Flint is Apache 2.0 too, from the moment it is posted.

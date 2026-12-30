@@ -1,7 +1,47 @@
-/* Flint brand tokens. The accent is the only colour this app owns; spacing, radii and type come from the shared system. */
-:root {
-  --accent: #FF851B;        /* clrs.cc orange: fills, the icon, the lit vote */
-  --accent-light: #FF851B;
-  --accent-deep: #111111;   /* text and links on white */
-  --accent-ring: color-mix(in srgb, #FF851B 55%, transparent);
+/* Flint brand tokens: pine green and one spark of gold. Every page reads its colours from here.
+   field is the big green band, press is buttons only, raise is a control sitting on a card. */
+:root, :root[data-theme="light"] {
+  --page: #f3f9f6;
+  --card: #ffffff;
+  --raise: #e0efe8;
+  --line: #cbe0d6;
+  --ink: #10291f;
+  --muted: #4a665a;
+  --press: #ffb938;
+  --press-ink: #10291f;
+  --link: #0f6b4a;
+  --field: #14593f;
+  --field-ink: #ffffff;
+  --field-muted: #c9e6d9;
+}
+:root[data-theme="dark"] {
+  --page: #0f2c20;
+  --card: #193d2e;
+  --raise: #26503e;
+  --line: #37654f;
+  --ink: #ecf6f1;
+  --muted: #b3cfc3;
+  --press: #ffc044;
+  --press-ink: #10291f;
+  --link: #7fdcb4;
+  --field: #1b6046;
+  --field-ink: #ffffff;
+  --field-muted: #c4e4d6;
+}
+/* Pages without theme.js follow the system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --page: #0f2c20;
+    --card: #193d2e;
+    --raise: #26503e;
+    --line: #37654f;
+    --ink: #ecf6f1;
+    --muted: #b3cfc3;
+    --press: #ffc044;
+    --press-ink: #10291f;
+    --link: #7fdcb4;
+    --field: #1b6046;
+    --field-ink: #ffffff;
+    --field-muted: #c4e4d6;
+  }
 }

@@ -83,6 +83,10 @@ struct CreateView: View {
                     .disabled(!canPost)
                     .keyboardShortcut(.return, modifiers: .command)
                 }
+
+                Text("Your idea is posted under Apache 2.0, so anyone can build it.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
             }
             .frame(maxWidth: 560)
             .padding(24)

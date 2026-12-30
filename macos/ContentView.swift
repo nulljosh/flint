@@ -133,14 +133,14 @@ struct ErrorBanner: View {
 // MARK: - Color Extension
 
 extension Color {
-    // ponytail: old name kept. It tints text (black, or yellow in the dark); bulb is the yellow fill.
+    // ponytail: old name kept. It tints text (pine, or gold in the dark); bulb is the gold fill.
     static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 0.949, green: 0.788, blue: 0.298, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
+        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 1.000, green: 0.753, blue: 0.267, alpha: 1) : NSColor(srgbRed: 0.059, green: 0.420, blue: 0.290, alpha: 1)
     })
-    static let bulb = Color(nsColor: NSColor(srgbRed: 0.949, green: 0.788, blue: 0.298, alpha: 1))
-    static let paper = dynamic(light: (1, 1, 1), dark: (0, 0, 0))
-    static let card = dynamic(light: (0.961, 0.961, 0.969), dark: (0.110, 0.110, 0.118))
-    static let hairline = dynamic(light: (0.898, 0.898, 0.918), dark: (0.220, 0.220, 0.227))
+    static let bulb = Color(nsColor: NSColor(srgbRed: 1.000, green: 0.725, blue: 0.220, alpha: 1))
+    static let paper = dynamic(light: (0.953, 0.976, 0.965), dark: (0.059, 0.173, 0.125))
+    static let card = dynamic(light: (1.000, 1.000, 1.000), dark: (0.098, 0.239, 0.180))
+    static let hairline = dynamic(light: (0.796, 0.878, 0.839), dark: (0.216, 0.396, 0.310))
 
     private static func dynamic(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
         Color(nsColor: NSColor(name: nil) { a in
@@ -148,7 +148,7 @@ extension Color {
             return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: 1)
         })
     }
-    static let onAccent = Color(nsColor: NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1))
+    static let onAccent = Color(nsColor: NSColor(srgbRed: 0.063, green: 0.161, blue: 0.122, alpha: 1))
 
     init(hex: String) {
         let scanner = Scanner(string: hex)

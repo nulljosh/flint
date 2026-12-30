@@ -11,17 +11,24 @@ One bold flat white glyph on an accent gradient tile. No text, no outline, no em
 - Clear space equal to the width of the glyph's thickest stroke. Smallest size 16 px.
 
 ## Colour
-Strike a spark: warm orange and yellow on white or navy, with blue and green beside them. Accents come from [clrs.cc](https://clrs.cc). Never black with yellow: it reads as a hazard sign.
+A dark pine field and one spark of gold. The gold is only on things you press, so Build it is always the first thing you see. Every web colour is in `tokens.css`; the apps copy the same values.
 
-| Role | Value |
-|---|---|
-| Accent (fills, lit vote) | Orange `#FF851B`, with Navy `#001F3F` on it |
-| Text and links | `#111111` text and `#0062b8` links light; `#f5f5f7` text and `#FFB066` links dark |
-| Card tints, in turn | `#fff1c2` `#ffe0c4` `#d6ebff` `#d9f5dc` light; `#ffe066` `#ffb066` `#8fd0ff` `#8ee59a` dark, with Navy text in both |
-| Background | `#ffffff` light, `#001530` dark |
-| Surface | `#f5f5f7` light, `#0e2a4d` dark |
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#f3f9f6` | `#0f2c20` |
+| Card | `#ffffff` | `#193d2e` |
+| Control on a card | `#e0efe8` | `#26503e` |
+| Line | `#cbe0d6` | `#37654f` |
+| Text | `#10291f` | `#ecf6f1` |
+| Quiet text | `#4a665a` | `#b3cfc3` |
+| Press (buttons only) | `#ffb938` | `#ffc044` |
+| Text on press | `#10291f` | `#10291f` |
+| Links | `#0f6b4a` | `#7fdcb4` |
+| Field (hero band) | `#14593f` | `#1b6046` |
+| Text on field | `#ffffff` | `#ffffff` |
+| Quiet text on field | `#c9e6d9` | `#c4e4d6` |
 
-Orange is never small text on white. Never red as the accent, never brown, beige, purple or teal.
+Every card is the same colour. Gold is never text on white. Never red as the accent, never brown, beige, purple or teal.
 
 ## Type
 The system font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Lato, "Helvetica Neue", Helvetica, Arial, sans-serif`. Scale 34/41 bold, 22/28, 17/24, 15/20, 13/18.
