@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Web: New Idea and Brainstorm sit in a toolbar above the feed. They no longer float over it.
+
 ## [3.4.0] - 2026-12-30
 
 - Every idea is now Apache 2.0, automatically. The idea, the New Idea screen, the Markdown export, the API and the terms all say so.
