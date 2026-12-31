@@ -53,5 +53,5 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish. Open app, Change it and the PDF were checked on a local copy with the real models (2026-12-28).
 - [ ] iPhone and Mac: built apps cannot remember data or save a PDF in the native preview, and there is no Change it. The share link opens them in the browser, where they work. Do this before the next versions go to Apple.
 - [ ] Send the new iPhone and Mac versions to Apple (owner's yes first).
-- [ ] Rewrite the ~108 older wordy AI ideas in the feed.
+- [ ] Rewrite the ~108 older wordy AI ideas in the feed. The code is in: the cron shortens one in each hour that writes no new idea, about six days for all of them. Deploy the site with `npm run deploy`, then the cron with `npx wrangler deploy --config worker/wrangler.jsonc`, and tick this when the cron log stops saying any were wordy.
 - [ ] Project Folder Pack: the built app says its download is ready, but the preview cannot download files. Fix the download.
