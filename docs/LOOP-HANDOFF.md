@@ -19,7 +19,8 @@ Rules that bite:
 
 - Repo: branch swarm, pushed to main. Home is flint.jaybulb.com, live publicly. Old hosts forward pages there and keep serving /api for installed apps.
 - Web: New and Top lists for ideas. Build it turns an idea into a small working web app in about 15 seconds, and every built app is saved with a share link. Browsing needs no account; voting, posting and building do. Landing has the headline and a smaller live demo in the hero, Log in and Sign up top right, and a footer that ripples when touched.
-- Brand: softened gold #F2C94C on near-black. The splash is white or black to match the app.
+- Brand (2026-12-30): native macOS colours, values in `brand/tokens.css`; the apps use system colours. Joshua turned down orange and navy with coloured cards, then green and gold.
+- Trailer: `film/trailer.mp4` on the landing page, cut by `launch/film/` (see its README). `node launch/film/film.mjs --gallery` retakes og.png and launch/gallery.
 - Mac: bottom bar (Feed, Create, Profile). Create and Brainstorm are one simple column, and builder notes fold away. Graded A from Xcode renders only.
 - Verified: web tests 121 passed, 6 skipped; Mac and iPhone apps build; footer and share page checked in a real browser on the live site.
 - Not done: Build it has not been tested signed in on the live site. The new iPhone and Mac versions are not submitted to Apple. About 108 older wordy AI ideas in the feed are not rewritten. The built "Project Folder Pack" app says its download is ready, but the preview cannot download files. flint.jaybulb.com had not loaded on this Mac yet because of a cached DNS miss.

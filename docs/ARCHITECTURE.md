@@ -116,6 +116,13 @@ The cron calls need `Authorization: Bearer $SPARK_DAEMON_SECRET`. `enrich` and `
 
 A set of models (`WRITERS` in `api/ai.js`) each pitches an idea and a quick model judges. `callGemma` (gpt-oss-120b) is the backup everywhere. DeepSeek builds the pages and flux draws pictures. `?type=rewrite` shortens a `gemma` idea over 35 words; the old text stays in the `BUILDS` store under `was:<id>`.
 
+### Built apps
+
+- `POST /api/ai?type=build` with `{id, from, change}` rewrites the app stored under key `from`. The page always comes from our own `BUILDS` store, never from the caller. Your own changes keep the first version's key as `root`, so people's data survives them. A change to someone else's app gets a new one, so their link never opens your data.
+- `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`web/built-app.js`, on `/app.html` and `/try`) does the storing: IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back. It hands out only real PDFs. `PAGE_RULES` in `api/ai.js` tells the model about them. The kit is added on the way out, never stored, so older apps get the current one.
+- The same place adds a no-network guard (CSP) to every page. Keep it: a built page can hold the person's photos.
+- `shells/` holds the iPhone, Mac and Android projects people download. `scripts/build-static.sh` bundles them into `dist/shells.json`, and `web/native.js` puts in the page, name, id and icon and zips it in the browser. After editing `shells/apple/project.yml`, run `xcodegen generate` there and commit the `.xcodeproj`. Android is pinned to Gradle 9.5.0, because its plugin breaks from 9.6.
+
 ## iPhone (`ios/`)
 
 Generated with `xcodegen generate` from `project.yml`. Targets iOS 17 and later.
@@ -192,6 +199,7 @@ Rows live in D1 and files live in KV, behind the `jaybulb-api` Worker. The schem
 | `scripts/make-appicon.sh` | Rebuilds the app icon PNGs from `web/icon.svg`. Always use it, never export by hand. |
 | `scripts/screenshots.mjs` | Captures hero screenshots in light and dark, with Playwright. |
 | `scripts/backfill-enrich.sh` | One-off. Writes specs and plans for old posts that have none. |
+| `scripts/training-data.mjs` | Writes the model's voted-up ideas as training examples for a model of our own, one JSON chat per line. `node scripts/training-data.mjs > ideas.jsonl` |
 | `scripts/set-resend-key.sh` | Checks a Resend key with Resend before it is stored. |
 | `scripts/simplify.sh` | Creates the standard folders if they are missing. |
 

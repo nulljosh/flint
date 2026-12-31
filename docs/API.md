@@ -31,7 +31,7 @@ Public. Query: `limit`, `offset`. Returns `{ posts: [...] }`. If the database is
 
 ### `GET /api/posts/:id`
 
-Public. Returns `{ post }`, or `404` if the idea does not exist.
+Public. Returns `{ post }`, or `404` if the idea does not exist. Every idea has `license`, always `Apache-2.0`.
 
 ### `POST /api/posts`: auth
 
@@ -148,7 +148,7 @@ Body: `{ "id": "..." }`. Draws one picture for that idea. Returns `{ image }`, a
 
 ### `POST /api/ai?type=license`: auth, Pro
 
-Body: `html` (the built page), `name`, and `license`, `own` or `mit`. Returns `{ html }` with the notice written into the top of the page. It does not register a copyright. `403` without Pro.
+Body: `html` (the built page), `name`, and `license`: `own`, `apache` or `mit`. Returns `{ html }` with the notice written into the top of the page. It does not register a copyright. `403` without Pro.
 
 ### `GET /api/ai?type=idea-base`
 

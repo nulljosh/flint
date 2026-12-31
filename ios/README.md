@@ -2,7 +2,7 @@
 
 # Flint iOS
 
-![version](https://img.shields.io/badge/version-3.1-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-3.1-blue) ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
 Native iPhone app for [Flint](https://melete.jaybulb.com), the idea forum. Built with SwiftUI for iOS 17 and later.
 
@@ -28,4 +28,4 @@ The app is part of the Flint repo. The API it calls is described in [docs/API.md
 
 ## License
 
-MIT 2026 Joshua Trommel
+Apache 2.0, copyright 2026 Joshua Trommel

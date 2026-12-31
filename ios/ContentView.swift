@@ -260,6 +260,8 @@ struct CreateView: View {
                         }
                     }
                     .disabled(!canPost)
+                } footer: {
+                    Text("Your idea is posted under Apache 2.0, so anyone can build it.")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -725,15 +727,15 @@ struct FireflyLoader: View {
 // MARK: - Color Extension
 
 extension Color {
-    // House palette, same values as heyitsmejosh.com/tokens.css (Orchard).
-    // ponytail: sparkBlue keeps its old name. It tints text (black, or yellow in the dark); bulb is the yellow fill.
-    static let sparkBlue = Color(light: "111111", dark: "F2C94C")
-    static let paper = Color(light: "ffffff", dark: "000000")
-    static let card = Color(light: "f5f5f7", dark: "1c1c1e")
-    static let hairline = Color(light: "e5e5ea", dark: "38383a")
-    static let paper2 = Color(light: "e9e9ec", dark: "2c2c2e")
-    static let bulb = Color(light: "F2C94C", dark: "F2C94C")
-    static let onAccent = Color(light: "111111", dark: "111111")
+    // Apple's own colours, so the app follows the system. The web copies them in brand/tokens.css.
+    // ponytail: sparkBlue and bulb keep their old names. One tints text, the other fills buttons.
+    static let sparkBlue = Color.blue
+    static let paper = Color(uiColor: .systemGroupedBackground)
+    static let card = Color(uiColor: .secondarySystemGroupedBackground)
+    static let hairline = Color(uiColor: .separator)
+    static let paper2 = Color(uiColor: .tertiarySystemFill)
+    static let bulb = Color.blue
+    static let onAccent = Color.white
     static let bulbDeep = sparkBlue
 
     init(light: String, dark: String) {

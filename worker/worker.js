@@ -65,8 +65,9 @@ async function run(env, write) {
   const feed = await (await fetch(SITE + '/api/posts')).json();
   const posts = Array.isArray(feed) ? feed : feed.posts || [];
   if (!(write ?? !hasToday(posts))) {
-    await briefOne(posts, secret);
-    return rewriteOne(posts, secret);
+    // A failed brief still fails the run, but must not cost a wordy idea its turn.
+    try { await briefOne(posts, secret); } finally { await rewriteOne(posts, secret); }
+    return;
   }
 
   const gen = await post('/api/ai?type=generate', secret);

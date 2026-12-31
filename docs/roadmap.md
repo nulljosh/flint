@@ -20,6 +20,8 @@ Only what is still open. History lives in git and `docs/CHANGELOG.md`. The loop 
 - [ ] Two probe accounts from August: `probe1786367989`, `probe1786367990b`. Needs Joshua's yes before deleting.
 
 ## Toward 4.0
+- [ ] Web: the floating Generate Ideas and New Idea buttons cover the feed on phones. Give them a place of their own.
+- [ ] QA every web screen again, light and dark, desktop and phone, when 4.0 is ready.
 - [ ] Launch colour: the simulator shows a white launch frame before the laurel splash although `UILaunchScreen` names `LaunchBackground` and the asset compiles. Check on a phone before 3.2 ships.
 - [ ] Store listing: check that the live icon and screenshots show the Flint icon and name. The name is settled: Flint in the app, Flint Ideas in the store from the next version (the live listing still says Thinkpond).
 
@@ -37,7 +39,7 @@ Only what is still open. History lives in git and `docs/CHANGELOG.md`. The loop 
 - [ ] Turn on five simple ideas a day, each built into a small app. The code is in; deploy the site with `npm run deploy`, then the cron with `npx wrangler deploy --config worker/wrangler.jsonc`.
 
 ## Ingested 2026-11-18
-- [ ] Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea and brainstorms learn from the board's votes; a model of our own is still open). Macheon is not in this repo. The hourly cron is live (status 2026-12-23). The app is ready for our own model: once one is on Workers AI, put its name in `SPARK_AI_MODEL` in `wrangler.toml` (for a fine-tune, the base model there and the adapter in `SPARK_AI_LORA`) and deploy. Still open: making that model (its own project). The name (Flint) and icon are chosen; the store still says Thinkpond until the next version goes out.
+- [ ] Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea and brainstorms learn from the board's votes; a model of our own is still open). Macheon is not in this repo. The hourly cron is live (status 2026-12-23). The app is ready for our own model: once one is on Workers AI, put its name in `SPARK_AI_MODEL` in `wrangler.toml` (for a fine-tune, the base model there and the adapter in `SPARK_AI_LORA`) and deploy. Still open: making that model (its own project). `node scripts/training-data.mjs > ideas.jsonl` gathers the voted-up ideas to train it on. The name (Flint) and icon are chosen; the store still says Thinkpond until the next version goes out.
 
 ## Ingested 2026-11-29
 
@@ -48,7 +50,8 @@ Only what is still open. History lives in git and `docs/CHANGELOG.md`. The loop 
 - [ ] (Note "Melete") Refresh app and promote. Store check 2026-12-23: iOS 3.2 is live and 3.3 has not been sent yet; Mac 3.2 is live. The launch drafts in `launch/` now match the app (new ideas every day, Build it on the web) and link to flint.jaybulb.com (2026-12-28). Still open: sending iOS 3.3 and the promotion steps (Product Hunt post, gallery retake, see 2026-12-17), which are the owner's call.
 
 ## Flint, 2026-12-28
-- [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish.
+- [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish. Open app, Change it and the PDF were checked on a local copy with the real models (2026-12-28).
+- [ ] iPhone and Mac: built apps cannot remember data or save a PDF in the native preview, and there is no Change it. The share link opens them in the browser, where they work. Do this before the next versions go to Apple.
 - [ ] Send the new iPhone and Mac versions to Apple (owner's yes first).
-- [ ] Rewrite the ~108 older wordy AI ideas in the feed.
+- [ ] Rewrite the ~108 older wordy AI ideas in the feed. The code is in: the cron shortens one in each hour that writes no new idea, about six days for all of them. Deploy the site with `npm run deploy`, then the cron with `npx wrangler deploy --config worker/wrangler.jsonc`, and tick this when the cron log stops saying any were wordy.
 - [ ] Project Folder Pack: the built app says its download is ready, but the preview cannot download files. Fix the download.

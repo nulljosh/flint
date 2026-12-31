@@ -9,33 +9,31 @@
     <!-- Single unscoped tag: the media-scoped pair followed the OS setting, so
          the status bar could sit light while the app was in dark mode. theme.js
          keeps this in step with the chosen theme instead. -->
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#1e1e1e">
     <script src="/theme.js"></script>
 <script src="/onboarding.js"></script>
+    <script src="/built-app.js"></script>
+    <script src="/native.js"></script>
     <script src="/webmcp.js" defer></script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <title>Flint</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="/brand/tokens.css">
     <link rel="stylesheet" href="devices.css">
     <style>
         /* Every token below must exist in BOTH blocks: an undefined var() is
            not inherited, it drops the declaration, which is how the light
            theme used to lose the fill on .btn and the avatar circle. */
-        /* brand/BRAND.md: white or true black, cool greys, one accent. */
-        :root[data-theme="dark"] {
-            --bg: #000000; --surface: #1c1c1e; --surface2: #2c2c2e; --surface3: #3a3a3c;
-            --text: #f5f5f7; --text2: rgba(245,245,247,0.62); --text3: rgba(245,245,247,0.62); --text-secondary: rgba(245,245,247,0.62);
-            --border: #38383a; --accent: #F2C94C; --link: #F2C94C; --on-accent: #111111;
-            --modal-bg: rgba(0,0,0,0.75);
+        /* Colours live in brand/tokens.css; these are the names this page uses. */
+        :root, :root[data-theme] {
+            --bg: var(--page); --surface: var(--card); --surface2: var(--raise); --surface3: var(--line);
+            --text: var(--ink); --text2: var(--muted); --text3: var(--muted); --text-secondary: var(--muted);
+            --border: var(--line); --accent: var(--press); --on-accent: var(--press-ink);
         }
-        :root[data-theme="light"] {
-            --bg: #ffffff; --surface: #f5f5f7; --surface2: #e9e9ec; --surface3: #dedee2;
-            --text: #1d1d1f; --text2: rgba(29,29,31,0.62); --text3: rgba(29,29,31,0.62); --text-secondary: rgba(29,29,31,0.62);
-            --border: #DDDDDD; --accent: #F2C94C; --link: #111111; --on-accent: #111111;
-            --modal-bg: rgba(0,0,0,0.4);
-        }
+        :root[data-theme="dark"] { --modal-bg: rgba(0,0,0,0.75); }
+        :root[data-theme="light"] { --modal-bg: rgba(0,0,0,0.4); }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { overflow-x: hidden; }
         body { font-family: var(--font-body, var(--font, -apple-system, BlinkMacSystemFont, system-ui, 'Inter', sans-serif)); font-weight: 400; background: var(--bg); color: var(--text); padding: 20px; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; transition: background 0.2s, color 0.2s; }
@@ -64,14 +62,13 @@
             .auth-btn { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
             .header-left h1 { line-height: 36px; }
         }
-        .idea { background: var(--surface); padding: 24px; border-radius: 28px; display: flex; flex-direction: column; }
+        .idea { background: var(--surface); border: 1px solid var(--border); padding: 24px; border-radius: 28px; display: flex; flex-direction: column; }
         .idea h2, .idea h3 { margin-bottom: 8px; font-size: 22px; line-height: 28px; letter-spacing: -0.015em; }
         .idea p { color: var(--text2); margin-bottom: 16px; font-size: 17px; line-height: 24px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
         .votes { display: flex; gap: 15px; align-items: center; }
         .vote-btn { background: var(--surface2); border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 16px; cursor: pointer; color: var(--text3); font-weight: 700; transition: background 0.15s, color 0.15s; }
         .vote-btn:hover { background: var(--surface3); color: var(--text); }
-        .vote-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .new-btn { position: fixed; bottom: 30px; right: 30px; background: var(--text); color: var(--bg); border: none; padding: 15px 30px; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
+        .new-btn { position: fixed; bottom: 30px; right: 30px; background: var(--accent); color: var(--on-accent); border: none; padding: 15px 30px; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
         .new-btn:hover { transform: translateY(-2px); }
         .new-btn.hidden { display: none; }
         .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--modal-bg); padding: 20px; z-index: 1000; }
@@ -85,11 +82,11 @@
         input, textarea, select { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 8px; font-size: 16px; margin-bottom: 15px; font-family: inherit; }
         textarea { min-height: 100px; }
         button, .btn { font-family: inherit; }
-        .btn { background: var(--text); color: var(--bg); border: none; padding: 12px 24px; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; width: 100%; transition: opacity 0.15s; }
+        .btn { background: var(--accent); color: var(--on-accent); border: none; padding: 12px 24px; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; width: 100%; transition: opacity 0.15s; }
         .btn:hover { opacity: 0.85; }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .close { float: right; font-size: 30px; cursor: pointer; color: var(--text3); background: none; border: 0; padding: 0; line-height: 1; font-family: inherit; }
-        .error { color: #ff453a; font-size: 14px; margin-bottom: 10px; }
+        .error { color: var(--bad); font-size: 14px; margin-bottom: 10px; }
         .success { color: var(--link); font-size: 14px; margin-bottom: 10px; }
         footer { margin-top: 60px; padding: 30px 0 20px; border-top: 1px solid var(--border); color: var(--text3); font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         footer a { color: var(--text3); text-decoration: none; display: inline-block; padding: 12px 4px; }
@@ -126,13 +123,14 @@
         .profile-dropdown-item.danger { color: #ff453a; }
         .profile-dropdown-item.danger:hover { background: rgba(255, 69, 58, 0.1); }
 
-        /* Controls inside a grey card sit on the page colour. */
-        .idea .vote-btn, .idea .comment, .idea input, .idea select, .idea .sort-btn:not(.active) { background: var(--bg); }
+        /* Fields inside a card sit on the page colour. */
+        .idea .comment, .idea input, .idea select, .idea .sort-btn:not(.active) { background: var(--bg); }
 
         /* Cards and comments */
         .idea { cursor: pointer; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .idea:hover { transform: translateY(-2px); }
         .comment-count { color: var(--text3); font-size: 13px; margin-left: auto; }
+        .comment-count:empty { display: none; }
         .comments-section { margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px; display: none; }
         .comments-section.open { display: block; }
         .idea.open p { -webkit-line-clamp: unset; }
@@ -148,15 +146,21 @@
         .build-btn + .comment-count { margin-left: 0; }
         .build-art { display: block; width: 160px; height: 160px; object-fit: cover; border-radius: 16px; margin: 12px auto 0; }
         .build-status { text-align: center; font-size: 13px; color: var(--text3); margin-top: 10px; }
-        .build-devices { display: flex; gap: 8px; justify-content: center; margin: 14px 0; }
+        .build-devices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
+        .build-pdf:not(:empty) { text-align: center; margin: 14px 0; }
+        .build-pdf .btn { display: inline-flex; align-items: center; width: auto; min-height: 44px; padding: 0 24px; text-decoration: none; }
+        .build-link { display: inline-flex; align-items: center; text-decoration: none; }
         .build-frame .device-screen { background: #fff; }
         .device-screen iframe { position: absolute; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
+        .license summary { cursor: pointer; min-height: 44px; line-height: 44px; text-align: center; font-size: 13px; color: var(--text3); }
         .license-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
         .license-row input, .license-row select { flex: 1; min-width: 140px; width: auto; margin: 0; font-size: 14px; padding: 10px; }
         .license-row .btn { width: auto; padding: 10px 18px; font-size: 14px; }
         .license-note { font-size: 12px; color: var(--text3); margin-top: 8px; }
 
-        .sort-group { display: flex; gap: 8px; max-width: 680px; margin: 20px auto 24px; }
+        /* A Mac segmented control: a grey track, the picked side in blue. */
+        .sort-group { display: flex; width: fit-content; gap: 2px; margin: 20px auto 24px max(0px, calc(50% - 340px)); padding: 2px; border-radius: 999px; background: var(--surface2); }
+        .sort-group .sort-btn:not(.active) { background: transparent; border-color: transparent; }
         .sort-btn {
             min-height: 44px;
             padding: 0 20px;
@@ -175,13 +179,7 @@
         }
         #feed.ranked { counter-reset: rank; }
         #feed.ranked .idea h2::before { counter-increment: rank; content: counter(rank) ". "; color: var(--text3); }
-        /* Selected chips are flat yellow with black text. */
-        .sort-btn.active {
-            background: var(--accent);
-            backdrop-filter: blur(10px);
-            border-color: var(--accent);
-            color: var(--on-accent);
-        }
+        .sort-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
         /* Apple Liquid Glass -- post cards */
         .post {
             background: var(--surface);
@@ -244,8 +242,8 @@
                 <div id="loginForm">
                     <h2 style="margin-bottom:20px">Login</h2>
                     <div id="loginError" class="error"></div>
-                    <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:#24292e;color:#fff;text-decoration:none;margin-bottom:12px">Sign in with GitHub</a>
-                    <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:#000;color:#fff;text-decoration:none;margin-bottom:12px">Sign in with Apple</a>
+                    <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:var(--surface2);color:var(--text);text-decoration:none;margin-bottom:12px">Sign in with GitHub</a>
+                    <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:var(--text);color:var(--bg);text-decoration:none;margin-bottom:12px">Sign in with Apple</a>
                     <div style="text-align:center;color:var(--text3);font-size:13px;margin-bottom:12px">or</div>
                     <input type="text" id="loginUsername" placeholder="Username">
                     <input type="password" id="loginPassword" placeholder="Password">
@@ -266,8 +264,8 @@
                 <h2 style="margin-bottom:20px">Register</h2>
                 <div id="registerError" class="error"></div>
                 <div id="registerSuccess" class="success"></div>
-                <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:#24292e;color:#fff;text-decoration:none;margin-bottom:12px">Sign up with GitHub</a>
-                <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:#000;color:#fff;text-decoration:none;margin-bottom:12px">Sign up with Apple</a>
+                <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:var(--surface2);color:var(--text);text-decoration:none;margin-bottom:12px">Sign up with GitHub</a>
+                <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:var(--text);color:var(--bg);text-decoration:none;margin-bottom:12px">Sign up with Apple</a>
                 <div style="text-align:center;color:var(--text3);font-size:13px;margin-bottom:12px">or</div>
                 <input type="text" id="registerUsername" placeholder="Username">
                 <input type="email" id="registerEmail" placeholder="Email (optional)">
@@ -294,6 +292,7 @@
             <input type="text" id="title" placeholder="Title">
             <textarea id="content" placeholder="Describe your idea..." maxlength="500" oninput="updateCharCount()"></textarea>
             <div id="charCount" style="font-size:12px;color:var(--text-secondary);text-align:right;margin-top:-10px;margin-bottom:10px">0 / 500</div>
+            <p style="font-size:13px;color:var(--text3);margin-bottom:14px">Your idea is posted under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener" style="color:var(--text2)">Apache 2.0</a>, so anyone can build it.</p>
             <button class="btn" onclick="submitIdea()">Submit</button>
         </div>
     </div>
@@ -333,7 +332,7 @@
     </div>
 
     <footer>
-        <span>&copy; 2026 Flint. All rights reserved.</span>
+        <span>&copy; 2026 Joshua Trommel. Ideas and code are <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>.</span>
         <span>
             <a href="https://github.com/nulljosh/flint" target="_blank">GitHub</a>
             &nbsp;&middot;&nbsp;
@@ -596,23 +595,21 @@
 
         function renderIdea(p) {
             const commentCount = (window.commentCounts && window.commentCounts[p.id]) || 0;
-            // Set when the schedule already built this idea. Only the key is used, so the link stays on this site.
-            const built = /\/try\?k=([\w-]{12})$/.exec(p.linkedRepo || '');
             return `
                 <div class="idea" onclick="toggleComments('${p.id}', event)">
                     <h2>${escapeHtml(p.title)}</h2>
                     <p>${escapeHtml(p.content)}</p>
-                    ${built ? `<a href="/try?k=${built[1]}" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;color:var(--link)">Try the app</a>` : ''}
                     <div class="votes">
-                        <button class="vote-btn" onclick="vote('${p.id}','up'); event.stopPropagation();" ${!isLoggedIn() ? 'disabled' : ''}>&#9650;</button>
+                        <button class="vote-btn" aria-label="Vote up" onclick="vote('${p.id}','up'); event.stopPropagation();">&#9650;</button>
                         <span style="font-weight:600">${p.score || 0}</span>
-                        <button class="vote-btn" onclick="vote('${p.id}','down'); event.stopPropagation();" ${!isLoggedIn() ? 'disabled' : ''}>&#9660;</button>
-                        ${String(p.id).startsWith('seed-') ? '' : `<button class="btn build-btn" onclick="startBuild('${p.id}'); event.stopPropagation();">Build it</button>`}
+                        <button class="vote-btn" aria-label="Vote down" onclick="vote('${p.id}','down'); event.stopPropagation();">&#9660;</button>
+                        ${String(p.id).startsWith('seed-') ? '' : `<button class="btn build-btn" onclick="startBuild('${p.id}'); event.stopPropagation();">${appKey(p) ? 'Open app' : 'Build it'}</button>`}
                         <span class="comment-count" id="count-${p.id}">${commentLabel(commentCount)}</span>
                     </div>
                     <div class="comments-section" id="comments-${p.id}" onclick="event.stopPropagation()">
                         <div id="prior-${p.id}" data-q="${escapeHtml(p.title)}" style="margin-bottom:16px"></div>
                         <div id="build-${p.id}" style="margin-bottom:16px"></div>
+                        ${p.license ? '<div style="font-size:12px;color:var(--text3);margin-bottom:16px">This idea is <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener" style="color:var(--text2)">Apache 2.0</a>. Anyone can build it.</div>' : ''}
                         <div id="comments-list-${p.id}"></div>
                         ${isLoggedIn() ? `
                         <div class="comment-input-row">
@@ -669,19 +666,52 @@
             return data;
         }
 
-        // One click from the card: open it and build.
+        // Every version you made of an app, oldest first: { postId: [key] }. The apps themselves live on the server.
+        function myApps() { try { return JSON.parse(localStorage.getItem('spark_apps')) || {}; } catch { return {}; } }
+        function saveVersions(id, keys) {
+            const all = myApps();
+            all[id] = keys.slice(-20);
+            try { localStorage.setItem('spark_apps', JSON.stringify(all)); } catch {}
+        }
+        // Your own version first, then the one on the idea. Only the key is used, so the link stays on this site.
+        function appKey(p) {
+            const mine = myApps()[p.id];
+            const built = /\/try\?k=([\w-]{12})$/.exec(p.linkedRepo || '');
+            return (mine && mine[mine.length - 1]) || (built && built[1]) || null;
+        }
+
+        // One click from the card: open the app, or build it when there is none yet.
         function startBuild(id) {
-            if (!isLoggedIn()) { showAuthModal(); return; }
+            const key = appKey((window.feedPosts || []).find(p => p.id === id) || { id });
+            if (!key && !isLoggedIn()) { showAuthModal(); return; }
             const section = document.getElementById('comments-' + id);
             if (!section.classList.contains('open')) {
                 section.classList.add('open');
                 section.closest('.idea').classList.add('open');
                 loadComments(id); loadPriorArt(id);
             }
-            buildIdea(id);
+            if (key) openApp(id, key); else buildIdea(id);
+        }
+
+        async function openApp(id, key) {
+            const box = document.getElementById('build-' + id);
+            if (box.dataset.busy) return;
+            if (box.querySelector('.build-frame')) { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+            box.dataset.busy = '1';
+            box.innerHTML = '<div class="build-status" role="status">Opening the app.</div>';
+            try {
+                const res = await fetch(`${API_BASE}/api/ai?type=app&k=${encodeURIComponent(key)}`);
+                if (!res.ok) throw new Error(res.status === 404 ? 'That app is not here any more.' : 'The app did not open. Try again.');
+                const app = await res.json();
+                showApp(id, { html: app.html, share: key, root: app.root || key });
+            } catch (e) {
+                box.innerHTML = `<div class="error" role="alert"></div><button class="sort-btn" onclick="buildIdea('${id}')">Build it again</button>`;
+                box.querySelector('.error').textContent = e.message;
+            } finally { delete box.dataset.busy; }
         }
 
         async function buildIdea(id) {
+            if (!isLoggedIn()) { showAuthModal(); return; }
             const box = document.getElementById('build-' + id);
             if (box.dataset.busy) return;
             box.dataset.busy = '1';
@@ -697,29 +727,104 @@
             }).catch(() => {});
             try {
                 const made = await aiCall('build', { id });
-                builds[id] = made.html;
-                status.remove();
-                box.insertAdjacentHTML('beforeend', `
-                    <div class="build-devices">${Object.entries(DEVICES).map(([k, d]) => `<button class="sort-btn" data-device="${k}" onclick="showDevice('${id}','${k}')">${d.name}</button>`).join('')}</div>
-                    <div class="build-frame"></div>
-                    ${made.share ? `<button class="btn build-btn" style="margin:0 0 12px" onclick="shareBuild(this,'${made.share}')">Copy share link</button>` : ''}
-                    <div class="license-row">
-                        <input type="text" aria-label="Your name" placeholder="Your name" maxlength="80">
-                        <select aria-label="Licence">
-                            <option value="own">Keep all rights</option>
-                            <option value="mit">Let anyone use it (MIT)</option>
-                        </select>
-                        <button class="btn" onclick="licenseIdea('${id}')">License it</button>
-                    </div>
-                    <div class="error" role="alert"></div>
-                    <div class="license-note">Pro. Downloads your app with a licence notice inside. It does not register a copyright, and work written by AI may not be protected.</div>
-                    <button class="sort-btn" style="margin-top:10px" onclick="buildIdea('${id}')">Build it again</button>`);
-                showDevice(id, window.innerWidth < 640 ? 'iphone' : 'mac');
+                if (made.share) saveVersions(id, [...(myApps()[id] || []), made.share]);
+                showApp(id, made);
             } catch (e) {
                 status.className = 'error';
                 status.textContent = e.message;
                 status.insertAdjacentHTML('afterend', `<button class="sort-btn" onclick="buildIdea('${id}')">Try again</button>`);
             } finally { delete box.dataset.busy; }
+        }
+
+        // The app, with everything you can do to it.
+        function showApp(id, made) {
+            const box = document.getElementById('build-' + id);
+            builds[id] = made;
+            const older = made.share && (myApps()[id] || []).indexOf(made.share) > 0;
+            box.innerHTML = `
+                <div class="build-devices">${Object.entries(DEVICES).map(([k, d]) => `<button class="sort-btn" data-device="${k}" onclick="showDevice('${id}','${k}')">${d.name}</button>`).join('')}</div>
+                <div class="build-frame"></div>
+                <div class="build-pdf"></div>
+                ${made.share ? `
+                <div class="comment-input-row">
+                    <input type="text" aria-label="What to change" placeholder="Change something, like: bigger buttons" maxlength="500" onkeydown="if(event.key==='Enter')changeApp('${id}')">
+                    <button class="btn build-change" onclick="changeApp('${id}')">Change it</button>
+                </div>` : ''}
+                <div class="error build-error" role="alert"></div>
+                <div class="build-devices">
+                    ${older ? `<button class="sort-btn" onclick="undoChange('${id}')">Undo last change</button>` : ''}
+                    ${made.share ? `<a class="sort-btn build-link" href="/try?k=${made.share}">Full screen</a><button class="sort-btn" onclick="shareBuild(this,'${made.share}')">Copy share link</button>` : ''}
+                    <button class="sort-btn" onclick="buildIdea('${id}')">Start over</button>
+                </div>
+                <details class="license"><summary>Get it for iPhone, Mac and Android</summary>
+                <div class="license-row">
+                    <input type="text" aria-label="Your name" placeholder="Your name" maxlength="80">
+                    <select aria-label="Licence">
+                        <option value="own">Keep all rights</option>
+                        <option value="apache">Let anyone use it (Apache 2.0)</option>
+                        <option value="mit">Let anyone use it (MIT)</option>
+                    </select>
+                    <select class="get-kind" aria-label="What to download">
+                        <option value="apple">iPhone, iPad and Mac (Xcode project)</option>
+                        <option value="android">Android (Android Studio project)</option>
+                        <option value="web">Web page</option>
+                    </select>
+                    <button class="btn" onclick="licenseIdea('${id}')">Download</button>
+                </div>
+                <div class="error license-error" role="alert"></div>
+                <div class="license-note">Pro. Windows and Linux need no download: open Full screen, then install it from the browser's menu. Your download has a licence notice inside. It does not register a copyright, and work written by AI may not be protected.</div>
+                </details>`;
+            showDevice(id, window.innerWidth < 640 ? 'iphone' : 'mac');
+            const button = box.closest('.idea').querySelector('.votes .build-btn');
+            if (button && made.share) button.textContent = 'Open app';
+        }
+
+        async function changeApp(id) {
+            if (!isLoggedIn()) { showAuthModal(); return; }
+            const box = document.getElementById('build-' + id);
+            const input = box.querySelector('.comment-input-row input');
+            const button = box.querySelector('.build-change');
+            const error = box.querySelector('.build-error');
+            const change = input.value.trim();
+            if (!change || box.dataset.busy) return;
+            box.dataset.busy = '1';
+            error.textContent = '';
+            input.disabled = button.disabled = true;
+            button.textContent = 'Changing';
+            const before = builds[id], from = before.share;
+            try {
+                const made = await aiCall('build', { id, from, change });
+                let lost = false;
+                if (made.share) {
+                    await BuiltApp.carry(before, made.share).catch(() => { lost = true; });
+                    const keys = myApps()[id] || [];
+                    const at = keys.indexOf(from);
+                    saveVersions(id, [...(at < 0 ? [from] : keys.slice(0, at + 1)), made.share]);
+                }
+                showApp(id, made);
+                if (lost) box.querySelector('.build-error').textContent = 'What you typed in could not be copied over. Undo last change brings it back.';
+            } catch (e) {
+                error.textContent = e.message;
+                input.disabled = button.disabled = false;
+                button.textContent = 'Change it';
+            } finally { delete box.dataset.busy; }
+        }
+
+        async function undoChange(id) {
+            const box = document.getElementById('build-' + id);
+            if (box.dataset.busy) return;
+            const keys = myApps()[id] || [];
+            const back = keys[keys.indexOf(builds[id].share) - 1];
+            if (!back) return;
+            const error = box.querySelector('.build-error');
+            box.dataset.busy = '1';
+            try {
+                const res = await fetch(`${API_BASE}/api/ai?type=app&k=${encodeURIComponent(back)}`);
+                if (!res.ok) throw new Error('The older version did not open. Try again.');
+                const app = await res.json();
+                saveVersions(id, keys.slice(0, keys.indexOf(back) + 1));
+                showApp(id, { html: app.html, share: back, root: app.root || back });
+            } catch (e) { error.textContent = e.message; } finally { delete box.dataset.busy; }
         }
 
         async function shareBuild(button, key) {
@@ -744,13 +849,16 @@
             screen.className = 'device-screen';
             if (key === 'mac') screen.style.aspectRatio = '16 / 10';
             const frame = document.createElement('iframe');
-            // Downloads so a built app can save its file. The shared /try page stays without them.
+            // Downloads so a built app can save its file. The shared /try page only hands out PDFs (built-app.js).
             frame.setAttribute('sandbox', 'allow-scripts allow-downloads');
             frame.title = 'Working version of this idea on ' + d.name;
-            frame.srcdoc = builds[id];
+            frame.srcdoc = builds[id].html;
             screen.appendChild(frame);
             device.appendChild(screen);
             holder.replaceChildren(device);
+            BuiltApp.connect(frame, builds[id],
+                link => { link.className = 'btn'; box.querySelector('.build-pdf').replaceChildren(link); },
+                text => { box.querySelector('.build-error').textContent = text; });
             const scale = screen.clientWidth / d.width;
             const top = screen.clientHeight * d.top;
             frame.style.cssText = `top:${top}px;width:${d.width}px;height:${(screen.clientHeight - top) / scale}px;transform:scale(${scale})`;
@@ -763,15 +871,17 @@
         async function licenseIdea(id) {
             const box = document.getElementById('build-' + id);
             const row = box.querySelector('.license-row');
-            const errorEl = box.querySelector('.error');
+            const errorEl = box.querySelector('.license-error');
             const btn = row.querySelector('button');
             errorEl.textContent = '';
             btn.disabled = true;
             try {
-                const { html } = await aiCall('license', { html: builds[id], name: row.querySelector('input').value, license: row.querySelector('select').value });
+                const { html } = await aiCall('license', { html: builds[id].html, name: row.querySelector('input').value, license: row.querySelector('select').value });
+                const kind = row.querySelector('.get-kind').value;
+                const { file, name } = await NativeApp.pack(kind, html, box.closest('.idea').querySelector('h2').textContent);
                 const a = document.createElement('a');
-                a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-                a.download = (box.closest('.idea').querySelector('h2').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'app') + '.html';
+                a.href = URL.createObjectURL(file);
+                a.download = name;
                 a.click();
                 URL.revokeObjectURL(a.href);
             } catch (e) {
@@ -957,7 +1067,7 @@
 
         function setSortMode(mode, e) {
             window.sortMode = mode;
-            document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.sort-group .sort-btn').forEach(b => b.classList.remove('active'));
             (e || event).target.classList.add('active');
             load();
         }

@@ -13,7 +13,7 @@ mkdir -p dist
 
 # Everything the site serves lives in web/, including the Pages control file _headers.
 # No _redirects: app.html has no client-side router, so unknown paths correctly 404.
-cp web/* dist/
+cp -R web/* dist/
 # The landing reads its version from package.json.
 cp package.json dist/
 mkdir -p dist/brand && cp brand/mark.svg brand/tokens.css dist/brand/
@@ -21,6 +21,16 @@ mkdir -p dist/brand && cp brand/mark.svg brand/tokens.css dist/brand/
 # Optional directories — only copied when present.
 # Guarded with `|| true` so a missing dir doesn't trip `set -e`.
 if [ -d screenshots ]; then cp -R screenshots dist/; fi
+
+# The iPhone, Mac and Android projects people download, as one file of { path: text }.
+node -e '
+  const fs = require("fs"), path = require("path"), out = {};
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+    const p = path.join(d, e.name);
+    if (/^(build|\.gradle|\.DS_Store|xcuserdata|project\.yml)$/.test(e.name)) return;
+    if (e.isDirectory()) walk(p); else out[path.relative("shells", p)] = fs.readFileSync(p, "utf8");
+  });
+  walk("shells"); fs.writeFileSync("dist/shells.json", JSON.stringify(out));'
 
 echo "dist/ built:"
 find dist -type f | sort | sed 's/^/  /'

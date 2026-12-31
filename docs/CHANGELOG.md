@@ -2,7 +2,23 @@
 
 ## [Unreleased]
 
-- Each of the five scheduled ideas a day is now built into a small working app too. On the web its card has a Try the app link, no account needed.
+## [3.4.0] - 2026-12-30
+
+- Every idea is now Apache 2.0, automatically. The idea, the New Idea screen, the Markdown export, the API and the terms all say so.
+- Flint's own code moves from MIT to Apache 2.0. Copies you already have stay MIT.
+- Web, Pro: Apache 2.0 is one of the licences you can put on a built app.
+- Landing: the live app stays in the hero on small windows and phones, instead of sitting below the buttons.
+- New colours everywhere: system greys, white cards and system blue buttons, like a Mac app. Text is easier to read.
+- Web: the vote arrows ask you to sign in instead of doing nothing.
+- The trailer and share picture are recut in the new colours.
+- The watch app ships inside the iPhone app.
+
+- Web: change a built app by saying what you want different. Undo takes the last change back.
+- Web: your apps stay on their cards. Open app brings one back after a reload, and building your own idea puts the app on its card for everyone.
+- Web, Pro: download any built app as an Xcode project for iPhone, iPad and Mac, or an Android Studio project. Windows and Linux can install it from its link, and it then opens with no signal.
+- Web: built apps can use your photos, remember what you put in them, and save a PDF. What you put in stays in your browser.
+
+- Each of the five scheduled ideas a day is now built into a small working app too. On the web its card says Open app, no account needed.
 - Every built app is saved and has a share link that opens it without an account.
 - Mac: Create and Brainstorm are one simple column instead of a settings form.
 - The footer scene answers touch. Log in and Sign up sit top right, and the live demo is part of the hero.

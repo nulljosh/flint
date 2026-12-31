@@ -1,6 +1,6 @@
 {
   "name": "flint",
-  "version": "3.1.1",
+  "version": "3.4.0",
   "description": "Flint: a new idea every morning, voted on and checked against the App Store",
   "keywords": [
     "idea-sharing",
@@ -15,7 +15,7 @@
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name sparkjar"
   },
   "author": "Joshua Trommel",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "jsonwebtoken": "^9.0.3"

@@ -2,7 +2,7 @@
 
 # Flint
 
-![version](https://img.shields.io/badge/version-3.1.1-blue) [![tests](https://github.com/nulljosh/flint/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/flint/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-3.4-blue) [![tests](https://github.com/nulljosh/flint/actions/workflows/test.yml/badge.svg)](https://github.com/nulljosh/flint/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
 A feed of ideas that people post, vote on and argue about. New ones show up on their own every day, each with a build spec and a plan already written. One button turns an idea into a working app.
 
@@ -20,4 +20,4 @@ npm test
 
 [Whitepaper](docs/WHITEPAPER.md) · [API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/roadmap.md) · [Contributing](.github/CONTRIBUTING.md)
 
-MIT. See [LICENSE](LICENSE).
+Apache 2.0, and so is every idea on Flint. See [LICENSE](LICENSE).

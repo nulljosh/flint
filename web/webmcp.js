@@ -85,7 +85,8 @@
             inputSchema: { type: 'object', properties: {} },
             execute: async () => {
                 if (!token()) return { signedIn: false };
-                const user = JSON.parse(localStorage.getItem('spark_user') || 'null');
+                let user = null;
+                try { user = JSON.parse(localStorage.getItem('spark_user')); } catch {}
                 return { signedIn: true, user };
             }
         },

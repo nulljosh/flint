@@ -2,7 +2,7 @@
 
 # Flint macOS
 
-![version](https://img.shields.io/badge/version-3.1-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-3.1-blue) ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
 Native Mac app for [Flint](https://melete.jaybulb.com), the idea forum. Built with SwiftUI for macOS 14 and later.
 
@@ -28,4 +28,4 @@ The API it calls is described in [docs/API.md](../docs/API.md). The full layout 
 
 ## License
 
-MIT 2026, Joshua Trommel
+Apache 2.0, copyright 2026 Joshua Trommel

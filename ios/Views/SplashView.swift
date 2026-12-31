@@ -23,8 +23,8 @@ struct SplashView: View {
                         .offset(y: stoneIn ? 0 : 12)
                     Image("SplashFire")
                         .resizable()
-                        .foregroundStyle(Color(hex: "F2C94C"))
-                        .shadow(color: Color(hex: "F2C94C").opacity(lit ? 0.7 : 0), radius: lit ? 18 : 0)
+                        .foregroundStyle(Color.blue)
+                        .shadow(color: Color.blue.opacity(lit ? 0.7 : 0), radius: lit ? 18 : 0)
                         .scaleEffect(lit ? 1 : 0.96, anchor: .center)
                         .opacity(lit ? 1 : 0)
                 }

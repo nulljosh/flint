@@ -10,7 +10,7 @@ final class PaywallTests: XCTestCase {
         store.clearTransactions()
         store.disableDialogs = true
         let app = XCUIApplication()
-        app.launchArguments += ["UITEST_PAYWALL", "-tutorial_done", "YES", "-daily_idea", "NO", "-whats_new_seen_version", "3.2"]
+        app.launchArguments += ["UITEST_PAYWALL", "-tutorial_done", "YES", "-daily_idea", "NO"]
         app.launch()
         // One whole snapshot every few seconds: a live query times out on a slow CI simulator.
         var screen = ""
