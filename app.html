@@ -662,6 +662,11 @@
                 body: JSON.stringify(body)
             });
             const data = await res.json().catch(() => ({}));
+            // A sign-in lasts a week. After that the page still looks signed in, so ask again.
+            if (res.status === 401) {
+                clearAuth(); updateAuthUI(); showAuthModal();
+                throw new Error('You were signed out. Sign in and try again.');
+            }
             if (!res.ok) throw Object.assign(new Error(data.error || 'That did not work. Try again.'), { pro: data.pro });
             return data;
         }
