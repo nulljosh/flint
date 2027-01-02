@@ -250,6 +250,71 @@ describe('Sign in with Apple on the web', () => {
   });
 });
 
+describe('Sign in with Google', () => {
+  const crypto = require('crypto');
+  const jwt = require('jsonwebtoken');
+  const auth = require('../api/auth');
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'google-test' };
+  const idToken = (claims = {}) => jwt.sign(
+    { iss: 'https://accounts.google.com', aud: '337798947774-5r4r4ac0f7l10ctimfcig7v8t38ddq4d.apps.googleusercontent.com', sub: 'g1', email: 'muse@example.com', email_verified: true, ...claims },
+    privateKey.export({ type: 'pkcs8', format: 'pem' }),
+    { algorithm: 'RS256', keyid: 'google-test', expiresIn: 600 }
+  );
+  const post = body => adapt(auth, {
+    request: new Request('https://flint.jaybulb.com/api/auth/google', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+    env: {}
+  });
+  let savedKey, writes, found;
+
+  beforeEach(() => {
+    savedKey = process.env.SPARK_SERVICE_KEY;
+    process.env.SPARK_SERVICE_KEY = 'svc';
+    writes = [];
+    found = [];
+    vi.stubGlobal('fetch', vi.fn(async (url, init = {}) => {
+      if (String(url).includes('googleapis.com')) return Response.json({ keys: [jwk] });
+      if (init.method === 'POST' || init.method === 'PATCH') {
+        writes.push({ method: init.method, body: JSON.parse(init.body) });
+        return Response.json([{ id: 9, ...JSON.parse(init.body) }]);
+      }
+      return Response.json(String(url).includes('email=eq.') ? found : []);
+    }));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    if (savedKey === undefined) delete process.env.SPARK_SERVICE_KEY;
+    else process.env.SPARK_SERVICE_KEY = savedKey;
+  });
+
+  it('makes an account the first time', async () => {
+    const res = await post({ idToken: idToken({ given_name: 'Ada', family_name: 'L' }) });
+    expect(res.status).toBe(200);
+    expect((await res.json()).username).toBe('AdaL');
+    expect(writes[0].body).toMatchObject({ email: 'muse@example.com', verified: true, password_hash: null });
+    expect(writes[0].body).not.toHaveProperty('apple_id');
+  });
+
+  it('finds the account you have, and drops a password nobody proved', async () => {
+    found = [{ id: 1, user_id: 'u1', username: 'muse', verified: 1 }];
+    expect((await (await post({ idToken: idToken() })).json()).username).toBe('muse');
+    expect(writes).toEqual([]);
+    found = [{ id: 1, user_id: 'u1', username: 'muse', verified: 0 }];
+    await post({ idToken: idToken() });
+    expect(writes[0].body).toEqual({ verified: true, password_hash: null, password_salt: null });
+  });
+
+  it('refuses other apps, unproven emails and a wrong nonce', async () => {
+    for (const claims of [{ aud: 'someone.else' }, { iss: 'https://evil.example' }, { email_verified: false }, { email: undefined }, { nonce: 'abc' }]) {
+      expect((await post({ idToken: idToken(claims) })).status).toBe(401);
+    }
+    const nonce = crypto.createHash('sha256').update('plain').digest('hex');
+    expect((await post({ idToken: idToken({ nonce }), nonce: 'plain' })).status).toBe(200);
+    expect((await post({ idToken: 'junk' })).status).toBe(401);
+    expect((await post({})).status).toBe(400);
+  });
+});
+
 describe('Log out', () => {
   const auth = require('../api/auth');
   const logout = method => adapt(auth, { request: new Request('https://flint.jaybulb.com/api/auth/logout', { method }), env: {} });
