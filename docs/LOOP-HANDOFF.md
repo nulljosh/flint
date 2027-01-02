@@ -20,7 +20,7 @@ Rules that bite:
 
 ## Where things stand
 
-- Main is at 61779a2 (PR 206), live on flint.jaybulb.com: Google sign-in and the new sign-in box. Checked live: password sign-in works, the Google button opens Google, a bad token is refused. Nobody has signed in with a real Google account yet.
+- Main has PR 206 and the privacy wording after it, live on flint.jaybulb.com: Google sign-in and the new sign-in box. Checked live: password sign-in works, the Google button opens Google, a bad token is refused. Nobody has signed in with a real Google account yet.
 - The web button is a frame from `atlin.jaybulb.com/google` (`public/google.html` in the atlin repo, PR 63, live). Don't remove that page.
 - Deploy from a checkout on `main`. From any other state Cloudflare makes a preview and the live site stays old. `npx wrangler pages deploy dist --project-name sparkjar --branch main` is the safe form.
 - Flint 4.0 is draft PR 195 on branch `v4`, with main merged in.

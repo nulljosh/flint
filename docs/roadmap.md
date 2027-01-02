@@ -6,7 +6,6 @@ Only what is still open. History lives in git and `docs/CHANGELOG.md`. The plan 
 - [ ] Build the Mac app with the new shared sign-in screen (`ios/Views/AuthSheet.swift`) and look at it.
 - [ ] Google sign-in, the whole way once: on the web, on iPhone and on Mac, with a real Google account. Everything up to Google's own page is live and checked.
 - [ ] iPhone: take a photo with the camera inside an app you built. The simulator has no camera, so this needs a real phone.
-- [ ] QA every web screen again, light and dark, desktop and phone.
 - [ ] Launch colour: the simulator shows a white launch frame before the splash although `UILaunchScreen` names `LaunchBackground`. Check on a phone.
 - [ ] Send the new iPhone and Mac versions to Apple (Joshua's yes first).
 
