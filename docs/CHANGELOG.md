@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Web: signing in with GitHub finishes on flint.jaybulb.com. If your sign-in has run out, Build it asks you to sign in again.
+- Web: Logout also clears the login cookie, so nothing on that browser can still act as you.
 
 ## [3.4.0] - 2026-12-30
 

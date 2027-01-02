@@ -250,6 +250,18 @@ describe('Sign in with Apple on the web', () => {
   });
 });
 
+describe('Log out', () => {
+  const auth = require('../api/auth');
+  const logout = method => adapt(auth, { request: new Request('https://flint.jaybulb.com/api/auth/logout', { method }), env: {} });
+
+  it('clears the login cookie, and only on POST', async () => {
+    const res = await logout('POST');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('set-cookie')).toMatch(/^spark_session=; Path=\/; Max-Age=0/);
+    expect((await logout('GET')).status).toBe(405);
+  });
+});
+
 describe('Sign in with GitHub on the web', () => {
   const auth = require('../api/auth');
   const callback = (host, headers = {}) => adapt(auth, {

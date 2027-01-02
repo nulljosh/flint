@@ -95,6 +95,10 @@ Redirects to GitHub to start OAuth. Returns `501` if `GITHUB_CLIENT_ID` is not s
 
 Where GitHub sends the user back. The callback is registered on `melete.jaybulb.com`, which still serves it. Older app builds call that host too, so keep it up.
 
+### `POST /api/auth/logout`
+
+Clears the `spark_session` cookie. A token the caller kept still works until it expires.
+
 ### `POST /api/auth/delete-account`: auth
 
 Deletes the signed-in account and its data.
