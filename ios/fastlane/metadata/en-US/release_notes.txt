@@ -1,3 +1,3 @@
 Flint Pro is new: 20 brainstorms a day instead of one, and your new ideas stay at the top of the feed for 24 hours. The first 3 days are free. Reading, posting, voting and comments stay free.
 
-A simpler feed, too. Each card shows the title, the pitch and the votes, with one switch between New and Trending. Open a card to see if the idea is already on the App Store, then read the comments. Posting a new idea now takes just a title and a description.
+A simpler feed, too. Each card shows the title, the pitch and the votes, with one switch between New and Top. Open a card to see if the idea is already on the App Store, then read the comments. Posting a new idea now takes just a title and a description.
