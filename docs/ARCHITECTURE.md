@@ -85,7 +85,7 @@ Each file is a handler. `functions/api/[[route]].js` maps the URL to it. Every r
 | `auth/apple.js` | Verifies a Sign in with Apple identity token from the native apps. |
 | `auth/apple-web.js` | Sign in with Apple on the web: the redirect to Apple and its callback. Off until `APPLE_SERVICES_ID` is set. |
 | `auth/github.js` | Starts GitHub OAuth. |
-| `auth/github-callback.js` | Finishes GitHub OAuth. Runs on `melete.jaybulb.com`, which must stay up for older app builds. |
+| `auth/github-callback.js` | Finishes GitHub OAuth. GitHub returns to `melete.jaybulb.com`, which passes it on to `flint.jaybulb.com` to sign in there. The old host must stay up. |
 | `auth/delete-account.js` | Deletes the signed-in account. |
 
 ## Web function entry (`functions/`)
