@@ -1,21 +1,21 @@
 # Flint API
 
-Base URL: `https://melete.jaybulb.com`
+Base URL: `https://flint.jaybulb.com`
 
 One Cloudflare Pages Function, `functions/api/[[route]].js`, takes every `/api/*` request and hands it to the matching handler in `api/`. Responses are JSON. Errors look like `{ "error": "message" }` with the matching status code.
 
-CORS allows only `https://melete.jaybulb.com`. Server-to-server calls are not affected by that.
+CORS allows only `https://flint.jaybulb.com`. Server-to-server calls are not affected by that.
 
 ## Authentication
 
 Log in, then send the token as a bearer header.
 
 ```bash
-TOKEN=$(curl -s -X POST https://melete.jaybulb.com/api/auth/login \
+TOKEN=$(curl -s -X POST https://flint.jaybulb.com/api/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"username":"you","password":"..."}' | jq -r .token)
 
-curl -H "Authorization: Bearer $TOKEN" https://melete.jaybulb.com/api/notifications
+curl -H "Authorization: Bearer $TOKEN" https://flint.jaybulb.com/api/notifications
 ```
 
 Routes marked **auth** return `401` without a token. Two routes are rate limited and return `429` when the limit is hit:
@@ -83,6 +83,10 @@ Body: `token`, `password`. Sets the new password. Limited to 10 a minute per IP.
 
 Body: `identityToken`, plus optional `fullName` and `email`. Verifies a Sign in with Apple token from the native apps. Returns `{ token, username, userId }`, the same shape as login. The token's audience must match the app's bundle ID.
 
+### `POST /api/auth/google`
+
+Sign in or join with Google. Body: `{ "idToken": "...", "nonce": "..." }`. `idToken` is the signed token from Google. `nonce` is only needed when the token was made with one; the token carries its SHA-256. Google must have checked the email. Returns `token`, `username` and `userId`, or 401 if the token is no good.
+
 ### `GET /api/auth/apple-web`
 
 Redirects to Apple to sign in on the web. Apple sends the user back with a `POST` to the same address. Returns `501` if `APPLE_SERVICES_ID` is not set. With `?status=1` it returns `{ enabled }` instead.
@@ -93,7 +97,7 @@ Redirects to GitHub to start OAuth. Returns `501` if `GITHUB_CLIENT_ID` is not s
 
 ### `GET /api/auth/github-callback`
 
-Where GitHub sends the user back. The callback is registered on `melete.jaybulb.com`, which still serves it. Older app builds call that host too, so keep it up.
+Where GitHub sends the user back. The callback is registered on an older host, which still serves it. Older app builds call that host too, so keep it up.
 
 ### `POST /api/auth/logout`
 

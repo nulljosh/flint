@@ -120,6 +120,7 @@ A set of models (`WRITERS` in `api/ai.js`) each pitches an idea and a quick mode
 
 - `POST /api/ai?type=build` with `{id, from, change}` rewrites the app stored under key `from`. The page always comes from our own `BUILDS` store, never from the caller. Your own changes keep the first version's key as `root`, so people's data survives them. A change to someone else's app gets a new one, so their link never opens your data.
 - `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`web/built-app.js`, on `/app.html` and `/try`) does the storing: IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back. It hands out only real PDFs. `PAGE_RULES` in `api/ai.js` tells the model about them. The kit is added on the way out, never stored, so older apps get the current one.
+- On iPhone and Mac, `ios/Views/BuildView.swift` (one file for both apps) answers the same three calls. Keys come from the server, never from the page. Keep its rules in step with `web/built-app.js`.
 - The same place adds a no-network guard (CSP) to every page. Keep it: a built page can hold the person's photos.
 - `shells/` holds the iPhone, Mac and Android projects people download. `scripts/build-static.sh` bundles them into `dist/shells.json`, and `web/native.js` puts in the page, name, id and icon and zips it in the browser. After editing `shells/apple/project.yml`, run `xcodegen generate` there and commit the `.xcodeproj`. Android is pinned to Gradle 9.5.0, because its plugin breaks from 9.6.
 
@@ -129,20 +130,20 @@ Generated with `xcodegen generate` from `project.yml`. Targets iOS 17 and later.
 
 | Path | What it does |
 |---|---|
-| `SparkApp.swift` | App entry point. |
+| `FlintApp.swift` | App entry point. |
 | `ContentView.swift` | Root view. Holds the feed, create, profile and sign-in sheet, plus the shared card and button styles. |
 | `TutorialView.swift`, `WhatsNewSheet.swift` | First-run tour and the what's new sheet. |
 | `View+Glass.swift` | Glass material modifier used on floating controls. |
-| `API/SparkAPI.swift` | HTTP client for the API. |
+| `API/FlintAPI.swift` | HTTP client for the API. |
 | `API/KeychainHelper.swift` | Stores the sign-in token in the Keychain. |
 | `Models/` | `Post`, `Comment`, `User`, `UserProfile`, `IdeaBase`, `RFSEntry`, and `AppState`, the shared observable state. `AppState` also runs the Face ID or Touch ID check. |
 | `Views/PostDetailView.swift`, `Views/CommentsView.swift`, `Views/IdeaBaseView.swift` | Post detail with votes, threaded comments, and Idea Bases. |
 | `Views/AppStoreMatches.swift` | Looks up the closest App Store apps for a brief, from the iTunes Search API. |
-| `SparkTests/` | Unit tests for models, API client, voting and app state. |
+| `FlintTests/` | Unit tests for models, API client, voting and app state. |
 | `UITests/` | Screenshot capture for App Store listings, through fastlane snapshot. |
 | `fastlane/` | Metadata in `metadata/en-US/` and screenshot config. |
 | `scripts/` | `appstore-shots.sh` captures screenshots with simctl. `simplify.sh` creates the standard folders. |
-| `Info.plist`, `PrivacyInfo.xcprivacy`, `Spark.entitlements` | App configuration and privacy manifest. |
+| `Info.plist`, `PrivacyInfo.xcprivacy`, `Flint.entitlements` | App configuration and privacy manifest. |
 
 ## Mac (`macos/`)
 
@@ -150,7 +151,7 @@ Also generated from `project.yml`. Targets macOS 14 and later.
 
 | Path | What it does |
 |---|---|
-| `SparkApp.swift` | App entry point. |
+| `FlintApp.swift` | App entry point. |
 | `ContentView.swift` | Sidebar with Feed, Create and Profile. Shows the sign-in sheet when signed out. Keyboard shortcuts for a new post and refresh. |
 | `Views/FeedView.swift` | Idea grid with pull to refresh. |
 | `Views/PostDetailView.swift`, `Views/CommentsView.swift`, `Views/IdeaBaseView.swift` | Post detail, comments and Idea Bases. |
@@ -167,7 +168,7 @@ Ships inside the iOS app. It has no sign-in screen of its own, so it works from 
 
 | Path | What it does |
 |---|---|
-| `SparkWatchApp.swift`, `ContentView.swift` | Entry point and root view. |
+| `FlintWatchApp.swift`, `ContentView.swift` | Entry point and root view. |
 | `Views/HotFeedView.swift`, `Views/NewFeedView.swift` | Hot and New feeds. |
 | `Views/PostDetailView.swift`, `Views/PostRow.swift` | Post detail and the list row. |
 | `Views/ComposeView.swift` | New idea from the wrist. |

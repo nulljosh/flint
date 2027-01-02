@@ -17,14 +17,14 @@ struct WidgetPost: Codable, Identifiable {
     }
 }
 
-struct SparkStats: Codable {
+struct FlintStats: Codable {
     let totalPosts: Int
     let totalVotes: Int
     let activeUsers: Int
 
-    static let empty = SparkStats(totalPosts: 0, totalVotes: 0, activeUsers: 0)
+    static let empty = FlintStats(totalPosts: 0, totalVotes: 0, activeUsers: 0)
 
-    static let placeholder = SparkStats(totalPosts: 142, totalVotes: 1837, activeUsers: 28)
+    static let placeholder = FlintStats(totalPosts: 142, totalVotes: 1837, activeUsers: 28)
 }
 
 // MARK: - API Response

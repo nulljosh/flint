@@ -58,7 +58,7 @@ struct StatsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "chart.bar.fill")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("Stats")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -78,7 +78,7 @@ struct StatsWidgetView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(entry.stats.yourPosts)")
                         .font(.title2.bold())
-                        .foregroundStyle(Color.sparkBlue)
+                        .foregroundStyle(Color.flintBlue)
                     Text("your posts")
                         .font(.caption)
                         .foregroundStyle(.secondary)

@@ -15,7 +15,7 @@ struct HotFeedView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "flame.fill")
                             .font(.caption2)
-                            .foregroundStyle(Color.sparkBlue)
+                            .foregroundStyle(Color.flintBlue)
                         Text("HOT")
                             .font(.caption2)
                             .foregroundStyle(.secondary)

@@ -20,7 +20,7 @@ struct ComposeView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "plus.circle.fill")
                         .font(.caption2)
-                        .foregroundStyle(Color.sparkBlue)
+                        .foregroundStyle(Color.flintBlue)
                     Text("NEW IDEA")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
@@ -42,14 +42,14 @@ struct ComposeView: View {
                     VStack(spacing: 6) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.title2)
-                            .foregroundStyle(Color.sparkBlue)
+                            .foregroundStyle(Color.flintBlue)
                         Text("Posted!")
                             .font(.caption.bold())
                         Button("New Idea") {
                             showSuccess = false
                         }
                         .font(.caption2)
-                        .tint(Color.sparkBlue)
+                        .tint(Color.flintBlue)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.top, 8)
@@ -83,7 +83,7 @@ struct ComposeView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .foregroundStyle(.black)
-                    .tint(Color.sparkBlue)
+                    .tint(Color.flintBlue)
                     .foregroundStyle(Color(red: 0.11, green: 0.10, blue: 0.09))
                     .disabled(!canPost)
                     .padding(.top, 4)

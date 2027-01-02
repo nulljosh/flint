@@ -3,7 +3,7 @@ import SwiftUI
 
 struct StatsEntry: TimelineEntry {
     let date: Date
-    let stats: SparkStats
+    let stats: FlintStats
     let isPlaceholder: Bool
 
     static var placeholder: StatsEntry {
@@ -21,7 +21,7 @@ struct StatsProvider: TimelineProvider {
             completion(.placeholder)
             return
         }
-        let stats = SparkWidgetAPI.cachedStats()
+        let stats = FlintWidgetAPI.cachedStats()
         completion(StatsEntry(date: .now, stats: stats, isPlaceholder: false))
     }
 
@@ -29,12 +29,12 @@ struct StatsProvider: TimelineProvider {
         Task { @Sendable in
             let posts: [WidgetPost]
             do {
-                posts = try await SparkWidgetAPI.fetchPosts()
+                posts = try await FlintWidgetAPI.fetchPosts()
             } catch {
-                posts = SparkWidgetAPI.cachedPosts()
+                posts = FlintWidgetAPI.cachedPosts()
             }
 
-            let stats = SparkWidgetAPI.computeStats(from: posts)
+            let stats = FlintWidgetAPI.computeStats(from: posts)
             let entry = StatsEntry(date: .now, stats: stats, isPlaceholder: false)
             let nextUpdate = Calendar.current.date(byAdding: .minute, value: 15, to: .now)!
             completion(Timeline(entries: [entry], policy: .after(nextUpdate)))

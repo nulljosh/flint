@@ -1,6 +1,6 @@
 import Foundation
 
-struct SparkPost: Codable, Identifiable {
+struct FlintPost: Codable, Identifiable {
     let id: String
     let title: String
     let content: String
@@ -22,7 +22,7 @@ struct SparkPost: Codable, Identifiable {
     }
 }
 
-struct SparkStats {
+struct FlintStats {
     let totalPosts: Int
     let yourPosts: Int
 }

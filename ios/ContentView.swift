@@ -1,5 +1,3 @@
-import AuthenticationServices
-import LocalAuthentication
 import SwiftUI
 import UIKit
 
@@ -22,7 +20,7 @@ struct ContentView: View {
                 .tabItem { Label("Profile", systemImage: selectedTab == 2 ? "person.circle.fill" : "person.circle") }
                 .tag(2)
         }
-        .tint(.sparkBlue)
+        .tint(.flintBlue)
         .onChange(of: selectedTab) { _, _ in
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
         }
@@ -199,7 +197,7 @@ struct VoteButton: View {
             Image(systemName: isMine ? "\(icon).circle.fill" : icon)
                 .font(isMine ? .body : .subheadline)
                 .symbolRenderingMode(.palette)
-                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.sparkBlue : Color.secondary, Color.bulb)
+                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.flintBlue : Color.secondary, Color.bulb)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
@@ -432,7 +430,7 @@ struct ProfileView: View {
                                 appState.showAuth = true
                             }
                             .buttonStyle(PrimaryButtonStyle())
-                            .tint(.sparkBlue)
+                            .tint(.flintBlue)
                             .accessibilityIdentifier("signin_button")
                         }
                         .frame(maxWidth: .infinity)
@@ -467,158 +465,6 @@ struct ProfileView: View {
         }
     }
 }
-
-// MARK: - Auth Sheet
-
-struct AuthSheet: View {
-    @Environment(AppState.self) private var appState
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.dismiss) private var dismiss
-
-    @State private var tab = 0
-    @State private var username = ""
-    @State private var email = ""
-    @State private var password = ""
-    @State private var biometryType: LABiometryType = .none
-
-    private var canUseBiometrics: Bool {
-        biometryType != .none
-    }
-
-    private var biometricLabel: String {
-        biometryType == .faceID ? "Face ID" : "Touch ID"
-    }
-
-    private var biometricIcon: String {
-        biometryType == .faceID ? "faceid" : "touchid"
-    }
-
-    var body: some View {
-        NavigationStack {
-            VStack(spacing: 24) {
-                Picker("Mode", selection: $tab) {
-                    Text("Sign In").tag(0)
-                    Text("Register").tag(1)
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal)
-
-                if tab == 0, canUseBiometrics, appState.hasSavedBiometricCredentials() {
-                    Button {
-                        Task {
-                            await appState.biometricLogin()
-                        }
-                    } label: {
-                        Label("Sign in with \(biometricLabel)", systemImage: biometricIcon)
-                            .frame(maxWidth: .infinity)
-                            .fontWeight(.semibold)
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(.sparkBlue)
-                    .padding(.horizontal)
-                }
-
-                VStack(spacing: 12) {
-                    SignInWithAppleButton(.signIn) { request in
-                        request.requestedScopes = [.email, .fullName]
-                    } onCompletion: { result in
-                        Task { await appState.handleAppleSignIn(result: result) }
-                    }
-                    .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                    .frame(height: 50)
-                    .padding(.horizontal)
-                }
-
-                HStack {
-                    Rectangle().frame(height: 1).foregroundStyle(.quaternary)
-                    Text("or").font(.caption).foregroundStyle(.secondary)
-                    Rectangle().frame(height: 1).foregroundStyle(.quaternary)
-                }
-                .padding(.horizontal, 32)
-
-                VStack(spacing: 14) {
-                    TextField("Username", text: $username)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .textFieldStyle(.roundedBorder)
-                        .padding(.horizontal)
-
-                    if tab == 1 {
-                        TextField("Email (optional)", text: $email)
-                            .keyboardType(.emailAddress)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                            .textFieldStyle(.roundedBorder)
-                            .padding(.horizontal)
-                    }
-
-                    SecureField("Password", text: $password)
-                        .textFieldStyle(.roundedBorder)
-                        .padding(.horizontal)
-                }
-
-                if let err = appState.error {
-                    Text(err)
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                        .padding(.horizontal)
-                }
-
-                Button(action: submit) {
-                    if appState.isLoading {
-                        ProgressView()
-                            .frame(maxWidth: .infinity)
-                    } else {
-                        Text(tab == 0 ? "Sign In" : "Create Account")
-                            .frame(maxWidth: .infinity)
-                            .fontWeight(.semibold)
-                    }
-                }
-                .buttonStyle(PrimaryButtonStyle())
-                .tint(.sparkBlue)
-                .controlSize(.large)
-                .disabled(!canSubmit)
-                .padding(.horizontal)
-
-                Spacer()
-            }
-            .padding(.top, 24)
-            .onAppear {
-                tab = appState.authStartsOnRegister ? 1 : 0
-                appState.authStartsOnRegister = false
-            }
-            .navigationTitle(tab == 0 ? "Sign In" : "Register")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
-                        appState.error = nil
-                        dismiss()
-                    }
-                }
-            }
-            .onAppear {
-                biometryType = appState.biometricBiometryType()
-            }
-        }
-    }
-
-    private var canSubmit: Bool {
-        !username.isEmpty && !password.isEmpty && !appState.isLoading
-    }
-
-    private func submit() {
-        Task {
-            if tab == 0 {
-                await appState.login(username: username, password: password)
-            } else {
-                await appState.register(username: username, email: email.isEmpty ? nil : email, password: password)
-            }
-        }
-    }
-}
-
-// MARK: - Auth Toolbar Button
 
 // MARK: - Date Formatting
 
@@ -663,14 +509,14 @@ struct SettingsSection: View {
             Toggle(isOn: $dailyIdea) {
                 Label("Today's idea at 9", systemImage: "bell")
             }
-            .tint(.sparkBlue)
+            .tint(.flintBlue)
             .onChange(of: dailyIdea) { _, on in
                 Task { on ? await DailyIdea.schedule() : DailyIdea.cancel() }
             }
-            Link(destination: URL(string: "https://melete.jaybulb.com/support.html")!) {
+            Link(destination: URL(string: "https://flint.jaybulb.com/support.html")!) {
                 Label("Support", systemImage: "questionmark.circle")
             }
-            Link(destination: URL(string: "https://melete.jaybulb.com/tos.html")!) {
+            Link(destination: URL(string: "https://flint.jaybulb.com/tos.html")!) {
                 Label("Terms and Privacy", systemImage: "doc.text")
             }
         } header: {
@@ -728,15 +574,15 @@ struct FireflyLoader: View {
 
 extension Color {
     // Apple's own colours, so the app follows the system. The web copies them in brand/tokens.css.
-    // ponytail: sparkBlue and bulb keep their old names. One tints text, the other fills buttons.
-    static let sparkBlue = Color.blue
+    // flintBlue tints text, bulb fills buttons.
+    static let flintBlue = Color.blue
     static let paper = Color(uiColor: .systemGroupedBackground)
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
     static let hairline = Color(uiColor: .separator)
     static let paper2 = Color(uiColor: .tertiarySystemFill)
     static let bulb = Color.blue
     static let onAccent = Color.white
-    static let bulbDeep = sparkBlue
+    static let bulbDeep = flintBlue
 
     init(light: String, dark: String) {
         self.init(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })

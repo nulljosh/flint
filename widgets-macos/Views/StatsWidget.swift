@@ -2,7 +2,7 @@ import WidgetKit
 import SwiftUI
 
 struct StatsWidget: Widget {
-    let kind = "SparkStatsWidget"
+    let kind = "SparkStatsWidget"   // saved on people's desktops: renaming it removes the widget
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: StatsProvider()) { entry in
@@ -36,7 +36,7 @@ struct StatsWidgetView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 4) {
                 Image(systemName: "chart.bar.fill")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("Stats")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -48,21 +48,21 @@ struct StatsWidgetView: View {
                 icon: "doc.text.fill",
                 label: "Posts",
                 value: "\(entry.stats.totalPosts)",
-                color: Color.sparkBlue
+                color: Color.flintBlue
             )
 
             statBlock(
                 icon: "arrow.up.circle.fill",
                 label: "Votes",
                 value: "\(entry.stats.totalVotes)",
-                color: Color.sparkOrange
+                color: Color.flintOrange
             )
 
             statBlock(
                 icon: "person.2.fill",
                 label: "Users",
                 value: "\(entry.stats.activeUsers)",
-                color: Color.sparkGreen
+                color: Color.flintGreen
             )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -90,7 +90,7 @@ struct StatsWidgetView: View {
         VStack(spacing: 0) {
             HStack {
                 Image(systemName: "chart.bar.fill")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("Flint Stats")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -107,7 +107,7 @@ struct StatsWidgetView: View {
                     icon: "doc.text.fill",
                     label: "Ideas",
                     value: "\(entry.stats.totalPosts)",
-                    color: Color.sparkBlue
+                    color: Color.flintBlue
                 )
 
                 Divider()
@@ -118,7 +118,7 @@ struct StatsWidgetView: View {
                     icon: "arrow.up.circle.fill",
                     label: "Votes",
                     value: "\(entry.stats.totalVotes)",
-                    color: Color.sparkOrange
+                    color: Color.flintOrange
                 )
 
                 Divider()
@@ -129,7 +129,7 @@ struct StatsWidgetView: View {
                     icon: "person.2.fill",
                     label: "Users",
                     value: "\(entry.stats.activeUsers)",
-                    color: Color.sparkGreen
+                    color: Color.flintGreen
                 )
             }
 

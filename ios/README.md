@@ -21,7 +21,7 @@ Native iPhone app for [Flint](https://melete.jaybulb.com), the idea forum. Built
 ```bash
 cd ios
 xcodegen generate
-open Spark.xcodeproj
+open Flint.xcodeproj
 ```
 
 The app is part of the Flint repo. The API it calls is described in [docs/API.md](../docs/API.md). The full layout is in [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).

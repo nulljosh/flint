@@ -21,7 +21,7 @@ Native Mac app for [Flint](https://melete.jaybulb.com), the idea forum. Built wi
 ```bash
 cd macos
 xcodegen generate
-open SparkMac.xcodeproj
+open Flint.xcodeproj
 ```
 
 The API it calls is described in [docs/API.md](../docs/API.md). The full layout is in [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).

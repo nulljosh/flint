@@ -1,4 +1,4 @@
-name: SparkMac
+name: Flint
 options:
   createIntermediateGroups: true  # Xcode 27 rejects a folder listed in two groups, which xcodegen does without this
   bundleIdPrefix: com.heyitsmejosh
@@ -7,10 +7,10 @@ options:
 settings:
   DEVELOPMENT_TEAM: QMM486NPYC
   SWIFT_VERSION: "6.0"
-  MARKETING_VERSION: "3.4"
-  CURRENT_PROJECT_VERSION: "202612281400"
+  MARKETING_VERSION: "4.0"
+  CURRENT_PROJECT_VERSION: "202701021412"
 targets:
-  SparkMac:
+  Flint:
     type: application
     platform: macOS
     sources:
@@ -19,10 +19,12 @@ targets:
       - Models
       - Views
       - ContentView.swift
-      - SparkApp.swift
+      - FlintApp.swift
+      - path: ../ios/View+Glass.swift
       - path: ../ios/TutorialView.swift       # shared with iOS, like the three below
       - path: ../ios/Views/SplashView.swift
       - path: ../ios/Views/BuildView.swift
+      - path: ../ios/Views/AuthSheet.swift
       - Assets.xcassets
       - path: ../ios/Views/FlintPro.swift   # one file for both apps
       # Icon Composer document, Liquid Glass layers. AppIcon.appiconset stays as the flat fallback.
@@ -42,46 +44,44 @@ targets:
       # this key every Mac build uploads with encryption state unset, which is a
       # blocking submission error. App is HTTPS-only, so it's exempt.
       INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
-      # Guideline 5.2.5: the target is named SparkMac, and without these the
-      # generated Info.plist falls back to the product name — so the app showed
-      # on device as "SparkMac". "Mac" in a display name is an Apple trademark
-      # violation (same rejection that hit Lexly Mac). Target/scheme/bundle ID
-      # deliberately left alone — wiring, not branding.
+      # Guideline 5.2.5: "Mac" in an app's name is an Apple trademark violation (the rejection that hit Lexly Mac).
+      # Keep both of these plain Flint.
       INFOPLIST_KEY_CFBundleDisplayName: Flint
       PRODUCT_NAME: Flint
     entitlements:
-      path: SparkMac.entitlements
+      path: Flint.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true   # a built app's PDF and photos, only through Apple's own panels
         com.apple.developer.applesignin:
           - Default
         com.apple.security.application-groups:
           - group.com.jt.spark
     dependencies:
-      - target: SparkWidgets
+      - target: FlintWidgets
 
-  SparkWidgets:
+  FlintWidgets:
     type: app-extension
     platform: macOS
     sources:
       - path: ../widgets-macos
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.spark.widgets
-      INFOPLIST_FILE: SparkWidgets-Info.plist
+      INFOPLIST_FILE: FlintWidgets-Info.plist
       GENERATE_INFOPLIST_FILE: YES
       MACOSX_DEPLOYMENT_TARGET: "14.0"
       CODE_SIGN_STYLE: Automatic
       LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
     entitlements:
-      path: SparkWidgets.entitlements
+      path: FlintWidgets.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.application-groups:
           - group.com.jt.spark
 
 schemes:
-  SparkMac:
+  Flint:
     build:
       targets:
-        SparkMac: all
+        Flint: all

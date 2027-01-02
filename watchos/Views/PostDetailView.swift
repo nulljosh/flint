@@ -20,8 +20,8 @@ struct PostDetailView: View {
                     .font(.system(size: 9, weight: .bold))
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
-                    .background(Color.sparkBlue.opacity(0.25), in: Capsule())
-                    .foregroundStyle(Color.sparkBlue)
+                    .background(Color.flintBlue.opacity(0.25), in: Capsule())
+                    .foregroundStyle(Color.flintBlue)
 
                 // Title
                 Text(post.title)
@@ -65,7 +65,7 @@ struct PostDetailView: View {
                     } label: {
                         Image(systemName: votedUp ? "arrow.up.circle.fill" : "arrow.up.circle")
                             .font(.title3)
-                            .foregroundStyle(votedUp ? Color.sparkBlue : .secondary)
+                            .foregroundStyle(votedUp ? Color.flintBlue : .secondary)
                     }
                     .buttonStyle(.plain)
                     .disabled(isVoting || !WatchAPI.shared.isLoggedIn)

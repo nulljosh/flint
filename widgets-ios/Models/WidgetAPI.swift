@@ -1,7 +1,7 @@
 import Foundation
 
 struct WidgetAPI {
-    static let baseURL = "https://melete.jaybulb.com"
+    static let baseURL = "https://flint.jaybulb.com"
     private static nonisolated(unsafe) let defaults = UserDefaults(suiteName: "group.com.jt.spark")
 
     private static var session: URLSession {
@@ -13,48 +13,48 @@ struct WidgetAPI {
 
     // MARK: - Hot Posts
 
-    static func fetchHotPosts() async throws -> [SparkPost] {
+    static func fetchHotPosts() async throws -> [FlintPost] {
         let data = try await fetch("/api/posts?sort=hot&limit=3")
-        let posts = try JSONDecoder().decode([SparkPost].self, from: data)
+        let posts = try JSONDecoder().decode([FlintPost].self, from: data)
         cache(data, forKey: "hot_posts")
         return posts
     }
 
-    static func cachedHotPosts() -> [SparkPost] {
+    static func cachedHotPosts() -> [FlintPost] {
         guard let data = defaults?.data(forKey: "widget_hot_posts") else { return [] }
-        return (try? JSONDecoder().decode([SparkPost].self, from: data)) ?? []
+        return (try? JSONDecoder().decode([FlintPost].self, from: data)) ?? []
     }
 
     // MARK: - New Posts
 
-    static func fetchNewPosts() async throws -> [SparkPost] {
+    static func fetchNewPosts() async throws -> [FlintPost] {
         let data = try await fetch("/api/posts?sort=new&limit=3")
-        let posts = try JSONDecoder().decode([SparkPost].self, from: data)
+        let posts = try JSONDecoder().decode([FlintPost].self, from: data)
         cache(data, forKey: "new_posts")
         return posts
     }
 
-    static func cachedNewPosts() -> [SparkPost] {
+    static func cachedNewPosts() -> [FlintPost] {
         guard let data = defaults?.data(forKey: "widget_new_posts") else { return [] }
-        return (try? JSONDecoder().decode([SparkPost].self, from: data)) ?? []
+        return (try? JSONDecoder().decode([FlintPost].self, from: data)) ?? []
     }
 
     // MARK: - Stats
 
-    static func fetchStats() async throws -> SparkStats {
+    static func fetchStats() async throws -> FlintStats {
         let data = try await fetch("/api/posts?limit=1000")
-        let posts = try JSONDecoder().decode([SparkPost].self, from: data)
-        let stats = SparkStats(totalPosts: posts.count, yourPosts: 0)
+        let posts = try JSONDecoder().decode([FlintPost].self, from: data)
+        let stats = FlintStats(totalPosts: posts.count, yourPosts: 0)
         cache(data, forKey: "stats")
         return stats
     }
 
-    static func cachedStats() -> SparkStats {
+    static func cachedStats() -> FlintStats {
         guard let data = defaults?.data(forKey: "widget_stats") else {
-            return SparkStats(totalPosts: 0, yourPosts: 0)
+            return FlintStats(totalPosts: 0, yourPosts: 0)
         }
-        let posts = (try? JSONDecoder().decode([SparkPost].self, from: data)) ?? []
-        return SparkStats(totalPosts: posts.count, yourPosts: 0)
+        let posts = (try? JSONDecoder().decode([FlintPost].self, from: data)) ?? []
+        return FlintStats(totalPosts: posts.count, yourPosts: 0)
     }
 
     // MARK: - Internal

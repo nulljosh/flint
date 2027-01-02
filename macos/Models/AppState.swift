@@ -1,4 +1,5 @@
 import AuthenticationServices
+import SwiftUI
 import Foundation
 import Observation
 
@@ -28,9 +29,9 @@ final class AppState {
 
     private var unauthorizedObserver: (any NSObjectProtocol)?
 
-    let api: SparkAPIProtocol
+    let api: FlintAPIProtocol
 
-    init(api: SparkAPIProtocol = SparkAPI.shared) {
+    init(api: FlintAPIProtocol = FlintAPI.shared) {
         self.api = api
         restoreSession()
         observeUnauthorized()
@@ -38,7 +39,7 @@ final class AppState {
 
     private func observeUnauthorized() {
         unauthorizedObserver = NotificationCenter.default.addObserver(
-            forName: SparkAPI.unauthorizedNotification,
+            forName: FlintAPI.unauthorizedNotification,
             object: nil,
             queue: .main
         ) { [weak self] _ in
@@ -65,6 +66,16 @@ final class AppState {
     func register(username: String, email: String?, password: String) async {
         await authenticate {
             try await self.api.register(username: username, email: email, password: password)
+        }
+    }
+
+    func signInWithGoogle(_ browser: WebAuthenticationSession) async {
+        error = nil
+        do {
+            guard let token = try await GoogleSignIn.token(browser) else { return }
+            await authenticate { try await self.api.googleSignIn(idToken: token) }
+        } catch {
+            self.error = error.localizedDescription
         }
     }
 
@@ -141,7 +152,7 @@ final class AppState {
     }
 
     func exportPostURL(postId: String) -> URL {
-        URL(string: "https://melete.jaybulb.com/api/ai?type=notes&id=\(postId)")!
+        URL(string: "https://flint.jaybulb.com/api/ai?type=notes&id=\(postId)")!
     }
 
     func fetchIdeaBases() async throws -> [IdeaBase] {

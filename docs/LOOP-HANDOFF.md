@@ -1,4 +1,4 @@
-# Flint loop handoff (2027-01-01, night)
+# Flint loop handoff (2027-01-02, afternoon)
 
 ## What the loop is
 
@@ -8,38 +8,41 @@ Each tick, in order: `asc versions list --app 6785162492` (a rejection jumps the
 
 Rules that bite:
 
-- Stage by exact path. Never `git add -A` here, and never stash or revert files you did not touch. `node_modules` and `macos/SparkMac.xcodeproj/xcuserdata/` stay untracked.
-- Nothing is sent to Apple, Stripe or a store reply without Joshua's yes. Apple replies are drafts.
+- Test it yourself. Run the whole flow on the real iPhone (iPhone Mirroring) or on the live site with a throwaway account before telling Joshua anything is ready. Never make "you try it" the next step.
+- Stage by exact path. Never `git add -A` here, and never stash or revert files you did not touch. `node_modules` and `macos/Flint.xcodeproj/xcuserdata/` stay untracked.
+- Nothing is sent to Apple for review, to Stripe or as a store reply without Joshua's yes. A TestFlight upload for himself is fine (he said yes on 2027-01-02).
 - Web deploys are `npm run deploy`. A push deploys nothing.
 - Use only flint.jaybulb.com in any link or text. Never the old names or hosts.
 - Ideas stay radically simple. Every feature has to earn its place on a card that is only title, pitch and votes.
 - Long commands (tests, xcodebuild, fastlane) run in the background, never a wait loop.
+- Xcode builds and simulator taps go through the Xcode MCP tools, not `xcodebuild` in the shell. `xcodegen generate` drops an open device session: end it and start a new one.
+- Build it allows two builds a minute per address. Two quick test calls lock the app out for a minute.
 
 ## Where things stand
 
-- Repo: main at 6df9336 (PR 205 on top of the repo tidy, PR 184). Home is flint.jaybulb.com, live publicly, deployed twice tonight.
-- Merged tonight: 203 (web sign-in with GitHub finishes on flint.jaybulb.com, and an expired sign-in asks again), 204 (README demo gif from `docs/demo.gif`, and `.github/workflows/retry-runner.yml`, which reruns only when GitHub never gives the Mac job a runner; it has not had a real case yet), 189 and 191 (Top instead of Trending, store name files say Flint Ideas), 184 (repo tidy: site files in `web/`, docs in `docs/`), 205 (Logout clears the login cookie on the server, `POST /api/auth/logout`). Closed 183 and 188 as duplicates of 203.
-- Red runs seen tonight had no broken test. GitHub never gave the Mac job a runner.
-- Tested signed in on the live site with throwaway accounts, all deleted afterwards: sign up, sign in, wrong password, post, vote, comment, Build it (17 seconds), Change it, Open app after reload, expired sign-in, Logout.
-- Not tested: a real GitHub login, and saving a PDF from a built app on the live site.
-- Flint 4.0 is draft PR 195 on branch v4. It is green. It is the only open PR. It conflicts with main in `CLAUDE.md`, `docs/CHANGELOG.md` and `docs/LOOP-HANDOFF.md` (checked with a read-only merge, 2027-01-01). Main has to be merged into it before it can go anywhere.
-- Nothing was sent to Apple. No version was bumped. The iPhone and Mac versions are not submitted.
-- Not done: about 108 older wordy AI ideas in the feed are not rewritten. The built "Project Folder Pack" app says its download is ready, but the preview cannot download files.
+- Main has PR 206 and the privacy wording after it, live on flint.jaybulb.com: Google sign-in and the new sign-in box. Checked live: password sign-in works, the Google button opens Google, a bad token is refused. Nobody has signed in with a real Google account yet.
+- The web button is a frame from `atlin.jaybulb.com/google` (`public/google.html` in the atlin repo, PR 63, live). Don't remove that page.
+- Deploy from a checkout on `main`. From any other state Cloudflare makes a preview and the live site stays old. `npx wrangler pages deploy dist --project-name sparkjar --branch main` is the safe form.
+- Flint 4.0 is draft PR 195 on branch `v4`, with main merged in.
+- The whole built-app flow passed on a simulator: sign in, Build it, add a photo, Save the PDF, Change it, Undo last change, and the app coming back after a restart. The new sign-in screen was looked at in light and dark, and its Google button opens Google and cancels cleanly.
+- iPhone system prompts said "Spark". They say Flint now (`CFBundleName`). The Xcode projects, schemes, targets and code are Flint too. What is left is the bundle id, app group, signing profiles, storage keys and purchase ids. Leave those: installed apps depend on them.
+- TestFlight: build 202701021333 of 4.0 (the fixed one), Internal group only (Joshua). Not sent for review.
+- The throwaway account, its post and the "Flint QA" simulator are deleted.
+- Testing moves to the real iPhone through iPhone Mirroring. Joshua enters the passcode once, then leaves the phone alone.
+- Mac: the bottom bar is a centred glass pill (not yet in a TestFlight build). Work headless: Xcode previews render the Mac screens without taking over the desktop.
+- Sign in with Apple on the web is still off. It needs a Services ID (steps in `wrangler.toml`).
 - Old remote branches, do not delete: `store`, `apache-ideas`, and nine `tripwire/issue-*` branches.
-- Issues: 169 is retitled to match `docs/roadmap.md` ("Build it on flint.jaybulb.com: GitHub login and saving a PDF"). The roadmap mirror dry run found nothing new to open or close.
 
 ## Next, in order
 
-1. Test a real GitHub login on flint.jaybulb.com, then save a PDF from a built app on the live site. Tick issue 169 only after both pass.
-2. Merge main into v4 (PR 195), resolve the three conflicts, and keep it green. Do not merge it to main without Joshua's yes.
-3. Check that flint.jaybulb.com resolves on this Mac (issue 173). If it does not, flush the DNS cache and recheck.
-4. Fix the Project Folder Pack download so the preview can save the file.
-5. Rewrite the ~108 older wordy AI ideas in the feed, a few per tick.
-6. Prepare the iPhone and Mac versions for submission. Do not send them without Joshua's yes.
-7. Work `docs/roadmap.md` top down.
+1. Report, block and filter, server and web first, then iPhone and Mac. Without them 4.0 is likely to be turned down.
+2. The rest of "Before it goes to Apple" in `docs/roadmap.md`: app list with universal links, age rating, review notes, the Flint Ideas name and new screenshots.
+3. New TestFlight build, then the real iPhone: camera in a built app, sign-in screen, widgets.
+4. Mac: press Continue with Google in the running app (needs screen control; everything else can be checked headless).
+5. 4.1 sign-in, then 5.0 Make it. Stop before 6.0: it takes money, and needs Joshua's yes.
 
 ## Restart prompt
 
 ```
-/loop in the flint repo, read docs/LOOP-HANDOFF.md first, then work its Next list top down. Open flint.jaybulb.com in Safari only (never an old host name) to check anything live. Send nothing to Apple or Stripe without Joshua's yes.
+/loop in the flint repo, on branch v4 (worktree melete-v4), read docs/LOOP-HANDOFF.md first, then work its Next list top down toward version 5.0. Check everything yourself before saying it is ready: previews and tests headless, the live site with a throwaway account, the real iPhone through iPhone Mirroring. Open flint.jaybulb.com only (never an old host name). Send nothing to Apple for review or to Stripe without Joshua's yes, and stop before 6.0.
 ```

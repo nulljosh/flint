@@ -1,7 +1,7 @@
 import Foundation
 
-struct SparkWidgetAPI {
-    static let baseURL = "https://melete.jaybulb.com"
+struct FlintWidgetAPI {
+    static let baseURL = "https://flint.jaybulb.com"
     private nonisolated(unsafe) static let defaults = UserDefaults(suiteName: "group.com.jt.spark")
 
     private static var session: URLSession {
@@ -27,14 +27,14 @@ struct SparkWidgetAPI {
 
     // MARK: - Stats (derived from posts)
 
-    static func computeStats(from posts: [WidgetPost]) -> SparkStats {
+    static func computeStats(from posts: [WidgetPost]) -> FlintStats {
         let totalPosts = posts.count
         let totalVotes = posts.reduce(0) { $0 + $1.score }
         let uniqueAuthors = Set(posts.compactMap { $0.author?.username })
-        return SparkStats(totalPosts: totalPosts, totalVotes: totalVotes, activeUsers: uniqueAuthors.count)
+        return FlintStats(totalPosts: totalPosts, totalVotes: totalVotes, activeUsers: uniqueAuthors.count)
     }
 
-    static func cachedStats() -> SparkStats {
+    static func cachedStats() -> FlintStats {
         let posts = cachedPosts()
         guard !posts.isEmpty else { return .empty }
         return computeStats(from: posts)

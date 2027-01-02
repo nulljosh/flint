@@ -15,7 +15,7 @@ struct NewFeedView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "sparkles")
                             .font(.caption2)
-                            .foregroundStyle(Color.sparkBlue)
+                            .foregroundStyle(Color.flintBlue)
                         Text("NEW")
                             .font(.caption2)
                             .foregroundStyle(.secondary)

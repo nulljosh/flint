@@ -11,9 +11,9 @@ enum FlintPro {
     static func check() async -> ProStatus? {
         for await result in StoreKit.Transaction.currentEntitlements {
             guard case .verified(let tx) = result, ids.contains(tx.productID), tx.revocationDate == nil else { continue }
-            if let status = try? await SparkAPI.shared.sendPurchase(result.jwsRepresentation) { return status }
+            if let status = try? await FlintAPI.shared.sendPurchase(result.jwsRepresentation) { return status }
         }
-        return try? await SparkAPI.shared.proStatus()
+        return try? await FlintAPI.shared.proStatus()
     }
 }
 
@@ -47,7 +47,7 @@ struct FlintProView: View {
             VStack(spacing: 12) {
                 Image(systemName: "lightbulb.max")
                     .font(.system(size: 56))
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                     .accessibilityHidden(true)
                 Text("Flint Pro").font(.largeTitle.bold())
                 Text(FlintPro.words)
@@ -61,15 +61,15 @@ struct FlintProView: View {
         }
         .subscriptionStoreControlStyle(.picker)
         .subscriptionStoreButtonLabel(.multiline)
-        .subscriptionStorePolicyDestination(url: URL(string: "https://melete.jaybulb.com/support.html#privacy")!, for: .privacyPolicy)
+        .subscriptionStorePolicyDestination(url: URL(string: "https://flint.jaybulb.com/support.html#privacy")!, for: .privacyPolicy)
         .subscriptionStorePolicyDestination(url: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!, for: .termsOfService)
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.visible, for: .cancellation)
-        .tint(.sparkBlue)
+        .tint(.flintBlue)
         .onInAppPurchaseCompletion { _, result in
             guard case .success(.success(let purchase)) = result, case .verified(let tx) = purchase else { return }
             // Tell the server before finishing: an unfinished purchase comes back at the next launch if this fails.
-            if let status = try? await SparkAPI.shared.sendPurchase(purchase.jwsRepresentation) {
+            if let status = try? await FlintAPI.shared.sendPurchase(purchase.jwsRepresentation) {
                 await tx.finish()
                 appState.pro = status
             } else {

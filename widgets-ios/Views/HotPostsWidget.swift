@@ -38,7 +38,7 @@ struct HotPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "flame.fill")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("Hot")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -57,7 +57,7 @@ struct HotPostsWidgetView: View {
                     Text("\(top.votes)")
                         .font(.caption.bold())
                 }
-                .foregroundStyle(Color.sparkBlue)
+                .foregroundStyle(Color.flintBlue)
             } else {
                 Text("No posts")
                     .font(.caption)
@@ -74,7 +74,7 @@ struct HotPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "flame.fill")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("Hot Posts")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -103,7 +103,7 @@ struct HotPostsWidgetView: View {
                         Text("\(post.votes)")
                             .font(.caption2.bold())
                     }
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 }
             }
 
@@ -118,7 +118,7 @@ struct HotPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: "flame.fill")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("Hot Posts")
                     .font(.headline)
                 Spacer()
@@ -133,7 +133,7 @@ struct HotPostsWidgetView: View {
                 HStack(alignment: .top) {
                     Text("#\(index + 1)")
                         .font(.caption.bold())
-                        .foregroundStyle(Color.sparkBlue)
+                        .foregroundStyle(Color.flintBlue)
                         .frame(width: 24)
 
                     VStack(alignment: .leading, spacing: 2) {
@@ -158,7 +158,7 @@ struct HotPostsWidgetView: View {
                         Text("\(post.votes)")
                             .font(.caption.bold())
                     }
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 }
                 .padding(.vertical, 4)
 
@@ -174,11 +174,5 @@ struct HotPostsWidgetView: View {
 }
 
 extension Color {
-#if os(macOS)
-    static let sparkBlue = Color(nsColor: NSColor(name: nil) { a in
-        a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(srgbRed: 0.949, green: 0.788, blue: 0.298, alpha: 1) : NSColor(srgbRed: 0.067, green: 0.067, blue: 0.067, alpha: 1)
-    })
-#else
-    static let sparkBlue = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.949, green: 0.788, blue: 0.298, alpha: 1) : UIColor(white: 0.067, alpha: 1) })
-#endif
+    static let flintBlue = Color.blue
 }

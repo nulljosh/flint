@@ -25,7 +25,7 @@ struct CreateView: View {
                     appState.showAuth = true
                 }
                 .buttonStyle(PrimaryButtonStyle())
-                .tint(.sparkBlue)
+                .tint(.flintBlue)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
