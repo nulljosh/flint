@@ -2,7 +2,7 @@ import WidgetKit
 import SwiftUI
 
 struct StatsWidget: Widget {
-    let kind = "FlintStatsWidget"
+    let kind = "SparkStatsWidget"   // saved on people's desktops: renaming it removes the widget
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: StatsProvider()) { entry in

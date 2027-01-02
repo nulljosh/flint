@@ -63,8 +63,9 @@ struct BottomBar: View {
     @Binding var selection: SidebarItem
 
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(SidebarItem.allCases) { item in
+        HStack(spacing: 4) {
+            ForEach(Array(SidebarItem.allCases.enumerated()), id: \.element) { index, item in
+                let selected = selection == item
                 Button {
                     if item == .create && !appState.isLoggedIn {
                         appState.showAuth = true
@@ -72,28 +73,27 @@ struct BottomBar: View {
                         selection = item
                     }
                 } label: {
-                    VStack(spacing: 4) {
-                        Image(systemName: selection == item ? "\(item.icon).fill" : item.icon)
-                            .font(.title2)
-                            .foregroundStyle(selection == item ? Color.onAccent : Color.secondary)
-                            .frame(width: 56, height: 32)
-                            .background(selection == item ? Color.bulb : .clear, in: Capsule())
-                        Text(item.rawValue).font(.caption)
+                    VStack(spacing: 3) {
+                        Image(systemName: selected ? "\(item.icon).fill" : item.icon)
+                            .font(.system(size: 20))
+                            .frame(height: 22)
+                        Text(item.rawValue).font(.caption.weight(selected ? .semibold : .regular))
                     }
-                    .foregroundStyle(selection == item ? Color.flintBlue : Color.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .contentShape(Rectangle())
+                    .foregroundStyle(selected ? Color.flintBlue : Color.primary)
+                    .frame(width: 92, height: 50)
+                    .background(selected ? Color.primary.opacity(0.09) : .clear, in: Capsule())
+                    .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
-                .keyboardShortcut(KeyEquivalent(Character("\(SidebarItem.allCases.firstIndex(of: item)! + 1)")), modifiers: .command)
-                .accessibilityAddTraits(selection == item ? .isSelected : [])
+                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
+                .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
-        .frame(maxWidth: 480)
-        .padding(.vertical, 4)
+        .padding(5)
+        .liquidGlass(in: Capsule(), interactive: true)
+        .padding(.top, 8)
+        .padding(.bottom, 14)
         .frame(maxWidth: .infinity)
-        .background(.bar)
-        .overlay(alignment: .top) { Divider() }
     }
 }
 
@@ -154,7 +154,7 @@ extension Color {
     }
 }
 
-// The primary action everywhere: flat yellow, black label.
+// The primary action everywhere: flat blue, white label.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -173,4 +173,18 @@ struct PrimaryButtonStyle: ButtonStyle {
     ContentView()
         .environment(AppState())
         .frame(width: 900, height: 600)
+}
+
+#Preview("Bottom bar") {
+    ZStack(alignment: .bottom) {
+        VStack(alignment: .leading, spacing: 14) {
+            ForEach(0..<9) { Text("Idea \($0 + 1): words scroll under the glass, and the sides stay clear.").font(.title3) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(20)
+        BottomBar(selection: .constant(.feed))
+    }
+    .environment(AppState())
+    .frame(width: 720, height: 300)
+    .background(Color.paper)
 }

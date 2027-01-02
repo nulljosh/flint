@@ -20,6 +20,7 @@ targets:
       - Views
       - ContentView.swift
       - FlintApp.swift
+      - path: ../ios/View+Glass.swift
       - path: ../ios/TutorialView.swift       # shared with iOS, like the three below
       - path: ../ios/Views/SplashView.swift
       - path: ../ios/Views/BuildView.swift
