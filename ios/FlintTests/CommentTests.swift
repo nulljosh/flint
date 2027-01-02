@@ -1,5 +1,5 @@
 import XCTest
-@testable import Spark
+@testable import Flint
 
 final class CommentModelTests: XCTestCase {
 

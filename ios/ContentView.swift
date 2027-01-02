@@ -20,7 +20,7 @@ struct ContentView: View {
                 .tabItem { Label("Profile", systemImage: selectedTab == 2 ? "person.circle.fill" : "person.circle") }
                 .tag(2)
         }
-        .tint(.sparkBlue)
+        .tint(.flintBlue)
         .onChange(of: selectedTab) { _, _ in
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
         }
@@ -197,7 +197,7 @@ struct VoteButton: View {
             Image(systemName: isMine ? "\(icon).circle.fill" : icon)
                 .font(isMine ? .body : .subheadline)
                 .symbolRenderingMode(.palette)
-                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.sparkBlue : Color.secondary, Color.bulb)
+                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.flintBlue : Color.secondary, Color.bulb)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
@@ -430,7 +430,7 @@ struct ProfileView: View {
                                 appState.showAuth = true
                             }
                             .buttonStyle(PrimaryButtonStyle())
-                            .tint(.sparkBlue)
+                            .tint(.flintBlue)
                             .accessibilityIdentifier("signin_button")
                         }
                         .frame(maxWidth: .infinity)
@@ -509,7 +509,7 @@ struct SettingsSection: View {
             Toggle(isOn: $dailyIdea) {
                 Label("Today's idea at 9", systemImage: "bell")
             }
-            .tint(.sparkBlue)
+            .tint(.flintBlue)
             .onChange(of: dailyIdea) { _, on in
                 Task { on ? await DailyIdea.schedule() : DailyIdea.cancel() }
             }
@@ -574,15 +574,15 @@ struct FireflyLoader: View {
 
 extension Color {
     // Apple's own colours, so the app follows the system. The web copies them in brand/tokens.css.
-    // ponytail: sparkBlue and bulb keep their old names. One tints text, the other fills buttons.
-    static let sparkBlue = Color.blue
+    // flintBlue tints text, bulb fills buttons.
+    static let flintBlue = Color.blue
     static let paper = Color(uiColor: .systemGroupedBackground)
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
     static let hairline = Color(uiColor: .separator)
     static let paper2 = Color(uiColor: .tertiarySystemFill)
     static let bulb = Color.blue
     static let onAccent = Color.white
-    static let bulbDeep = sparkBlue
+    static let bulbDeep = flintBlue
 
     init(light: String, dark: String) {
         self.init(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })

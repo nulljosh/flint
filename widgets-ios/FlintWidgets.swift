@@ -2,7 +2,7 @@ import WidgetKit
 import SwiftUI
 
 @main
-struct SparkWidgets: WidgetBundle {
+struct FlintWidgets: WidgetBundle {
     var body: some Widget {
         HotPostsWidget()
         NewPostsWidget()

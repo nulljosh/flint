@@ -20,7 +20,7 @@ enum APIError: LocalizedError, Equatable {
     }
 }
 
-protocol SparkAPIProtocol: Sendable {
+protocol FlintAPIProtocol: Sendable {
     func login(username: String, password: String) async throws -> AuthResponse
     func register(username: String, email: String?, password: String) async throws -> AuthResponse
     func appleSignIn(identityToken: String, givenName: String?, familyName: String?, email: String?) async throws -> AuthResponse
@@ -42,10 +42,10 @@ protocol SparkAPIProtocol: Sendable {
     func clearToken()
 }
 
-final class SparkAPI: SparkAPIProtocol, Sendable {
-    static let shared = SparkAPI()
+final class FlintAPI: FlintAPIProtocol, Sendable {
+    static let shared = FlintAPI()
 
-    static let unauthorizedNotification = Notification.Name("SparkAPIUnauthorized")
+    static let unauthorizedNotification = Notification.Name("FlintAPIUnauthorized")
 
     private let baseURL = "https://flint.jaybulb.com"
     private let tokenKey = "spark_jwt"

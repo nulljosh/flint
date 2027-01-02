@@ -38,7 +38,7 @@ struct NewPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("New Ideas")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -69,7 +69,7 @@ struct NewPostsWidgetView: View {
                                 Text("\(post.score)")
                                     .font(.system(size: 9).monospacedDigit())
                             }
-                            .foregroundStyle(Color.sparkBlue)
+                            .foregroundStyle(Color.flintBlue)
                         }
                     }
                 }
@@ -87,7 +87,7 @@ struct NewPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("New Ideas")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -107,12 +107,12 @@ struct NewPostsWidgetView: View {
                 ForEach(Array(entry.posts.prefix(3).enumerated()), id: \.element.id) { index, post in
                     HStack(spacing: 8) {
                         Circle()
-                            .fill(Color.sparkBlue.opacity(0.15))
+                            .fill(Color.flintBlue.opacity(0.15))
                             .frame(width: 24, height: 24)
                             .overlay(
                                 Text(String(post.author?.username.prefix(1).uppercased() ?? "?"))
                                     .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(Color.sparkBlue)
+                                    .foregroundStyle(Color.flintBlue)
                             )
 
                         VStack(alignment: .leading, spacing: 1) {
@@ -120,7 +120,7 @@ struct NewPostsWidgetView: View {
                                 .font(.system(size: 12, weight: .semibold))
                                 .lineLimit(1)
                             HStack(spacing: 6) {
-                                SparkCategoryPill(post.category)
+                                FlintCategoryPill(post.category)
                                 if let ts = post.createdAt {
                                     Text(relativeTime(ts))
                                         .font(.system(size: 9))
@@ -137,7 +137,7 @@ struct NewPostsWidgetView: View {
                             Text("\(post.score)")
                                 .font(.system(size: 11, weight: .bold).monospacedDigit())
                         }
-                        .foregroundStyle(Color.sparkBlue)
+                        .foregroundStyle(Color.flintBlue)
                     }
                     if index < min(entry.posts.count, 3) - 1 {
                         Divider()
@@ -156,7 +156,7 @@ struct NewPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("New Ideas")
                     .font(.headline)
                 Spacer()
@@ -181,12 +181,12 @@ struct NewPostsWidgetView: View {
                 ForEach(Array(entry.posts.prefix(5).enumerated()), id: \.element.id) { index, post in
                     HStack(spacing: 10) {
                         Circle()
-                            .fill(Color.sparkBlue.opacity(0.15))
+                            .fill(Color.flintBlue.opacity(0.15))
                             .frame(width: 30, height: 30)
                             .overlay(
                                 Text(String(post.author?.username.prefix(1).uppercased() ?? "?"))
                                     .font(.system(size: 12, weight: .bold))
-                                    .foregroundStyle(Color.sparkBlue)
+                                    .foregroundStyle(Color.flintBlue)
                             )
 
                         VStack(alignment: .leading, spacing: 3) {
@@ -198,7 +198,7 @@ struct NewPostsWidgetView: View {
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)
                             HStack(spacing: 8) {
-                                SparkCategoryPill(post.category)
+                                FlintCategoryPill(post.category)
                                 if let author = post.author {
                                     Text(author.username)
                                         .font(.system(size: 9))
@@ -221,7 +221,7 @@ struct NewPostsWidgetView: View {
                             Text("\(post.score)")
                                 .font(.system(size: 13, weight: .bold).monospacedDigit())
                         }
-                        .foregroundStyle(Color.sparkBlue)
+                        .foregroundStyle(Color.flintBlue)
                         .frame(width: 36)
                     }
                     .padding(.vertical, 2)

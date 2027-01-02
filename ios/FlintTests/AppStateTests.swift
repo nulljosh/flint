@@ -1,11 +1,11 @@
 import XCTest
-@testable import Spark
+@testable import Flint
 
 @MainActor
 final class AppStateTests: XCTestCase {
 
-    private func makeState(_ configure: (MockSparkAPI) -> Void = { _ in }) -> (AppState, MockSparkAPI) {
-        let mock = MockSparkAPI()
+    private func makeState(_ configure: (MockFlintAPI) -> Void = { _ in }) -> (AppState, MockFlintAPI) {
+        let mock = MockFlintAPI()
         configure(mock)
         return (AppState(api: mock), mock)
     }

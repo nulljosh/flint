@@ -9,7 +9,7 @@ Each tick, in order: `asc versions list --app 6785162492` (a rejection jumps the
 Rules that bite:
 
 - Test it yourself. Run the whole flow on the real iPhone (iPhone Mirroring) or on the live site with a throwaway account before telling Joshua anything is ready. Never make "you try it" the next step.
-- Stage by exact path. Never `git add -A` here, and never stash or revert files you did not touch. `node_modules` and `macos/SparkMac.xcodeproj/xcuserdata/` stay untracked.
+- Stage by exact path. Never `git add -A` here, and never stash or revert files you did not touch. `node_modules` and `macos/Flint.xcodeproj/xcuserdata/` stay untracked.
 - Nothing is sent to Apple for review, to Stripe or as a store reply without Joshua's yes. A TestFlight upload for himself is fine (he said yes on 2027-01-02).
 - Web deploys are `npm run deploy`. A push deploys nothing.
 - Use only flint.jaybulb.com in any link or text. Never the old names or hosts.
@@ -25,7 +25,7 @@ Rules that bite:
 - Deploy from a checkout on `main`. From any other state Cloudflare makes a preview and the live site stays old. `npx wrangler pages deploy dist --project-name sparkjar --branch main` is the safe form.
 - Flint 4.0 is draft PR 195 on branch `v4`, with main merged in.
 - The whole built-app flow passed on a simulator: sign in, Build it, add a photo, Save the PDF, Change it, Undo last change, and the app coming back after a restart. The new sign-in screen was looked at in light and dark, and its Google button opens Google and cancels cleanly.
-- iPhone system prompts said "Spark". They say Flint now (`CFBundleName`). The names left in code are internal ids, profiles and the project file. Leave those.
+- iPhone system prompts said "Spark". They say Flint now (`CFBundleName`). The Xcode projects, schemes, targets and code are Flint too. What is left is the bundle id, app group, signing profiles, storage keys and purchase ids. Leave those: installed apps depend on them.
 - TestFlight: build 202701021333 of 4.0 (the fixed one), Internal group only (Joshua). Not sent for review.
 - The throwaway account, its post and the "Flint QA" simulator are deleted.
 - Testing moves to the real iPhone through iPhone Mirroring. Joshua enters the passcode once, then leaves the phone alone.

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SparkApp: App {
+struct FlintApp: App {
     @State private var appState = AppState()
     @AppStorage("tutorial_done") private var tutorialDone = false
     @State private var showSplash = true
@@ -14,7 +14,7 @@ struct SparkApp: App {
                 // ponytail: 820 is the real floor -- sidebar 160 + feed list 280 +
                 // post detail 320. The old 700 let the window shrink below what the
                 // panes need, which is how content ended up clipped off both edges.
-                .tint(.sparkBlue)
+                .tint(.flintBlue)
                 .frame(minWidth: 820, minHeight: 520)
                 .preferredColorScheme(ProcessInfo.processInfo.arguments.contains("-dark") ? .dark : nil)
                 .overlay {

@@ -29,9 +29,9 @@ final class AppState {
 
     private var unauthorizedObserver: (any NSObjectProtocol)?
 
-    let api: SparkAPIProtocol
+    let api: FlintAPIProtocol
 
-    init(api: SparkAPIProtocol = SparkAPI.shared) {
+    init(api: FlintAPIProtocol = FlintAPI.shared) {
         self.api = api
         restoreSession()
         observeUnauthorized()
@@ -39,7 +39,7 @@ final class AppState {
 
     private func observeUnauthorized() {
         unauthorizedObserver = NotificationCenter.default.addObserver(
-            forName: SparkAPI.unauthorizedNotification,
+            forName: FlintAPI.unauthorizedNotification,
             object: nil,
             queue: .main
         ) { [weak self] _ in

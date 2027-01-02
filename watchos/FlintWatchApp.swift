@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SparkWatchApp: App {
+struct FlintWatchApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

@@ -12,10 +12,10 @@ Idea feed. Web, iPhone and Mac share one version. Brand: `brand/BRAND.md`. Open 
 
 ## Traps
 
-- Old names stay on purpose: Pages project `sparkjar`, bundle id `com.heyitsmejosh.spark`, Xcode targets `Spark` and `SparkMac`, `spark_*` localStorage keys.
+- Old names stay on purpose: Pages project `sparkjar`, bundle id `com.heyitsmejosh.spark`, app group `group.com.jt.spark`, the signing profile names, `spark_*` storage keys. The Xcode projects, schemes, targets and code are all Flint since 2027-01-02.
 - `melete`, `thinkpond` and `hikko.jaybulb.com` forward pages to `flint.jaybulb.com` but keep serving `/api` for installed apps and GitHub OAuth. Never remove them.
 - The release bump only edits the generated `.xcodeproj`. Copy version and build into `project.yml`, or the next `xcodegen generate` reverts them.
-- `cd ios && fastlane snapshot` hangs after writing the files. Fallback: `ios/scripts/appstore-shots.sh <udid> <outdir> <Spark.app>`.
+- `cd ios && fastlane snapshot` hangs after writing the files. Fallback: `ios/scripts/appstore-shots.sh <udid> <outdir> <Flint.app>`.
 - The App Review demo account must be newer than 2026-12-18 19:33 UTC. Older ones have Pro free and never see the plans.
 - No `apple-itunes-app` tag until the store name is Flint Ideas: Safari's banner prints the store name.
 - `SPARK_DAEMON_SECRET` must match on Pages and the cron Worker.

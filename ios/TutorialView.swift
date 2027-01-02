@@ -78,7 +78,7 @@ struct TutorialView: View {
             HStack {
                 Text("tech")
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Color.bulb.opacity(0.25), in: Capsule())
@@ -113,7 +113,7 @@ struct TutorialView: View {
                     Image(systemName: voted ? "arrow.up.circle.fill" : "arrow.up")
                         .font(voted ? .title3 : .body)
                         .symbolRenderingMode(.palette)
-                        .foregroundStyle(voted ? Color.onAccent : Color.sparkBlue, Color.bulb)
+                        .foregroundStyle(voted ? Color.onAccent : Color.flintBlue, Color.bulb)
                         .contentTransition(.symbolEffect(.replace))
                         .frame(width: 44, height: 44)
                         .background {
@@ -136,7 +136,7 @@ struct TutorialView: View {
                 if step == 2 && !opened {
                     Label("Tap to build", systemImage: "hand.tap")
                         .font(.caption)
-                        .foregroundStyle(Color.sparkBlue)
+                        .foregroundStyle(Color.flintBlue)
                         .opacity(pulse ? 1 : 0.4)
                 }
             }
@@ -166,14 +166,14 @@ struct TutorialView: View {
                         .font(.subheadline.weight(.medium))
                         .padding(.horizontal, 16)
                         .frame(height: 40)
-                        .foregroundStyle(topic == t ? Color.onAccent : Color.sparkBlue)
+                        .foregroundStyle(topic == t ? Color.onAccent : Color.flintBlue)
                         .background(topic == t ? Color.bulb : Color.bulb.opacity(0.25), in: Capsule())
                         .buttonStyle(.plain)
                 }
             }
             ForEach(Array((Self.topics[topic ?? ""] ?? []).prefix(shownIdeas).enumerated()), id: \.element) { _, idea in
                 HStack(spacing: 12) {
-                    Image(systemName: "sparkles").foregroundStyle(Color.sparkBlue)
+                    Image(systemName: "sparkles").foregroundStyle(Color.flintBlue)
                     Text(idea).font(.subheadline.weight(.medium))
                     Spacer()
                 }
@@ -230,7 +230,7 @@ struct TutorialView: View {
                         .buttonStyle(PrimaryButtonStyle())
                     Button("I have an account") { join(register: false) }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.sparkBlue)
+                        .foregroundStyle(Color.flintBlue)
                         .buttonStyle(.plain)
                         .frame(height: 44)
                     Button("Look around first") { onDone() }

@@ -1,4 +1,4 @@
-name: SparkWidgets
+name: FlintWidgets
 options:
   bundleIdPrefix: com.heyitsmejosh
   deploymentTarget:
@@ -10,7 +10,7 @@ settings:
   CURRENT_PROJECT_VERSION: "1"
   CODE_SIGN_STYLE: Automatic
 targets:
-  SparkWidgetsExtension:
+  FlintWidgetsExtension:
     type: app-extension
     platform: iOS
     sources:
@@ -26,4 +26,4 @@ targets:
       INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright 2026 Joshua Trommel"
       PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.spark.widgets
       ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
-      PRODUCT_NAME: SparkWidgets
+      PRODUCT_NAME: FlintWidgets

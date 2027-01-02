@@ -19,7 +19,7 @@ enum DailyIdea {
 }
 
 @main
-struct SparkApp: App {
+struct FlintApp: App {
     @State private var appState = AppState()
     @State private var showSplash = true
     // Screenshot runs skip the tour so every shot lands on the real app.

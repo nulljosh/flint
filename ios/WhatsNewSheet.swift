@@ -31,7 +31,7 @@ struct WhatsNewSheet: View {
                         ForEach(whatsNewRows, id: \.text) { row in
                             HStack(alignment: .firstTextBaseline, spacing: 14) {
                                 Image(systemName: row.icon)
-                                    .foregroundStyle(Color.sparkBlue)
+                                    .foregroundStyle(Color.flintBlue)
                                     .frame(width: 22)
                                 Text(row.text)
                                     .foregroundStyle(.secondary)
@@ -52,7 +52,7 @@ struct WhatsNewSheet: View {
                     }
                     .buttonStyle(PrimaryButtonStyle())
                     .controlSize(.large)
-                    .tint(.sparkBlue)
+                    .tint(.flintBlue)
                 }
                 .padding(.horizontal, 28)
                 .padding(.top, 36)

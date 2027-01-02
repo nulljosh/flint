@@ -38,7 +38,7 @@ struct NewPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("New")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -70,7 +70,7 @@ struct NewPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("New Posts")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -110,7 +110,7 @@ struct NewPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("New Posts")
                     .font(.headline)
                 Spacer()
@@ -124,7 +124,7 @@ struct NewPostsWidgetView: View {
             ForEach(Array(entry.posts.prefix(3).enumerated()), id: \.element.id) { index, post in
                 HStack(alignment: .top) {
                     Circle()
-                        .fill(Color.sparkBlue)
+                        .fill(Color.flintBlue)
                         .frame(width: 6, height: 6)
                         .padding(.top, 5)
 

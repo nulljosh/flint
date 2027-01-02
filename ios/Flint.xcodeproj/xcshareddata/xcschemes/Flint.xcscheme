@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "876303B57E6FD004BCF64818"
-               BuildableName = "Spark.app"
-               BlueprintName = "Spark"
-               ReferencedContainer = "container:Spark.xcodeproj">
+               BlueprintIdentifier = "FCBF8911DD76CDFEB024468F"
+               BuildableName = "Flint.app"
+               BlueprintName = "Flint"
+               ReferencedContainer = "container:Flint.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -30,10 +30,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "6DCB7D5BCB215413B6058CD8"
-               BuildableName = "SparkTests.xctest"
-               BlueprintName = "SparkTests"
-               ReferencedContainer = "container:Spark.xcodeproj">
+               BlueprintIdentifier = "29E09D2AFB7EA3F18AF115BC"
+               BuildableName = "FlintTests.xctest"
+               BlueprintName = "FlintTests"
+               ReferencedContainer = "container:Flint.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -44,10 +44,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BCBDA426CF600E98E32BE0A2"
-               BuildableName = "SparkUITests.xctest"
-               BlueprintName = "SparkUITests"
-               ReferencedContainer = "container:Spark.xcodeproj">
+               BlueprintIdentifier = "09A60F5D9DD4030FFBA49EBD"
+               BuildableName = "FlintUITests.xctest"
+               BlueprintName = "FlintUITests"
+               ReferencedContainer = "container:Flint.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -61,10 +61,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "876303B57E6FD004BCF64818"
-            BuildableName = "Spark.app"
-            BlueprintName = "Spark"
-            ReferencedContainer = "container:Spark.xcodeproj">
+            BlueprintIdentifier = "FCBF8911DD76CDFEB024468F"
+            BuildableName = "Flint.app"
+            BlueprintName = "Flint"
+            ReferencedContainer = "container:Flint.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -73,10 +73,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BCBDA426CF600E98E32BE0A2"
-               BuildableName = "SparkUITests.xctest"
-               BlueprintName = "SparkUITests"
-               ReferencedContainer = "container:Spark.xcodeproj">
+               BlueprintIdentifier = "09A60F5D9DD4030FFBA49EBD"
+               BuildableName = "FlintUITests.xctest"
+               BlueprintName = "FlintUITests"
+               ReferencedContainer = "container:Flint.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -84,10 +84,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "6DCB7D5BCB215413B6058CD8"
-               BuildableName = "SparkTests.xctest"
-               BlueprintName = "SparkTests"
-               ReferencedContainer = "container:Spark.xcodeproj">
+               BlueprintIdentifier = "29E09D2AFB7EA3F18AF115BC"
+               BuildableName = "FlintTests.xctest"
+               BlueprintName = "FlintTests"
+               ReferencedContainer = "container:Flint.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -108,10 +108,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "876303B57E6FD004BCF64818"
-            BuildableName = "Spark.app"
-            BlueprintName = "Spark"
-            ReferencedContainer = "container:Spark.xcodeproj">
+            BlueprintIdentifier = "FCBF8911DD76CDFEB024468F"
+            BuildableName = "Flint.app"
+            BlueprintName = "Flint"
+            ReferencedContainer = "container:Flint.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -127,10 +127,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "876303B57E6FD004BCF64818"
-            BuildableName = "Spark.app"
-            BlueprintName = "Spark"
-            ReferencedContainer = "container:Spark.xcodeproj">
+            BlueprintIdentifier = "FCBF8911DD76CDFEB024468F"
+            BuildableName = "Flint.app"
+            BlueprintName = "Flint"
+            ReferencedContainer = "container:Flint.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

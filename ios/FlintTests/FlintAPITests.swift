@@ -1,7 +1,7 @@
 import XCTest
-@testable import Spark
+@testable import Flint
 
-final class SparkAPITests: XCTestCase {
+final class FlintAPITests: XCTestCase {
 
     func testAPIErrorDescriptions() {
         XCTAssertEqual(APIError.invalidURL.errorDescription, "Invalid URL")
@@ -23,12 +23,12 @@ final class SparkAPITests: XCTestCase {
     }
 
     func testProtocolConformance() {
-        let api: any SparkAPIProtocol = SparkAPI.shared
+        let api: any FlintAPIProtocol = FlintAPI.shared
         XCTAssertNotNil(api)
     }
 
     func testMockAPIDefaultStates() {
-        let mock = MockSparkAPI()
+        let mock = MockFlintAPI()
         XCTAssertNil(mock.savedToken)
         XCTAssertFalse(mock.tokenCleared)
         XCTAssertEqual(mock.loginCallCount, 0)
@@ -39,7 +39,7 @@ final class SparkAPITests: XCTestCase {
     }
 
     func testMockTokenSaveLoadClear() {
-        let mock = MockSparkAPI()
+        let mock = MockFlintAPI()
         XCTAssertNil(mock.loadToken())
         mock.saveToken("test_token")
         XCTAssertEqual(mock.loadToken(), "test_token")

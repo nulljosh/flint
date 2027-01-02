@@ -34,7 +34,7 @@ struct CommentsView: View {
                         } else {
                             Image(systemName: "arrow.up.circle.fill")
                                 .font(.title3)
-                                .foregroundStyle(canPost ? Color.sparkBlue : Color.secondary)
+                                .foregroundStyle(canPost ? Color.flintBlue : Color.secondary)
                         }
                     }
                     .buttonStyle(.plain)

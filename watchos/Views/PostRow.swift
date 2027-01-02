@@ -23,14 +23,14 @@ struct PostRow: View {
 
             if post.enriched == true {
                 Circle()
-                    .fill(Color.sparkBlue)
+                    .fill(Color.flintBlue)
                     .frame(width: 5, height: 5)
             }
 
             VStack(spacing: 1) {
                 Image(systemName: "arrow.up")
                     .font(.system(size: 8))
-                    .foregroundStyle(Color.sparkBlue)
+                    .foregroundStyle(Color.flintBlue)
                 Text("\(post.score)")
                     .font(.caption2.monospacedDigit().bold())
                     .foregroundStyle(.primary)

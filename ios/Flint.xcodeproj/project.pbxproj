@@ -1,0 +1,1099 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03236EF47879272B4D833DBC /* AuthSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A3BE1C24606CCA5E18E893 /* AuthSheet.swift */; };
+		059E8BC2BCE189BF18AF2A7C /* IntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B31F11CBA5E2C65AF2DD123 /* IntegrationTests.swift */; };
+		08634E413FB749EB07F6B2C0 /* PostRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87ED1D43A7D0C783D9952442 /* PostRow.swift */; };
+		08951F9972A8ECE412B30DA2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05D81606FC82B55492BB8937 /* ContentView.swift */; };
+		0912BDC6D2F56CD60EA07B4F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 94F32D68BEB0B7B8123E5A2E /* PrivacyInfo.xcprivacy */; };
+		0D84CBCBC8B45127E740320A /* TestConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6075345F07CE734F90BEAB50 /* TestConfig.swift */; };
+		0F5CD2773DE4DDF9EEBF8C03 /* PaywallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FAA7DAFF1C31D2F8522563A /* PaywallTests.swift */; };
+		115EF5D1A3E5341CA603E7C2 /* StatsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0664DC6DBEB7D9DC56E3927B /* StatsProvider.swift */; };
+		1B3BE266F16C3A9F27E40D53 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C1544DF3271741143A5F618D /* Assets.xcassets */; };
+		1EB888E470EF8A61C1D49116 /* FlintApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F04EC12D1CCA065A7695A08 /* FlintApp.swift */; };
+		204C74942F311D840A5D008E /* PreviewScreenshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C518C3DCE636C6F256AD70F2 /* PreviewScreenshot.swift */; };
+		22B1408E30FAA8ACB44C6DAA /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF02A9F8F237A3BCE01E309 /* TutorialView.swift */; };
+		2374575B20EDB4666857F609 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA5B86DBFEFC579BF9C8552 /* ContentView.swift */; };
+		24578F88A360EBBA92F1ADDC /* HotPostsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D23A5C029240906DFEFE91 /* HotPostsProvider.swift */; };
+		24F956887A7C0465C57BAC3C /* WidgetAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9E5593857EF61DCE58345 /* WidgetAPI.swift */; };
+		2AE1376EB78D72CC2776BEF3 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4442A87BD0E0DF2EDEFDEB5E /* UserProfile.swift */; };
+		31491B058F0CFF949A87AB76 /* View+Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 747DED994F8CEF2DD1CADDFC /* View+Glass.swift */; };
+		3E785E8F0156DBDAD1B7DC86 /* Flint.storekit in Resources */ = {isa = PBXBuildFile; fileRef = CF26CE3CFA5694184484791B /* Flint.storekit */; };
+		44A345CB29810FE18E745FDC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FC390955D389902CD6FEDD81 /* Assets.xcassets */; };
+		44E9FB5542E51C2153DF378C /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BBAAA5838F67D2ADBA94CD /* ComposeView.swift */; };
+		46A0FCDB7C85110020E0FEDF /* CommentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6DAE9D15115AF714CFFCE54 /* CommentTests.swift */; };
+		46A7DAA38B023CF703AD0751 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB781A13E40DBB2117C6D476 /* Comment.swift */; };
+		4D16D9E15E4A130D4ABC2573 /* HotFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DACEB07BE88F70CEEE0B55B /* HotFeedView.swift */; };
+		4EF719636D6A3D51CB0B3EB2 /* FlintWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E15AEDEF4638EC49567E9AA /* FlintWatchApp.swift */; };
+		4F23C882256D7E4B8CAE1022 /* SnapshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76239651C8987AB3AF0B58C2 /* SnapshotHelper.swift */; };
+		51BDFD234E529BDAF15502CA /* MockFlintAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CA2B6A47C5918E7C331053 /* MockFlintAPI.swift */; };
+		51F3A357D052091437EF22A2 /* PromoTour.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C624CCA659149C3B2815F3 /* PromoTour.swift */; };
+		5B1FD944DC188F8D7FE10D88 /* FlintAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 888CEF1DF90141D95EF9A0AA /* FlintAPI.swift */; };
+		5CA5EF702A9CD07E9109AE94 /* WhatsNewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D67B98D2704B493BAAD0E298 /* WhatsNewSheet.swift */; };
+		5E037B1B68F68FE35E1223A9 /* NewPostsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FBD0B8BA95547EEA11359FF /* NewPostsProvider.swift */; };
+		5E4DC4370A2F1886A197E82E /* FlintWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1E3EA641A91738AF787375CE /* FlintWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		66057FACE0C3E896F16DF344 /* FlintWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659AC12B8BF4E13BA2B9DE6E /* FlintWidgets.swift */; };
+		67BF11EDD2BEBFFFA382E879 /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68ED196AC706CC23C268452 /* PostDetailView.swift */; };
+		681875CFCC9BDCECDDBB90E1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0B262F859B34C640C6AE694A /* Assets.xcassets */; };
+		698BA0ADE9267489841445DD /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = B81EED74BC1730EED2EAA5DD /* Post.swift */; };
+		71BC2C6B4C4A75C044DCF94D /* StatsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164BA83FC4270724A228DD85 /* StatsWidget.swift */; };
+		760CB7F92CCC5DD48E73B728 /* IdeaBaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FD23C4FD40AA8C685D7AC24 /* IdeaBaseView.swift */; };
+		7DFB30BBAAFB26A9FDF4A28B /* FlintAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30FD6EB9CDC5536958B3D0B /* FlintAPITests.swift */; };
+		84D64020879BC5BD1CF2C9E3 /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 538C215C50FAC1E66FACC432 /* PostDetailView.swift */; };
+		8E75F1E99642AE68B7311A12 /* WatchModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D6627D4E605F936A0F3B62A /* WatchModels.swift */; };
+		9B2E00E2065CA512757717CD /* AppStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CD228522AE808B2ED956ED /* AppStateTests.swift */; };
+		9E0D64F2A2CC63D402F48B67 /* WidgetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABAE5DE329371A5D919339F /* WidgetModels.swift */; };
+		A8AE6807D2A0C4F4C0B6E2EF /* AppStoreMatches.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010C53F86CABA320811D2AF2 /* AppStoreMatches.swift */; };
+		B108DDC21F0FFC32F776BEB4 /* PostTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D009EEFF55467E95399AB8 /* PostTests.swift */; };
+		B14F503D79C7A18EC64A97DA /* BuildView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD44FA534E45283E0EBE30DD /* BuildView.swift */; };
+		B235E3ABC45AAB8873CE2322 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D1D004199ABCBC98B03121 /* User.swift */; };
+		BE470FEE233EB6F46E456CD5 /* CommentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 405D6B84AA180DCECB443D17 /* CommentsView.swift */; };
+		BEAF04983BE9FEF1313E1395 /* IdeaBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2EBA55262B6B187CCA7DD81 /* IdeaBase.swift */; };
+		C1B8FEDF7C2A1E3F417C5D66 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4A368FFF996E7417CF0B71 /* Colors.swift */; };
+		CE52C35A72D9F9E8A621E3C9 /* WatchAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0C10958CD0160BC9DA709C2 /* WatchAPI.swift */; };
+		CEF0BC2F626569C18F4FA868 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C9C8DABEA130D765188B1E /* AppState.swift */; };
+		D44A256CE66A13B72D92FA51 /* AuthResponseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3847E99B44684220FA0C6B /* AuthResponseTests.swift */; };
+		DF59179C55AFC77DB97289EA /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06615C1B4ACA7E05C458C39C /* SplashView.swift */; };
+		E421363A51DB4BE6AD401E44 /* NewPostsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 038FC5B8132ACD40053AC973 /* NewPostsWidget.swift */; };
+		E7739782E1E0C5B1D98CAE5D /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D04923B497EEE3B36AB977 /* KeychainHelper.swift */; };
+		E8B355FB3C72479148ABB245 /* Flint.icon in Resources */ = {isa = PBXBuildFile; fileRef = 3F51238F4C668EE8BEE7458F /* Flint.icon */; };
+		E93E7694FD81D3DAF657813B /* UserProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD454171CE40B3A63C56AF24 /* UserProfileTests.swift */; };
+		EE0ABDF15EDEC17C3ADA4312 /* FlintPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75695D1ED9235E1529F678D /* FlintPro.swift */; };
+		F052438E4D493FB72EF39B02 /* NewFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91707359D51EAE38FD5D8F3D /* NewFeedView.swift */; };
+		F96180C426C5C22841457A29 /* VotingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 431A07B8A3E0C8675FF3B73E /* VotingTests.swift */; };
+		F9ED7A2C0DFEDF4E56E975C6 /* FlintWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7539D38E29954FFEE4835D77 /* FlintWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FF50EB9963EBE72C9DF40F8B /* HotPostsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2112DAD8B8749F4D1B8D7F3 /* HotPostsWidget.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		31D3A9EE86B0C77E7524C1CE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5FB4A80B97536C63EDB86BDC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FCBF8911DD76CDFEB024468F;
+			remoteInfo = Flint;
+		};
+		6C384CC09187D861FC3840A1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5FB4A80B97536C63EDB86BDC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FCBF8911DD76CDFEB024468F;
+			remoteInfo = Flint;
+		};
+		9D068344601A86C825710CE8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5FB4A80B97536C63EDB86BDC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D2B6F495F401EAB2B2315690;
+			remoteInfo = FlintWidgetsExtension;
+		};
+		CF1E3195766D13B46FC8E2EC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5FB4A80B97536C63EDB86BDC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6CB0E5F3DBB7670B6EA2082D;
+			remoteInfo = FlintWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0C3DDE41168FE80F5565AF1F /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				F9ED7A2C0DFEDF4E56E975C6 /* FlintWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D7B8A2E611D98C854AB65A4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5E4DC4370A2F1886A197E82E /* FlintWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		010C53F86CABA320811D2AF2 /* AppStoreMatches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreMatches.swift; sourceTree = "<group>"; };
+		038FC5B8132ACD40053AC973 /* NewPostsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPostsWidget.swift; sourceTree = "<group>"; };
+		05D81606FC82B55492BB8937 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		06615C1B4ACA7E05C458C39C /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		0664DC6DBEB7D9DC56E3927B /* StatsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsProvider.swift; sourceTree = "<group>"; };
+		0B262F859B34C640C6AE694A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		164BA83FC4270724A228DD85 /* StatsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsWidget.swift; sourceTree = "<group>"; };
+		1DACEB07BE88F70CEEE0B55B /* HotFeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotFeedView.swift; sourceTree = "<group>"; };
+		1E3EA641A91738AF787375CE /* FlintWidgetsExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FlintWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		23A3BE1C24606CCA5E18E893 /* AuthSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSheet.swift; sourceTree = "<group>"; };
+		25BBAAA5838F67D2ADBA94CD /* ComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeView.swift; sourceTree = "<group>"; };
+		27A03FE61351781FF2B0E1ED /* Flint.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Flint.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F51238F4C668EE8BEE7458F /* Flint.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Flint.icon; sourceTree = "<group>"; };
+		3FD23C4FD40AA8C685D7AC24 /* IdeaBaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdeaBaseView.swift; sourceTree = "<group>"; };
+		405D6B84AA180DCECB443D17 /* CommentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentsView.swift; sourceTree = "<group>"; };
+		431A07B8A3E0C8675FF3B73E /* VotingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotingTests.swift; sourceTree = "<group>"; };
+		4442A87BD0E0DF2EDEFDEB5E /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		538C215C50FAC1E66FACC432 /* PostDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailView.swift; sourceTree = "<group>"; };
+		58CD228522AE808B2ED956ED /* AppStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStateTests.swift; sourceTree = "<group>"; };
+		5FAA7DAFF1C31D2F8522563A /* PaywallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallTests.swift; sourceTree = "<group>"; };
+		6075345F07CE734F90BEAB50 /* TestConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestConfig.swift; sourceTree = "<group>"; };
+		60D04923B497EEE3B36AB977 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		659AC12B8BF4E13BA2B9DE6E /* FlintWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintWidgets.swift; sourceTree = "<group>"; };
+		68D009EEFF55467E95399AB8 /* PostTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostTests.swift; sourceTree = "<group>"; };
+		6D4A368FFF996E7417CF0B71 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		6E23F8E26AA60CD12ECB97EE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6FBD0B8BA95547EEA11359FF /* NewPostsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPostsProvider.swift; sourceTree = "<group>"; };
+		747DED994F8CEF2DD1CADDFC /* View+Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Glass.swift"; sourceTree = "<group>"; };
+		7539D38E29954FFEE4835D77 /* FlintWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlintWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		76239651C8987AB3AF0B58C2 /* SnapshotHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotHelper.swift; sourceTree = "<group>"; };
+		7C3847E99B44684220FA0C6B /* AuthResponseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthResponseTests.swift; sourceTree = "<group>"; };
+		7DE9E5593857EF61DCE58345 /* WidgetAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetAPI.swift; sourceTree = "<group>"; };
+		7F04EC12D1CCA065A7695A08 /* FlintApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintApp.swift; sourceTree = "<group>"; };
+		87ED1D43A7D0C783D9952442 /* PostRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostRow.swift; sourceTree = "<group>"; };
+		888CEF1DF90141D95EF9A0AA /* FlintAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintAPI.swift; sourceTree = "<group>"; };
+		8BF02A9F8F237A3BCE01E309 /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
+		8D6627D4E605F936A0F3B62A /* WatchModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModels.swift; sourceTree = "<group>"; };
+		91707359D51EAE38FD5D8F3D /* NewFeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewFeedView.swift; sourceTree = "<group>"; };
+		94F32D68BEB0B7B8123E5A2E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9ABAE5DE329371A5D919339F /* WidgetModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetModels.swift; sourceTree = "<group>"; };
+		9B31F11CBA5E2C65AF2DD123 /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
+		9E15AEDEF4638EC49567E9AA /* FlintWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintWatchApp.swift; sourceTree = "<group>"; };
+		A2112DAD8B8749F4D1B8D7F3 /* HotPostsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotPostsWidget.swift; sourceTree = "<group>"; };
+		A30FD6EB9CDC5536958B3D0B /* FlintAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintAPITests.swift; sourceTree = "<group>"; };
+		A6DAE9D15115AF714CFFCE54 /* CommentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentTests.swift; sourceTree = "<group>"; };
+		A87521C8480BF031E2CBA8A1 /* FlintWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FlintWidgets.entitlements; sourceTree = "<group>"; };
+		B2EBA55262B6B187CCA7DD81 /* IdeaBase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdeaBase.swift; sourceTree = "<group>"; };
+		B3C624CCA659149C3B2815F3 /* PromoTour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromoTour.swift; sourceTree = "<group>"; };
+		B75695D1ED9235E1529F678D /* FlintPro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlintPro.swift; sourceTree = "<group>"; };
+		B81EED74BC1730EED2EAA5DD /* Post.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
+		BB781A13E40DBB2117C6D476 /* Comment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comment.swift; sourceTree = "<group>"; };
+		BBCDFD874C2B7C56834141B1 /* FlintTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FlintTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD44FA534E45283E0EBE30DD /* BuildView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildView.swift; sourceTree = "<group>"; };
+		BD454171CE40B3A63C56AF24 /* UserProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileTests.swift; sourceTree = "<group>"; };
+		C1544DF3271741143A5F618D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C3D1D004199ABCBC98B03121 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		C518C3DCE636C6F256AD70F2 /* PreviewScreenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewScreenshot.swift; sourceTree = "<group>"; };
+		CF26CE3CFA5694184484791B /* Flint.storekit */ = {isa = PBXFileReference; path = Flint.storekit; sourceTree = "<group>"; };
+		D1C9C8DABEA130D765188B1E /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		D4CA2B6A47C5918E7C331053 /* MockFlintAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockFlintAPI.swift; sourceTree = "<group>"; };
+		D67B98D2704B493BAAD0E298 /* WhatsNewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewSheet.swift; sourceTree = "<group>"; };
+		DFA5B86DBFEFC579BF9C8552 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E0C10958CD0160BC9DA709C2 /* WatchAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAPI.swift; sourceTree = "<group>"; };
+		E2D23A5C029240906DFEFE91 /* HotPostsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotPostsProvider.swift; sourceTree = "<group>"; };
+		F3CF84F520FFB607E9832E96 /* FlintUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FlintUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F68ED196AC706CC23C268452 /* PostDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailView.swift; sourceTree = "<group>"; };
+		FC390955D389902CD6FEDD81 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		21B8F53BCDC1048AADF8C61B /* FlintTests */ = {
+			isa = PBXGroup;
+			children = (
+				58CD228522AE808B2ED956ED /* AppStateTests.swift */,
+				7C3847E99B44684220FA0C6B /* AuthResponseTests.swift */,
+				A6DAE9D15115AF714CFFCE54 /* CommentTests.swift */,
+				A30FD6EB9CDC5536958B3D0B /* FlintAPITests.swift */,
+				9B31F11CBA5E2C65AF2DD123 /* IntegrationTests.swift */,
+				D4CA2B6A47C5918E7C331053 /* MockFlintAPI.swift */,
+				68D009EEFF55467E95399AB8 /* PostTests.swift */,
+				6075345F07CE734F90BEAB50 /* TestConfig.swift */,
+				BD454171CE40B3A63C56AF24 /* UserProfileTests.swift */,
+				431A07B8A3E0C8675FF3B73E /* VotingTests.swift */,
+			);
+			path = FlintTests;
+			sourceTree = "<group>";
+		};
+		239337A4E1C14BDBEB436C37 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				CF26CE3CFA5694184484791B /* Flint.storekit */,
+				5FAA7DAFF1C31D2F8522563A /* PaywallTests.swift */,
+				C518C3DCE636C6F256AD70F2 /* PreviewScreenshot.swift */,
+				B3C624CCA659149C3B2815F3 /* PromoTour.swift */,
+				76239651C8987AB3AF0B58C2 /* SnapshotHelper.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		3B0CE12E5EFAA27F1F27FCD1 /* Providers */ = {
+			isa = PBXGroup;
+			children = (
+				E2D23A5C029240906DFEFE91 /* HotPostsProvider.swift */,
+				6FBD0B8BA95547EEA11359FF /* NewPostsProvider.swift */,
+				0664DC6DBEB7D9DC56E3927B /* StatsProvider.swift */,
+			);
+			path = Providers;
+			sourceTree = "<group>";
+		};
+		4A9124248A1138271812F25C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D1C9C8DABEA130D765188B1E /* AppState.swift */,
+				BB781A13E40DBB2117C6D476 /* Comment.swift */,
+				B2EBA55262B6B187CCA7DD81 /* IdeaBase.swift */,
+				B81EED74BC1730EED2EAA5DD /* Post.swift */,
+				C3D1D004199ABCBC98B03121 /* User.swift */,
+				4442A87BD0E0DF2EDEFDEB5E /* UserProfile.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		5CA6D3E2E10C33CC0CA70DA0 /* API */ = {
+			isa = PBXGroup;
+			children = (
+				888CEF1DF90141D95EF9A0AA /* FlintAPI.swift */,
+				60D04923B497EEE3B36AB977 /* KeychainHelper.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+		629E2F6A9727A5DA5695F063 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7DE9E5593857EF61DCE58345 /* WidgetAPI.swift */,
+				9ABAE5DE329371A5D919339F /* WidgetModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		65362012FAA745E8EA59048D /* watchos */ = {
+			isa = PBXGroup;
+			children = (
+				FC390955D389902CD6FEDD81 /* Assets.xcassets */,
+				05D81606FC82B55492BB8937 /* ContentView.swift */,
+				9E15AEDEF4638EC49567E9AA /* FlintWatchApp.swift */,
+				AB654FB592CE42847DBAC19C /* Models */,
+				AE0DD9FF1C05E24F963A4B1C /* Views */,
+			);
+			path = watchos;
+			sourceTree = "<group>";
+		};
+		79736A5162926B678E0C3CDA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				010C53F86CABA320811D2AF2 /* AppStoreMatches.swift */,
+				23A3BE1C24606CCA5E18E893 /* AuthSheet.swift */,
+				BD44FA534E45283E0EBE30DD /* BuildView.swift */,
+				405D6B84AA180DCECB443D17 /* CommentsView.swift */,
+				B75695D1ED9235E1529F678D /* FlintPro.swift */,
+				3FD23C4FD40AA8C685D7AC24 /* IdeaBaseView.swift */,
+				538C215C50FAC1E66FACC432 /* PostDetailView.swift */,
+				06615C1B4ACA7E05C458C39C /* SplashView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A3E76599CCED446DCF6D429B = {
+			isa = PBXGroup;
+			children = (
+				C1544DF3271741143A5F618D /* Assets.xcassets */,
+				DFA5B86DBFEFC579BF9C8552 /* ContentView.swift */,
+				3F51238F4C668EE8BEE7458F /* Flint.icon */,
+				7F04EC12D1CCA065A7695A08 /* FlintApp.swift */,
+				94F32D68BEB0B7B8123E5A2E /* PrivacyInfo.xcprivacy */,
+				8BF02A9F8F237A3BCE01E309 /* TutorialView.swift */,
+				747DED994F8CEF2DD1CADDFC /* View+Glass.swift */,
+				D67B98D2704B493BAAD0E298 /* WhatsNewSheet.swift */,
+				5CA6D3E2E10C33CC0CA70DA0 /* API */,
+				21B8F53BCDC1048AADF8C61B /* FlintTests */,
+				C642B3B2A02C4EE70F278EAF /* melete-v4 */,
+				4A9124248A1138271812F25C /* Models */,
+				239337A4E1C14BDBEB436C37 /* UITests */,
+				79736A5162926B678E0C3CDA /* Views */,
+				C7064AF918D959AD365ED143 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB654FB592CE42847DBAC19C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E0C10958CD0160BC9DA709C2 /* WatchAPI.swift */,
+				8D6627D4E605F936A0F3B62A /* WatchModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AE0DD9FF1C05E24F963A4B1C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6D4A368FFF996E7417CF0B71 /* Colors.swift */,
+				25BBAAA5838F67D2ADBA94CD /* ComposeView.swift */,
+				1DACEB07BE88F70CEEE0B55B /* HotFeedView.swift */,
+				91707359D51EAE38FD5D8F3D /* NewFeedView.swift */,
+				F68ED196AC706CC23C268452 /* PostDetailView.swift */,
+				87ED1D43A7D0C783D9952442 /* PostRow.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C642B3B2A02C4EE70F278EAF /* melete-v4 */ = {
+			isa = PBXGroup;
+			children = (
+				65362012FAA745E8EA59048D /* watchos */,
+				F9AB6905AAA5D70F1FC0A6EF /* widgets-ios */,
+			);
+			name = "melete-v4";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		C7064AF918D959AD365ED143 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				27A03FE61351781FF2B0E1ED /* Flint.app */,
+				BBCDFD874C2B7C56834141B1 /* FlintTests.xctest */,
+				F3CF84F520FFB607E9832E96 /* FlintUITests.xctest */,
+				7539D38E29954FFEE4835D77 /* FlintWatch.app */,
+				1E3EA641A91738AF787375CE /* FlintWidgetsExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DF40EFD3AD6CB3FFE2543D06 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A2112DAD8B8749F4D1B8D7F3 /* HotPostsWidget.swift */,
+				038FC5B8132ACD40053AC973 /* NewPostsWidget.swift */,
+				164BA83FC4270724A228DD85 /* StatsWidget.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F9AB6905AAA5D70F1FC0A6EF /* widgets-ios */ = {
+			isa = PBXGroup;
+			children = (
+				0B262F859B34C640C6AE694A /* Assets.xcassets */,
+				A87521C8480BF031E2CBA8A1 /* FlintWidgets.entitlements */,
+				659AC12B8BF4E13BA2B9DE6E /* FlintWidgets.swift */,
+				6E23F8E26AA60CD12ECB97EE /* Info.plist */,
+				629E2F6A9727A5DA5695F063 /* Models */,
+				3B0CE12E5EFAA27F1F27FCD1 /* Providers */,
+				DF40EFD3AD6CB3FFE2543D06 /* Views */,
+			);
+			path = "widgets-ios";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		09A60F5D9DD4030FFBA49EBD /* FlintUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B38240C11CD5AD96B7CA2775 /* Build configuration list for PBXNativeTarget "FlintUITests" */;
+			buildPhases = (
+				EBB57657A03DB8A36ACFC335 /* Sources */,
+				6F6E898432EE97E513390A5B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2031BD335C669011A501E1A6 /* PBXTargetDependency */,
+			);
+			name = FlintUITests;
+			packageProductDependencies = (
+			);
+			productName = FlintUITests;
+			productReference = F3CF84F520FFB607E9832E96 /* FlintUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		29E09D2AFB7EA3F18AF115BC /* FlintTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ECA600EA5B6E393F69D0BE33 /* Build configuration list for PBXNativeTarget "FlintTests" */;
+			buildPhases = (
+				91241C4EBA2622FE05BBE636 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				57AE4079C2C41E36070EDD9C /* PBXTargetDependency */,
+			);
+			name = FlintTests;
+			packageProductDependencies = (
+			);
+			productName = FlintTests;
+			productReference = BBCDFD874C2B7C56834141B1 /* FlintTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6CB0E5F3DBB7670B6EA2082D /* FlintWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 397E6F17281EF846E1077423 /* Build configuration list for PBXNativeTarget "FlintWatch" */;
+			buildPhases = (
+				E71AC8AA2F950CD7EC221C50 /* Sources */,
+				6FF137C86276B97FA1C51345 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlintWatch;
+			packageProductDependencies = (
+			);
+			productName = FlintWatch;
+			productReference = 7539D38E29954FFEE4835D77 /* FlintWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D2B6F495F401EAB2B2315690 /* FlintWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6FBD5554E9F352A166024352 /* Build configuration list for PBXNativeTarget "FlintWidgetsExtension" */;
+			buildPhases = (
+				1FEA180B0CFBF4C0E8115149 /* Sources */,
+				81D0F7F11106ABDFDB3AEB50 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlintWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = FlintWidgetsExtension;
+			productReference = 1E3EA641A91738AF787375CE /* FlintWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		FCBF8911DD76CDFEB024468F /* Flint */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4A9B0C2882E997553A7DC288 /* Build configuration list for PBXNativeTarget "Flint" */;
+			buildPhases = (
+				D9AE8212788500131A76AC6F /* Sources */,
+				B8F41D787DCA63643D00EBFF /* Resources */,
+				0D7B8A2E611D98C854AB65A4 /* Embed Foundation Extensions */,
+				0C3DDE41168FE80F5565AF1F /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8FE9A2C0BED94B830D39E747 /* PBXTargetDependency */,
+				DE910F5F12272EBF8039B237 /* PBXTargetDependency */,
+				48F5622C119CAEA3A90A1660 /* PBXTargetDependency */,
+			);
+			name = Flint;
+			packageProductDependencies = (
+			);
+			productName = Flint;
+			productReference = 27A03FE61351781FF2B0E1ED /* Flint.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5FB4A80B97536C63EDB86BDC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					09A60F5D9DD4030FFBA49EBD = {
+						DevelopmentTeam = QMM486NPYC;
+						TestTargetID = FCBF8911DD76CDFEB024468F;
+					};
+					29E09D2AFB7EA3F18AF115BC = {
+						DevelopmentTeam = QMM486NPYC;
+					};
+					6CB0E5F3DBB7670B6EA2082D = {
+						DevelopmentTeam = QMM486NPYC;
+						ProvisioningStyle = Manual;
+					};
+					D2B6F495F401EAB2B2315690 = {
+						DevelopmentTeam = QMM486NPYC;
+						ProvisioningStyle = Manual;
+					};
+					FCBF8911DD76CDFEB024468F = {
+						DevelopmentTeam = QMM486NPYC;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 365D98C0A9E92BE879BB433D /* Build configuration list for PBXProject "Flint" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A3E76599CCED446DCF6D429B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BA1F3826D347D91CF36C0344 /* XCRemoteSwiftPackageReference "SwiftLint" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C7064AF918D959AD365ED143 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6CB0E5F3DBB7670B6EA2082D /* FlintWatch */,
+				FCBF8911DD76CDFEB024468F /* Flint */,
+				29E09D2AFB7EA3F18AF115BC /* FlintTests */,
+				09A60F5D9DD4030FFBA49EBD /* FlintUITests */,
+				D2B6F495F401EAB2B2315690 /* FlintWidgetsExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6F6E898432EE97E513390A5B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E785E8F0156DBDAD1B7DC86 /* Flint.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6FF137C86276B97FA1C51345 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44A345CB29810FE18E745FDC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81D0F7F11106ABDFDB3AEB50 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				681875CFCC9BDCECDDBB90E1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B8F41D787DCA63643D00EBFF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B3BE266F16C3A9F27E40D53 /* Assets.xcassets in Resources */,
+				E8B355FB3C72479148ABB245 /* Flint.icon in Resources */,
+				0912BDC6D2F56CD60EA07B4F /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1FEA180B0CFBF4C0E8115149 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66057FACE0C3E896F16DF344 /* FlintWidgets.swift in Sources */,
+				24578F88A360EBBA92F1ADDC /* HotPostsProvider.swift in Sources */,
+				FF50EB9963EBE72C9DF40F8B /* HotPostsWidget.swift in Sources */,
+				5E037B1B68F68FE35E1223A9 /* NewPostsProvider.swift in Sources */,
+				E421363A51DB4BE6AD401E44 /* NewPostsWidget.swift in Sources */,
+				115EF5D1A3E5341CA603E7C2 /* StatsProvider.swift in Sources */,
+				71BC2C6B4C4A75C044DCF94D /* StatsWidget.swift in Sources */,
+				24F956887A7C0465C57BAC3C /* WidgetAPI.swift in Sources */,
+				9E0D64F2A2CC63D402F48B67 /* WidgetModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91241C4EBA2622FE05BBE636 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B2E00E2065CA512757717CD /* AppStateTests.swift in Sources */,
+				D44A256CE66A13B72D92FA51 /* AuthResponseTests.swift in Sources */,
+				46A0FCDB7C85110020E0FEDF /* CommentTests.swift in Sources */,
+				7DFB30BBAAFB26A9FDF4A28B /* FlintAPITests.swift in Sources */,
+				059E8BC2BCE189BF18AF2A7C /* IntegrationTests.swift in Sources */,
+				51BDFD234E529BDAF15502CA /* MockFlintAPI.swift in Sources */,
+				B108DDC21F0FFC32F776BEB4 /* PostTests.swift in Sources */,
+				0D84CBCBC8B45127E740320A /* TestConfig.swift in Sources */,
+				E93E7694FD81D3DAF657813B /* UserProfileTests.swift in Sources */,
+				F96180C426C5C22841457A29 /* VotingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9AE8212788500131A76AC6F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEF0BC2F626569C18F4FA868 /* AppState.swift in Sources */,
+				A8AE6807D2A0C4F4C0B6E2EF /* AppStoreMatches.swift in Sources */,
+				03236EF47879272B4D833DBC /* AuthSheet.swift in Sources */,
+				B14F503D79C7A18EC64A97DA /* BuildView.swift in Sources */,
+				46A7DAA38B023CF703AD0751 /* Comment.swift in Sources */,
+				BE470FEE233EB6F46E456CD5 /* CommentsView.swift in Sources */,
+				2374575B20EDB4666857F609 /* ContentView.swift in Sources */,
+				5B1FD944DC188F8D7FE10D88 /* FlintAPI.swift in Sources */,
+				1EB888E470EF8A61C1D49116 /* FlintApp.swift in Sources */,
+				EE0ABDF15EDEC17C3ADA4312 /* FlintPro.swift in Sources */,
+				BEAF04983BE9FEF1313E1395 /* IdeaBase.swift in Sources */,
+				760CB7F92CCC5DD48E73B728 /* IdeaBaseView.swift in Sources */,
+				E7739782E1E0C5B1D98CAE5D /* KeychainHelper.swift in Sources */,
+				698BA0ADE9267489841445DD /* Post.swift in Sources */,
+				84D64020879BC5BD1CF2C9E3 /* PostDetailView.swift in Sources */,
+				DF59179C55AFC77DB97289EA /* SplashView.swift in Sources */,
+				22B1408E30FAA8ACB44C6DAA /* TutorialView.swift in Sources */,
+				B235E3ABC45AAB8873CE2322 /* User.swift in Sources */,
+				2AE1376EB78D72CC2776BEF3 /* UserProfile.swift in Sources */,
+				31491B058F0CFF949A87AB76 /* View+Glass.swift in Sources */,
+				5CA5EF702A9CD07E9109AE94 /* WhatsNewSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E71AC8AA2F950CD7EC221C50 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1B8FEDF7C2A1E3F417C5D66 /* Colors.swift in Sources */,
+				44E9FB5542E51C2153DF378C /* ComposeView.swift in Sources */,
+				08951F9972A8ECE412B30DA2 /* ContentView.swift in Sources */,
+				4EF719636D6A3D51CB0B3EB2 /* FlintWatchApp.swift in Sources */,
+				4D16D9E15E4A130D4ABC2573 /* HotFeedView.swift in Sources */,
+				F052438E4D493FB72EF39B02 /* NewFeedView.swift in Sources */,
+				67BF11EDD2BEBFFFA382E879 /* PostDetailView.swift in Sources */,
+				08634E413FB749EB07F6B2C0 /* PostRow.swift in Sources */,
+				CE52C35A72D9F9E8A621E3C9 /* WatchAPI.swift in Sources */,
+				8E75F1E99642AE68B7311A12 /* WatchModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EBB57657A03DB8A36ACFC335 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F5CD2773DE4DDF9EEBF8C03 /* PaywallTests.swift in Sources */,
+				204C74942F311D840A5D008E /* PreviewScreenshot.swift in Sources */,
+				51F3A357D052091437EF22A2 /* PromoTour.swift in Sources */,
+				4F23C882256D7E4B8CAE1022 /* SnapshotHelper.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2031BD335C669011A501E1A6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FCBF8911DD76CDFEB024468F /* Flint */;
+			targetProxy = 31D3A9EE86B0C77E7524C1CE /* PBXContainerItemProxy */;
+		};
+		48F5622C119CAEA3A90A1660 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = F87C2315FBAEA54542B48FE8 /* SwiftLintBuildToolPlugin */;
+		};
+		57AE4079C2C41E36070EDD9C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FCBF8911DD76CDFEB024468F /* Flint */;
+			targetProxy = 6C384CC09187D861FC3840A1 /* PBXContainerItemProxy */;
+		};
+		8FE9A2C0BED94B830D39E747 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6CB0E5F3DBB7670B6EA2082D /* FlintWatch */;
+			targetProxy = CF1E3195766D13B46FC8E2EC /* PBXContainerItemProxy */;
+		};
+		DE910F5F12272EBF8039B237 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D2B6F495F401EAB2B2315690 /* FlintWidgetsExtension */;
+			targetProxy = 9D068344601A86C825710CE8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		18AC9E96FE54764ACFD9D72B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = QMM486NPYC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.heyitsmejosh.spark;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.watchos;
+				PROVISIONING_PROFILE_SPECIFIER = "Flint Watch App Store";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		1E03BB7E72CECF69A9763D74 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Flint;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Flint.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark;
+				PROVISIONING_PROFILE_SPECIFIER = "Sparkjar iOS App Store 20260810";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3CA6CC1E7C3312DA206033D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = QMM486NPYC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.heyitsmejosh.spark;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.watchos;
+				PROVISIONING_PROFILE_SPECIFIER = "Flint Watch App Store";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		4ECF6F94239A25E58C0CA381 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = "../widgets-ios/FlintWidgets.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				INFOPLIST_FILE = "../widgets-ios/Info.plist";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2026 Joshua Trommel";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.widgets;
+				PRODUCT_NAME = FlintWidgets;
+				PROVISIONING_PROFILE_SPECIFIER = "Spark Widgets App Store";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6A1EAF22F8359C9178FF97B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 202701021333;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = QMM486NPYC;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 4.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6B50E355BFCBAECA436FDF71 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Flint;
+			};
+			name = Release;
+		};
+		7EC338BD8D5C9FB52D8641DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 202701021333;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = QMM486NPYC;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 4.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9B95E73BF2D81694EF8E1D0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Flint.app/Flint";
+			};
+			name = Release;
+		};
+		B0ADD51FAE71FA1E9F1F1561 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Flint.app/Flint";
+			};
+			name = Debug;
+		};
+		E70D7193D057630958DC1E52 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Flint;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Flint.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Flint;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark;
+				PROVISIONING_PROFILE_SPECIFIER = "Sparkjar iOS App Store 20260810";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		ECC17B907B35CB01370E0B3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Flint;
+			};
+			name = Debug;
+		};
+		F75414175744BEA3CAD3D9CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = "../widgets-ios/FlintWidgets.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				INFOPLIST_FILE = "../widgets-ios/Info.plist";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2026 Joshua Trommel";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.heyitsmejosh.spark.widgets;
+				PRODUCT_NAME = FlintWidgets;
+				PROVISIONING_PROFILE_SPECIFIER = "Spark Widgets App Store";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		365D98C0A9E92BE879BB433D /* Build configuration list for PBXProject "Flint" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A1EAF22F8359C9178FF97B1 /* Debug */,
+				7EC338BD8D5C9FB52D8641DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		397E6F17281EF846E1077423 /* Build configuration list for PBXNativeTarget "FlintWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18AC9E96FE54764ACFD9D72B /* Debug */,
+				3CA6CC1E7C3312DA206033D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4A9B0C2882E997553A7DC288 /* Build configuration list for PBXNativeTarget "Flint" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E03BB7E72CECF69A9763D74 /* Debug */,
+				E70D7193D057630958DC1E52 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6FBD5554E9F352A166024352 /* Build configuration list for PBXNativeTarget "FlintWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4ECF6F94239A25E58C0CA381 /* Debug */,
+				F75414175744BEA3CAD3D9CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B38240C11CD5AD96B7CA2775 /* Build configuration list for PBXNativeTarget "FlintUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ECC17B907B35CB01370E0B3E /* Debug */,
+				6B50E355BFCBAECA436FDF71 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ECA600EA5B6E393F69D0BE33 /* Build configuration list for PBXNativeTarget "FlintTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0ADD51FAE71FA1E9F1F1561 /* Debug */,
+				9B95E73BF2D81694EF8E1D0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BA1F3826D347D91CF36C0344 /* XCRemoteSwiftPackageReference "SwiftLint" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/SwiftLint";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.59.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F87C2315FBAEA54542B48FE8 /* SwiftLintBuildToolPlugin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BA1F3826D347D91CF36C0344 /* XCRemoteSwiftPackageReference "SwiftLint" */;
+			productName = "plugin:SwiftLintBuildToolPlugin";
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5FB4A80B97536C63EDB86BDC /* Project object */;
+}

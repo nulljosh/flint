@@ -1,10 +1,10 @@
 import XCTest
-@testable import Spark
+@testable import Flint
 
 @MainActor
 final class VotingTests: XCTestCase {
 
-    private func stateWithPosts(_ posts: [Post], mock: MockSparkAPI = MockSparkAPI()) -> (AppState, MockSparkAPI) {
+    private func stateWithPosts(_ posts: [Post], mock: MockFlintAPI = MockFlintAPI()) -> (AppState, MockFlintAPI) {
         mock.fetchPostsResult = .success(posts)
         let state = AppState(api: mock)
         return (state, mock)
@@ -26,7 +26,7 @@ final class VotingTests: XCTestCase {
     }
 
     func testVoteRevertsOnFailure() async {
-        let mock = MockSparkAPI()
+        let mock = MockFlintAPI()
         mock.voteResult = .failure(APIError.badResponse(500))
         let (state, _) = stateWithPosts(samplePosts, mock: mock)
         await state.loadPosts()
@@ -38,7 +38,7 @@ final class VotingTests: XCTestCase {
     }
 
     func testVoteRevertsOnUnauthorized() async {
-        let mock = MockSparkAPI()
+        let mock = MockFlintAPI()
         mock.voteResult = .failure(APIError.unauthorized)
         let (state, _) = stateWithPosts(samplePosts, mock: mock)
         await state.loadPosts()
@@ -49,7 +49,7 @@ final class VotingTests: XCTestCase {
     }
 
     func testDownvoteDecrementsScore() async {
-        let mock = MockSparkAPI()
+        let mock = MockFlintAPI()
         let (state, _) = stateWithPosts(samplePosts, mock: mock)
         await state.loadPosts()
 

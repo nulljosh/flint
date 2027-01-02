@@ -11,14 +11,14 @@
 - Same API as iOS: https://melete.jaybulb.com
 ## Run
 ```bash
-cd macos && xcodegen generate && open SparkMac.xcodeproj
-xcodebuild -scheme SparkMac -destination 'platform=macOS' build
+cd macos && xcodegen generate && open Flint.xcodeproj
+xcodebuild -scheme Flint -destination 'platform=macOS' build
 ```
 ## Key Files
-- SparkApp.swift: App entry point, WindowGroup, menu commands
+- FlintApp.swift: App entry point, WindowGroup, menu commands
 - ContentView.swift: BottomBar (Feed/Create/Profile), error banner
 - Models/AppState.swift: Observable app state for auth, posts, voting
-- API/SparkAPI.swift: HTTP client for Spark APIs, JWT token via Keychain
+- API/FlintAPI.swift: HTTP client for Flint APIs, JWT token via Keychain
 - Views/FeedView.swift: Post list with one New/Top switch
 - Views/PostDetailView.swift: Title, pitch, votes, closest App Store apps, comments; delete and share
 - Views/CreateView.swift: Title and description; every post gets its write-up

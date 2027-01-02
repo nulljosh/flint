@@ -2,10 +2,10 @@
 # App Store screenshots for one simulator, driven with simctl and AXe.
 # No XCUITest involved, so nothing hangs waiting for the app to go idle.
 #
-#   scripts/appstore-shots.sh <simulator-udid> <out-dir> <path/to/Spark.app>
+#   scripts/appstore-shots.sh <simulator-udid> <out-dir> <path/to/Flint.app>
 #
 # Build a Debug app for the simulator first (xcodebuild ... -sdk iphonesimulator
-# -derivedDataPath X build) and pass X/Build/Products/Debug-iphonesimulator/Spark.app.
+# -derivedDataPath X build) and pass X/Build/Products/Debug-iphonesimulator/Flint.app.
 # UITEST_SNAPSHOT signs in a mock user so no real account is touched. The feed is the
 # live feed. Nothing is voted on or posted, so the mock token is never sent anywhere
 # that would reject it.
@@ -13,7 +13,7 @@ set -euo pipefail
 
 U=${1:?simulator udid}
 OUT=${2:?output dir}
-APP=${3:?path to Spark.app}
+APP=${3:?path to Flint.app}
 BID=com.heyitsmejosh.spark
 
 mkdir -p "$OUT"

@@ -1,17 +1,17 @@
 import XCTest
-@testable import Spark
+@testable import Flint
 
-/// Integration tests that hit the real Spark API.
+/// Integration tests that hit the real Flint API.
 /// Skipped unless TestConfig.local.swift provides real credentials.
 final class IntegrationTests: XCTestCase {
 
-    private var api: SparkAPI!
+    private var api: FlintAPI!
 
     override func setUp() {
         super.setUp()
         // Trigger credential loading if TestConfig.local.swift exists
         _ = TestConfig.hasRealCredentials
-        api = SparkAPI.shared
+        api = FlintAPI.shared
     }
 
     func testLoginCreateDeleteFlow() async throws {

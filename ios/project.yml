@@ -1,4 +1,4 @@
-name: Spark
+name: Flint
 options:
   createIntermediateGroups: true  # Xcode 27 rejects a folder listed in two groups, which xcodegen does without this
   bundleIdPrefix: com.heyitsmejosh
@@ -14,28 +14,28 @@ settings:
   MARKETING_VERSION: "4.0"
   CURRENT_PROJECT_VERSION: "202701021333"
 schemes:
-  Spark:
+  Flint:
     build:
       targets:
-        Spark: all
-        SparkUITests: [test]
-        SparkTests: [test]
+        Flint: all
+        FlintUITests: [test]
+        FlintTests: [test]
     test:
       targets:
-        - SparkUITests
-        - SparkTests
+        - FlintUITests
+        - FlintTests
     run:
       config: Debug
     shared: true
 targets:
   # The watch app, inside the iPhone app.
-  SparkWatch:
+  FlintWatch:
     type: application
     platform: watchOS
     deploymentTarget: "10.0"
     sources:
       - ../watchos/ContentView.swift
-      - ../watchos/SparkWatchApp.swift
+      - ../watchos/FlintWatchApp.swift
       - ../watchos/Models
       - ../watchos/Views
       - ../watchos/Assets.xcassets
@@ -53,7 +53,7 @@ targets:
       ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
       INFOPLIST_FILE: ""
       GENERATE_INFOPLIST_FILE: YES
-  Spark:
+  Flint:
     type: application
     platform: iOS
     sources:
@@ -62,7 +62,7 @@ targets:
       - Models
       - Views
       - ContentView.swift
-      - SparkApp.swift
+      - FlintApp.swift
       - TutorialView.swift
       - View+Glass.swift
       - WhatsNewSheet.swift
@@ -82,32 +82,32 @@ targets:
       CODE_SIGN_IDENTITY: "iPhone Distribution"
       PROVISIONING_PROFILE_SPECIFIER: "Sparkjar iOS App Store 20260810"
     entitlements:
-      path: Spark.entitlements
+      path: Flint.entitlements
       properties:
         com.apple.security.application-groups:
           - group.com.jt.spark
         # Required for the native SignInWithAppleButton. xcodegen regenerates
-        # Spark.entitlements from this block, so it must live here — editing
+        # Flint.entitlements from this block, so it must live here — editing
         # the .entitlements file directly gets clobbered on `xcodegen generate`.
         com.apple.developer.applesignin:
           - Default
     dependencies:
-      - target: SparkWatch
-      - target: SparkWidgetsExtension
+      - target: FlintWatch
+      - target: FlintWidgetsExtension
     buildToolPlugins:
       - plugin: SwiftLintBuildToolPlugin
         package: SwiftLint
-  SparkTests:
+  FlintTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: SparkTests
+      - path: FlintTests
     dependencies:
-      - target: Spark
+      - target: Flint
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.spark.tests
       GENERATE_INFOPLIST_FILE: YES
-  SparkUITests:
+  FlintUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
@@ -116,11 +116,11 @@ targets:
       - path: UITests/Flint.storekit   # the plans PaywallTests shows
         buildPhase: resources
     dependencies:
-      - target: Spark
+      - target: Flint
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.spark.uitests
       GENERATE_INFOPLIST_FILE: YES
-  SparkWidgetsExtension:
+  FlintWidgetsExtension:
     type: app-extension
     platform: iOS
     sources:
@@ -134,7 +134,7 @@ targets:
       INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright 2026 Joshua Trommel"
       PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.spark.widgets
       ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
-      PRODUCT_NAME: SparkWidgets
+      PRODUCT_NAME: FlintWidgets
       CODE_SIGN_STYLE: Manual
       CODE_SIGN_IDENTITY: "iPhone Distribution"
       PROVISIONING_PROFILE_SPECIFIER: "Spark Widgets App Store"
@@ -148,7 +148,7 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: ../widgets-ios/SparkWidgets.entitlements
+      path: ../widgets-ios/FlintWidgets.entitlements
       properties:
         com.apple.security.application-groups:
           - group.com.jt.spark

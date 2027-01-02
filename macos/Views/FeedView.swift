@@ -179,7 +179,7 @@ struct VoteButton: View {
             Image(systemName: isMine ? "\(icon).circle.fill" : icon)
                 .font(isMine ? .body : .subheadline)
                 .symbolRenderingMode(.palette)
-                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.sparkBlue : Color.secondary, Color.bulb)
+                .foregroundStyle(isMine ? Color.onAccent : appState.isLoggedIn ? Color.flintBlue : Color.secondary, Color.bulb)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 20, height: 20)
         }

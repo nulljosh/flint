@@ -1,7 +1,7 @@
 import Foundation
-@testable import Spark
+@testable import Flint
 
-final class MockSparkAPI: SparkAPIProtocol, @unchecked Sendable {
+final class MockFlintAPI: FlintAPIProtocol, @unchecked Sendable {
     var loginResult: Result<AuthResponse, Error> = .success(
         AuthResponse(token: "mock_token", username: "testuser", userId: "uid1")
     )

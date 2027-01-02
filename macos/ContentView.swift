@@ -80,7 +80,7 @@ struct BottomBar: View {
                             .background(selection == item ? Color.bulb : .clear, in: Capsule())
                         Text(item.rawValue).font(.caption)
                     }
-                    .foregroundStyle(selection == item ? Color.sparkBlue : Color.secondary)
+                    .foregroundStyle(selection == item ? Color.flintBlue : Color.secondary)
                     .frame(maxWidth: .infinity, minHeight: 48)
                     .contentShape(Rectangle())
                 }
@@ -134,8 +134,8 @@ struct ErrorBanner: View {
 
 extension Color {
     // Apple's own colours, so the app follows the system. The web copies them in brand/tokens.css.
-    // ponytail: sparkBlue and bulb keep their old names. One tints text, the other fills buttons.
-    static let sparkBlue = Color.blue
+    // flintBlue tints text, bulb fills buttons.
+    static let flintBlue = Color.blue
     static let bulb = Color.blue
     static let paper = Color(nsColor: .windowBackgroundColor)
     static let card = Color(nsColor: .controlBackgroundColor)

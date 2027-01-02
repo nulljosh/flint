@@ -30,7 +30,7 @@ struct NewPostsProvider: TimelineProvider {
             completion(.placeholder)
             return
         }
-        let cached = SparkWidgetAPI.newPosts(from: SparkWidgetAPI.cachedPosts())
+        let cached = FlintWidgetAPI.newPosts(from: FlintWidgetAPI.cachedPosts())
         completion(NewPostsEntry(date: .now, posts: cached, isPlaceholder: false))
     }
 
@@ -38,12 +38,12 @@ struct NewPostsProvider: TimelineProvider {
         Task { @Sendable in
             let posts: [WidgetPost]
             do {
-                posts = try await SparkWidgetAPI.fetchPosts()
+                posts = try await FlintWidgetAPI.fetchPosts()
             } catch {
-                posts = SparkWidgetAPI.cachedPosts()
+                posts = FlintWidgetAPI.cachedPosts()
             }
 
-            let newest = SparkWidgetAPI.newPosts(from: posts)
+            let newest = FlintWidgetAPI.newPosts(from: posts)
             let entry = NewPostsEntry(date: .now, posts: newest, isPlaceholder: false)
             let nextUpdate = Calendar.current.date(byAdding: .minute, value: 15, to: .now)!
             completion(Timeline(entries: [entry], policy: .after(nextUpdate)))

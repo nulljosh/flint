@@ -223,7 +223,7 @@ struct BuildSection: View {
         if let body {
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            request.setValue("Bearer \(SparkAPI.shared.loadToken() ?? "")", forHTTPHeaderField: "Authorization")
+            request.setValue("Bearer \(FlintAPI.shared.loadToken() ?? "")", forHTTPHeaderField: "Authorization")
             request.httpBody = try JSONEncoder().encode(body)
         }
         // A connection left over from the feed can be dead by now, and then a build fails with a timeout. Start a new one.
@@ -232,7 +232,7 @@ struct BuildSection: View {
         let (data, response) = try await session.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         if status == 401 {
-            NotificationCenter.default.post(name: SparkAPI.unauthorizedNotification, object: nil)
+            NotificationCenter.default.post(name: FlintAPI.unauthorizedNotification, object: nil)
             appState.showAuth = true
             throw Failed(errorDescription: "Your sign-in ran out. Sign in, then try again.")
         }

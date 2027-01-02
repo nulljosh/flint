@@ -38,7 +38,7 @@ struct HotPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
                 Image(systemName: "flame.fill")
-                    .foregroundStyle(Color.sparkOrange)
+                    .foregroundStyle(Color.flintOrange)
                 Text("Hot Ideas")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -66,7 +66,7 @@ struct HotPostsWidgetView: View {
         HStack(spacing: 6) {
             Text("\(rank)")
                 .font(.system(size: 14, weight: .bold, design: .rounded))
-                .foregroundStyle(Color.sparkBlue)
+                .foregroundStyle(Color.flintBlue)
                 .frame(width: 18)
             VStack(alignment: .leading, spacing: 1) {
                 Text(post.title)
@@ -78,7 +78,7 @@ struct HotPostsWidgetView: View {
                     Text("\(post.score)")
                         .font(.system(size: 9, weight: .medium).monospacedDigit())
                 }
-                .foregroundStyle(Color.sparkBlue)
+                .foregroundStyle(Color.flintBlue)
             }
         }
     }
@@ -89,7 +89,7 @@ struct HotPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Image(systemName: "flame.fill")
-                    .foregroundStyle(Color.sparkOrange)
+                    .foregroundStyle(Color.flintOrange)
                 Text("Hot Ideas")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
@@ -123,7 +123,7 @@ struct HotPostsWidgetView: View {
         HStack(spacing: 8) {
             Text("\(rank)")
                 .font(.system(size: 16, weight: .bold, design: .rounded))
-                .foregroundStyle(Color.sparkBlue)
+                .foregroundStyle(Color.flintBlue)
                 .frame(width: 20)
 
             VStack(alignment: .leading, spacing: 2) {
@@ -131,7 +131,7 @@ struct HotPostsWidgetView: View {
                     .font(.system(size: 12, weight: .semibold))
                     .lineLimit(1)
                 HStack(spacing: 6) {
-                    SparkCategoryPill(post.category)
+                    FlintCategoryPill(post.category)
                     if let author = post.author {
                         Text(author.username)
                             .font(.system(size: 9))
@@ -148,7 +148,7 @@ struct HotPostsWidgetView: View {
                 Text("\(post.score)")
                     .font(.system(size: 11, weight: .bold).monospacedDigit())
             }
-            .foregroundStyle(Color.sparkBlue)
+            .foregroundStyle(Color.flintBlue)
             .frame(width: 32)
         }
     }
@@ -159,7 +159,7 @@ struct HotPostsWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "flame.fill")
-                    .foregroundStyle(Color.sparkOrange)
+                    .foregroundStyle(Color.flintOrange)
                 Text("Hot Ideas")
                     .font(.headline)
                 Spacer()
@@ -198,7 +198,7 @@ struct HotPostsWidgetView: View {
         HStack(spacing: 10) {
             Text("\(rank)")
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(rank <= 3 ? Color.sparkOrange : Color.sparkBlue)
+                .foregroundStyle(rank <= 3 ? Color.flintOrange : Color.flintBlue)
                 .frame(width: 24)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -210,7 +210,7 @@ struct HotPostsWidgetView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                 HStack(spacing: 8) {
-                    SparkCategoryPill(post.category)
+                    FlintCategoryPill(post.category)
                     if let author = post.author {
                         Label(author.username, systemImage: "person.fill")
                             .font(.system(size: 9))
@@ -227,7 +227,7 @@ struct HotPostsWidgetView: View {
                 Text("\(post.score)")
                     .font(.system(size: 13, weight: .bold).monospacedDigit())
             }
-            .foregroundStyle(Color.sparkBlue)
+            .foregroundStyle(Color.flintBlue)
             .frame(width: 36)
         }
         .padding(.vertical, 2)
