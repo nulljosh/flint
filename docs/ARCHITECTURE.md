@@ -1,10 +1,12 @@
 # Architecture
 
+<img src="architecture.svg" width="600" alt="Architecture">
+
 Flint is an idea forum. People post ideas, vote and comment. A model writes a build spec and a plan for each idea, and a cron adds five new ideas a day on its own. The web app is plain HTML, CSS and JavaScript with no build step. The iPhone, Mac and Apple Watch apps talk to the same API. Rows live in D1 and files in KV, behind the `jaybulb-api` Worker.
 
 ## How it runs
 
-1. A visitor lands on `index.html`. The app itself is `app.html`.
+1. A visitor lands on `web/index.html`. The app itself is `web/app.html`.
 2. The app calls `/api/*`. One Pages Function, `functions/api/[[route]].js`, sends each path to a handler in `api/`.
 3. Handlers read and write rows through the `jaybulb-api` Worker, using `api/_lib/spark.js`. Email goes out through Resend.
 4. The AI paths run `@cf/openai/gpt-oss-120b` on Workers AI through the `AI` binding. `callGemma` in `api/ai.js` makes the call.
@@ -14,23 +16,10 @@ Flint is an idea forum. People post ideas, vote and comment. A model writes a bu
 
 | Path | What it does |
 |---|---|
-| `index.html` | Landing page. Hero, feature list, links to the app and the App Store. |
-| `app.html` | The web app. Feed with sort and filters, post detail with votes and comments, create, profile, settings, the Pro plans, App Store matches in each brief, and a trademark check for brief names. |
-| `user.html` | Public profile page for one user. |
-| `reset.html` | Password reset page. Reads the token from the email link. |
-| `tos.html`, `support.html` | Terms of service and support. Static pages. |
-| `theme.js` | Light and dark theme for every page. The choice is saved in `spark_theme`. Dark is the default. Loads in every `<head>`. |
-| `onboarding.js` | First-run carousel. Loaded by `app.html` only. |
-| `webmcp.js` | Registers the WebMCP tools for agents. Loaded by `app.html`. See [API.md](API.md#webmcp). |
-| `sw.js` | Service worker. Network first. The cache is only the offline fallback for the shell. |
-| `tokens.css` | Design tokens for the pages. A vendored copy, not an import. |
-| `devices.css` | Device frame styles. Copied into `dist/`, but no page loads it. Candidate for removal. |
-| `manifest.json` | PWA manifest. |
-| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon.svg`, `icon-192.svg`, `icon-512.svg`, `mark.svg` | Icons. `scripts/make-appicon.sh` builds the app icon PNGs from `icon.svg`. |
+| `web/` | The site, served as it is. See below. |
 | `Flint.icon` | Icon Composer bundle for the app icon. |
 | `wrangler.toml` | Pages project settings. Project name `sparkjar`, output `dist`, the `AI` binding, and public variables such as `APPLE_CLIENT_ID`. Secrets are not stored here. |
-| `static/_headers` | Security headers for Pages. |
-| `package.json` | npm scripts: `test`, `build`, `dev`, `deploy`. The `name` field still reads `hikko`. |
+| `package.json` | npm scripts: `test`, `build`, `dev`, `deploy`. The landing reads its version from here. |
 | `vitest.config.js` | Test runner config. |
 | `api/` | Backend handlers. See below. |
 | `functions/` | Pages Functions adapter and the single `/api/*` route. |
@@ -46,11 +35,28 @@ Flint is an idea forum. People post ideas, vote and comment. A model writes a bu
 | `metadata/` | App Store listing copy, kept by version. |
 | `screenshots/` | Screenshots for iOS and macOS. |
 | `launch/` | Launch post drafts. Some still describe the old stack, so check them before posting. |
-| `public/` | Not copied by the build, so Pages never serves it. |
 | `dist/` | Build output from `scripts/build-static.sh`. Not committed. |
-| `docs/` | This file, [API.md](API.md), and a ranked list of the ideas on the board. |
-| `README.md`, `WHITEPAPER.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `CHANGELOG.md`, `roadmap.md`, `MONEY.md` | Project docs. `AGENTS.md` is a symlink to `CLAUDE.md`. |
-| `architecture.svg`, `progress.svg` | Diagrams for the README. |
+| `docs/` | This file, the [API](API.md), [whitepaper](WHITEPAPER.md), [roadmap](roadmap.md), [changelog](CHANGELOG.md) and money notes. |
+| `.github/` | Contributing and security notes, and the workflows. |
+
+## Web (`web/`)
+
+| File | What it does |
+|---|---|
+| `index.html` | Landing page. Hero, feature list, links to the app and the App Store. |
+| `app.html` | The web app. Feed with sort and filters, post detail with votes and comments, create, profile, settings, the Pro plans, App Store matches in each brief, and a trademark check for brief names. |
+| `user.html` | Public profile page for one user. |
+| `reset.html` | Password reset page. Reads the token from the email link. |
+| `tos.html`, `support.html` | Terms of service and support. Static pages. |
+| `theme.js` | Light and dark theme for every page. The choice is saved in `spark_theme`. Dark is the default. Loads in every `<head>`. |
+| `onboarding.js` | First-run carousel. Loaded by `app.html` only. |
+| `webmcp.js` | Registers the WebMCP tools for agents. Loaded by `app.html`. See [API.md](API.md#webmcp). |
+| `sw.js` | Service worker. Network first. The cache is only the offline fallback for the shell. |
+| `tokens.css` | Design tokens for the pages. A vendored copy, not an import. |
+| `devices.css` | Device frame styles. Copied into `dist/`, but no page loads it. Candidate for removal. |
+| `manifest.json` | PWA manifest. |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon.svg`, `icon-192.svg`, `icon-512.svg`, `mark.svg` | Icons. `scripts/make-appicon.sh` builds the app icon PNGs from `icon.svg`. |
+| `_headers` | Security headers for Pages. |
 
 ## Backend (`api/`)
 
@@ -103,6 +109,19 @@ Each file is a handler. `functions/api/[[route]].js` maps the URL to it. Every r
 | `worker/wrangler.jsonc` | Worker name `sparkjar-cron`. Cron `0 * * * *`. Set `SPARK_DAEMON_SECRET` on it with `wrangler secret put`. It must match the Pages value. |
 
 Older posts without a spec are filled in one an hour. `scripts/backfill-enrich.sh`, run by hand, does them all at once.
+
+The cron calls need `Authorization: Bearer $SPARK_DAEMON_SECRET`. `enrich` and `build` also take a signed-in user token.
+
+## Content engine
+
+A set of models (`WRITERS` in `api/ai.js`) each pitches an idea and a quick model judges. `callGemma` (gpt-oss-120b) is the backup everywhere. DeepSeek builds the pages and flux draws pictures. `?type=rewrite` shortens a `gemma` idea over 35 words; the old text stays in the `BUILDS` store under `was:<id>`.
+
+### Built apps
+
+- `POST /api/ai?type=build` with `{id, from, change}` rewrites the app stored under key `from`. The page always comes from our own `BUILDS` store, never from the caller. Your own changes keep the first version's key as `root`, so people's data survives them. A change to someone else's app gets a new one, so their link never opens your data.
+- `api/_lib/kit.js` gives a built page `keep`, `kept` and `savePDF`. The page around it (`web/built-app.js`, on `/app.html` and `/try`) does the storing: IndexedDB, one copy per version plus the latest per `root`, so Undo brings data back. It hands out only real PDFs. `PAGE_RULES` in `api/ai.js` tells the model about them. The kit is added on the way out, never stored, so older apps get the current one.
+- The same place adds a no-network guard (CSP) to every page. Keep it: a built page can hold the person's photos.
+- `shells/` holds the iPhone, Mac and Android projects people download. `scripts/build-static.sh` bundles them into `dist/shells.json`, and `web/native.js` puts in the page, name, id and icon and zips it in the browser. After editing `shells/apple/project.yml`, run `xcodegen generate` there and commit the `.xcodeproj`. Android is pinned to Gradle 9.5.0, because its plugin breaks from 9.6.
 
 ## iPhone (`ios/`)
 
@@ -176,8 +195,8 @@ Rows live in D1 and files live in KV, behind the `jaybulb-api` Worker. The schem
 
 | File | What it does |
 |---|---|
-| `scripts/build-static.sh` | Copies the publishable files into `dist/`. The repo root holds too much to publish as is. |
-| `scripts/make-appicon.sh` | Rebuilds the app icon PNGs from `icon.svg`. Always use it, never export by hand. |
+| `scripts/build-static.sh` | Copies `web/` and the brand files into `dist/`. |
+| `scripts/make-appicon.sh` | Rebuilds the app icon PNGs from `web/icon.svg`. Always use it, never export by hand. |
 | `scripts/screenshots.mjs` | Captures hero screenshots in light and dark, with Playwright. |
 | `scripts/backfill-enrich.sh` | One-off. Writes specs and plans for old posts that have none. |
 | `scripts/training-data.mjs` | Writes the model's voted-up ideas as training examples for a model of our own, one JSON chat per line. `node scripts/training-data.mjs > ideas.jsonl` |

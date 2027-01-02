@@ -74,4 +74,4 @@
 - Daily ideas get a second read before they post; a generic idea is thrown out and retried.
 - Web moved to thinkpond.jaybulb.com. Landing has a solid header, a parallax hero and a pond shader footer.
 
-3.0.0 and earlier: [docs/CHANGELOG-old.md](docs/CHANGELOG-old.md)
+3.0.0 and earlier: [CHANGELOG-old.md](CHANGELOG-old.md)

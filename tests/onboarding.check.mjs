@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
-const src = fs.readFileSync(new URL('file://' + process.cwd() + '/onboarding.js')).toString();
+const src = fs.readFileSync(new URL('file://' + process.cwd() + '/web/onboarding.js')).toString();
 const b = await chromium.launch();
 const p = await b.newPage();
 await p.route('**/ob-test', r => r.fulfill({ contentType: 'text/html', body: '<body style="--bg:#111;--text:#eee;--accent:#3B82F6"></body>' }));

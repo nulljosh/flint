@@ -6,7 +6,7 @@
 import {spawn,execFileSync} from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'
 const here=import.meta.dirname, app=path.resolve(here,'../..'), arg=(k,d)=>{const i=process.argv.indexOf('--'+k);return i<0?d:process.argv[i+1]}
 const V=process.argv.includes('--tall'),W=V?1080:1920,H=V?1920:1080,CW=V?432:960,CH=V?768:540   // the frame, and the page the app is laid out on
-const FPS=+arg('fps',30),END=31,OUT=arg('out',V?path.join(here,'flint-trailer-tall.mp4'):path.join(app,'film/trailer.mp4'))
+const FPS=+arg('fps',30),END=31,OUT=arg('out',V?path.join(here,'flint-trailer-tall.mp4'):path.join(app,'web/film/trailer.mp4'))
 const ART=JSON.parse(fs.readFileSync(path.join(here,'art.json'),'utf8')).map(a=>a.id)
 const posts=JSON.parse(fs.readFileSync(path.join(here,'posts.json'),'utf8')).posts
 const log=(...a)=>process.argv.includes('--debug')&&console.error(((performance.now())/1000).toFixed(1),...a)

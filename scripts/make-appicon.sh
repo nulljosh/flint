@@ -1,11 +1,11 @@
 #!/bin/sh
-# Regenerate all Spark app icon PNGs from icon.svg. ALWAYS use this — never hand-export.
+# Regenerate all Spark app icon PNGs from web/icon.svg. ALWAYS use this — never hand-export.
 # Renders at 1024 full-bleed (square corners, no alpha; Apple rounds them itself), then scales
 # down for macOS/watchOS sizes. Mirrors nulljosh.github.io/scripts/make-appicon.sh.
 set -e
 cd "$(dirname "$0")/.."
 MASTER="/tmp/spark-icon-1024.png"
-sed 's/ rx="224"//' icon.svg | rsvg-convert -w 1024 -h 1024 | magick - -alpha off "$MASTER"
+sed 's/ rx="224"//' web/icon.svg | rsvg-convert -w 1024 -h 1024 | magick - -alpha off "$MASTER"
 sips -g pixelWidth -g pixelHeight -g hasAlpha "$MASTER" | grep -q 'hasAlpha: no'
 sips -g pixelWidth "$MASTER" | grep -q 'pixelWidth: 1024'
 
@@ -27,4 +27,4 @@ for sz in 48 55 58 80 87 88 100 172 196 216 1024; do
   sips -z "$sz" "$sz" "$MASTER" --out "$WATCH/icon-$sz.png" >/dev/null
 done
 
-echo "OK: regenerated iOS/macOS/watchOS icons from icon.svg"
+echo "OK: regenerated iOS/macOS/watchOS icons from web/icon.svg"

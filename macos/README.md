@@ -1,4 +1,4 @@
-![Flint macOS](../icon.svg)
+![Flint macOS](../web/icon.svg)
 
 # Flint macOS
 
