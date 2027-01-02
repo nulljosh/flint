@@ -77,11 +77,39 @@
         .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--modal-bg); padding: 20px; z-index: 1000; }
         .modal.show { display: flex; align-items: center; justify-content: center; }
         .modal-box { background: var(--surface); padding: 32px; border-radius: 28px; width: 100%; max-width: 500px; border: 1px solid var(--border); overflow-y: auto; max-height: 85vh; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-        .tab { background: transparent; color: var(--text3); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; }
-        .tab.active { background: var(--surface2); color: var(--text); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
+        .auth { max-width: 420px; padding: 32px 28px 24px; text-align: center; position: relative; }
+        .auth .close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; }
+        .auth-mark { display: block; height: 84px; margin: 0 auto 16px; filter: drop-shadow(0 6px 18px rgba(10,132,255,.35)); }
+        .auth h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+        .auth-sub { color: var(--text2); font-size: 15px; margin: 6px 0 20px; }
+        .auth .error:empty, .auth .success:empty { display: none; }
+        .provider { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; margin-bottom: 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none; }
+        .provider[hidden] { display: none; }
+        .provider:hover { background: var(--surface2); }
+        .provider svg { width: 18px; height: 18px; fill: currentColor; }
+        .provider.apple { background: var(--text); border-color: var(--text); color: var(--bg); }
+        .provider.apple:hover { opacity: .85; }
+        /* Google draws its own button inside the frame. Hidden until it says it is there. */
+        .google { display: none; height: 44px; margin-bottom: 10px; }
+        .google.on { display: block; }
+        .google iframe { width: 100%; height: 42px; margin-top: 2px; border: 0; color-scheme: light; }
+        .or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--text2); font-size: 13px; }
+        .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .fields { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: var(--surface); }
+        .fields:focus-within { border-color: var(--accent); }
+        .field { display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+        .field + .field { border-top: 1px solid var(--border); }
+        .field svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--link, var(--accent)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .field input { flex: 1; min-width: 0; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none; }
+        .eye { background: none; border: 0; width: 44px; height: 44px; margin-right: -12px; cursor: pointer; display: grid; place-items: center; }
+        .eye svg { stroke: var(--text2); }
+        .eye[aria-pressed="true"] svg { stroke: var(--link, var(--accent)); }
+        .auth .btn { height: 48px; font-size: 16px; font-weight: 600; }
+        .auth-foot { margin-top: 14px; font-size: 15px; color: var(--text2); }
+        .auth-foot.small { font-size: 13px; }
+        .auth-foot a { color: var(--link, var(--accent)); text-decoration: none; }
         input, textarea, select { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 8px; font-size: 16px; margin-bottom: 15px; font-family: inherit; }
         textarea { min-height: 100px; }
         button, .btn { font-family: inherit; }
@@ -234,52 +262,53 @@
     </main>
 
 
-    <!-- Auth Modal -->
-    <div class="modal" id="authModal">
-        <div class="modal-box">
+    <!-- Auth Modal: the same screen as ios/Views/AuthSheet.swift -->
+    <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="modal-box auth">
             <button type="button" class="close" aria-label="Close" onclick="closeAuthModal()">&times;</button>
-            <div class="tabs">
-                <button class="tab active" onclick="switchAuthTab('login')">Login</button>
-                <button class="tab" onclick="switchAuthTab('register')">Register</button>
+            <svg class="auth-mark" viewBox="262 152 500 720" aria-hidden="true"><path fill="currentColor" d="M512 172C440 270 340 440 282 640L372 690 424 652 408 812 512 852Z"/><path fill="#0A84FF" d="M512 172C584 270 684 440 742 640L652 690 600 652 616 812 512 852Z"/></svg>
+            <h2 id="authTitle">Welcome back</h2>
+            <p class="auth-sub" id="authSub">Sign in to post, vote and build.</p>
+            <div id="authError" class="error" role="alert"></div>
+
+            <div id="authProviders">
+                <a href="/api/auth/apple-web" class="provider apple" id="appleBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Continue with Apple</a>
+                <div class="google" id="googleBtn"></div>
+                <a href="/api/auth/github" class="provider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Continue with GitHub</a>
+                <div class="or"><span>or</span></div>
             </div>
 
             <div id="loginTab" class="tab-content active">
-                <div id="loginForm">
-                    <h2 style="margin-bottom:20px">Login</h2>
-                    <div id="loginError" class="error"></div>
-                    <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:var(--surface2);color:var(--text);text-decoration:none;margin-bottom:12px">Sign in with GitHub</a>
-                    <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:var(--text);color:var(--bg);text-decoration:none;margin-bottom:12px">Sign in with Apple</a>
-                    <div style="text-align:center;color:var(--text3);font-size:13px;margin-bottom:12px">or</div>
-                    <input type="text" id="loginUsername" placeholder="Username">
-                    <input type="password" id="loginPassword" placeholder="Password">
-                    <button class="btn" onclick="login()">Login</button>
-                    <p style="text-align:center;margin-top:15px"><a href="#" onclick="showForgotPassword(event)" style="color:var(--text3);font-size:14px;text-decoration:none">Forgot password?</a></p>
-                </div>
-                <div id="forgotForm" style="display:none">
-                    <h2 style="margin-bottom:20px">Reset Password</h2>
-                    <div id="forgotError" class="error"></div>
-                    <div id="forgotSuccess" class="success"></div>
-                    <input type="text" id="forgotInput" placeholder="Username or email">
-                    <button class="btn" onclick="submitForgotPassword()">Send Reset Link</button>
-                    <p style="text-align:center;margin-top:15px"><a href="#" onclick="showLoginForm(event)" style="color:var(--text3);font-size:14px;text-decoration:none">Back to login</a></p>
-                </div>
+                <form id="loginForm" onsubmit="login(); return false">
+                    <div class="fields">
+                        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg><input type="text" id="loginUsername" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+                        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><input type="password" id="loginPassword" placeholder="Password" aria-label="Password" autocomplete="current-password"><button type="button" class="eye" aria-label="Show password" aria-pressed="false" onclick="showPassword(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+                    </div>
+                    <button class="btn">Sign in</button>
+                    <p class="auth-foot"><a href="#" onclick="showForgotPassword(event)">Forgot password?</a></p>
+                    <p class="auth-foot">New to Flint? <a href="#" onclick="switchAuthTab('register'); return false"><b>Create an account</b></a></p>
+                </form>
+                <form id="forgotForm" style="display:none" onsubmit="submitForgotPassword(); return false">
+                    <div id="forgotSuccess" class="success" role="status"></div>
+                    <div class="fields">
+                        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><input type="text" id="forgotInput" placeholder="Username or email" aria-label="Username or email" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+                    </div>
+                    <button class="btn">Send reset link</button>
+                    <p class="auth-foot"><a href="#" onclick="showLoginForm(event)">Back to sign in</a></p>
+                </form>
             </div>
 
             <div id="registerTab" class="tab-content">
-                <h2 style="margin-bottom:20px">Register</h2>
-                <div id="registerError" class="error"></div>
-                <div id="registerSuccess" class="success"></div>
-                <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:var(--surface2);color:var(--text);text-decoration:none;margin-bottom:12px">Sign up with GitHub</a>
-                <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:var(--text);color:var(--bg);text-decoration:none;margin-bottom:12px">Sign up with Apple</a>
-                <div style="text-align:center;color:var(--text3);font-size:13px;margin-bottom:12px">or</div>
-                <input type="text" id="registerUsername" placeholder="Username">
-                <input type="email" id="registerEmail" placeholder="Email (optional)">
-                <input type="password" id="registerPassword" placeholder="Password">
-                <input type="password" id="registerConfirm" placeholder="Confirm Password">
-                <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text3);margin:4px 0 12px">
-                    <input type="checkbox" id="registerTos" style="width:auto;margin:0;flex:none"> <span>I agree to the <a href="/tos.html" target="_blank" style="color:var(--text2)">Terms of Service</a></span>
-                </label>
-                <button class="btn" onclick="register()">Register</button>
+                <form onsubmit="register(); return false">
+                    <div class="fields">
+                        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg><input type="text" id="registerUsername" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+                        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><input type="email" id="registerEmail" placeholder="Email (optional)" aria-label="Email, optional" autocomplete="email"></label>
+                        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><input type="password" id="registerPassword" placeholder="Password" aria-label="Password, at least 6 characters" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password" aria-pressed="false" onclick="showPassword(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+                    </div>
+                    <button class="btn">Create account</button>
+                    <p class="auth-foot">Have an account? <a href="#" onclick="switchAuthTab('login'); return false"><b>Sign in</b></a></p>
+                    <p class="auth-foot small">By joining you agree to the <a href="/tos.html" target="_blank">Terms</a>.</p>
+                </form>
             </div>
         </div>
     </div>
@@ -451,18 +480,65 @@
         function showAuthModal(tab = 'login') {
             document.getElementById('authModal').classList.add('show');
             switchAuthTab(tab);
-            // The Apple buttons stay hidden until the server has a Services ID.
+            // The Apple button stays hidden until the server has a Services ID.
             fetch(`${API_BASE}/api/auth/apple-web?status=1`).then(r => r.json()).then(d => {
-                if (d.enabled) document.querySelectorAll('.apple-btn').forEach(b => { b.style.display = 'block'; });
+                document.getElementById('appleBtn').hidden = !d.enabled;
             }).catch(() => {});
+            primeGoogle().catch(() => {});
         }
         function closeAuthModal() {
             document.getElementById('authModal').classList.remove('show');
-            document.getElementById('loginError').textContent = '';
-            document.getElementById('registerError').textContent = '';
-            document.getElementById('registerSuccess').textContent = '';
-            document.getElementById('forgotForm').style.display = 'none';
-            document.getElementById('loginForm').style.display = 'block';
+            switchAuthTab('login');
+        }
+
+        // Google's button sits in a frame on atlin.jaybulb.com (public/google.html there), a site on Google's list for our client.
+        // It posts a signed token back. The token carries the hash of googleSecret, so it is no use to anyone else.
+        const GOOGLE = 'https://atlin.jaybulb.com';
+        let googleSecret;
+        async function primeGoogle() {
+            const secret = crypto.randomUUID();
+            const sum = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
+            const hash = [...new Uint8Array(sum)].map(b => b.toString(16).padStart(2, '0')).join('');
+            const frame = document.createElement('iframe');
+            googleSecret = secret;
+            frame.title = 'Continue with Google';
+            frame.allow = 'identity-credentials-get';
+            frame.src = `${GOOGLE}/google#nonce=${hash}&for=flint${document.documentElement.dataset.theme === 'dark' ? '&dark=1' : ''}`;
+            const slot = document.getElementById('googleBtn');
+            // A hidden frame measures 0 wide and Google sizes its button to that, so the slot opens now and closes if Google never answers.
+            slot.classList.add('on');
+            slot.replaceChildren(frame);
+            setTimeout(() => { if (frame.isConnected && !frame.dataset.ready) slot.classList.remove('on'); }, 8000);
+        }
+        addEventListener('message', async e => {
+            const frame = document.querySelector('#googleBtn iframe');
+            if (e.origin !== GOOGLE || !frame || e.source !== frame.contentWindow || typeof e.data?.google !== 'string') return;
+            if (e.data.google === 'ready') { frame.dataset.ready = 1; document.getElementById('googleBtn').classList.add('on'); return; }
+            const errorEl = document.getElementById('authError');
+            errorEl.textContent = '';
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/google`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ idToken: e.data.google, nonce: googleSecret })
+                });
+                const data = await res.json();
+                if (!res.ok) { errorEl.textContent = data.error || 'Google sign-in did not work. Try again.'; return; }
+                signedIn(data);
+            } catch { errorEl.textContent = 'Could not connect. Check your internet and try again.'; }
+        });
+        function signedIn(data) {
+            setToken(data.token);
+            setUser({ username: data.username, userId: data.userId });
+            closeAuthModal();
+            updateAuthUI();
+            load();
+        }
+        function showPassword(button) {
+            const input = button.parentElement.querySelector('input'), show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            button.setAttribute('aria-pressed', show);
+            button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
         }
         function showNewIdeaModal() {
             if (!isLoggedIn()) { showAuthModal(); return; }
@@ -527,23 +603,27 @@
             document.getElementById('ideaModal').classList.remove('show');
             document.getElementById('ideaError').textContent = '';
         }
+        function authHead(title, sub, providers = true) {
+            document.getElementById('authTitle').textContent = title;
+            document.getElementById('authSub').textContent = sub;
+            document.getElementById('authProviders').style.display = providers ? '' : 'none';
+            document.getElementById('authError').textContent = '';
+        }
         function switchAuthTab(tab) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            if (tab === 'login') {
-                document.querySelectorAll('.tab')[0].classList.add('active');
-                document.getElementById('loginTab').classList.add('active');
-            } else {
-                document.querySelectorAll('.tab')[1].classList.add('active');
-                document.getElementById('registerTab').classList.add('active');
-            }
+            const joining = tab === 'register';
+            document.getElementById('loginTab').classList.toggle('active', !joining);
+            document.getElementById('registerTab').classList.toggle('active', joining);
+            document.getElementById('forgotForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+            if (joining) authHead('Join Flint', 'Post ideas, vote, and turn one into an app.');
+            else authHead('Welcome back', 'Sign in to post, vote and build.');
         }
 
         // Auth functions
         async function login() {
             const username = document.getElementById('loginUsername').value.trim();
             const password = document.getElementById('loginPassword').value;
-            const errorEl = document.getElementById('loginError');
+            const errorEl = document.getElementById('authError');
             if (!username || !password) { errorEl.textContent = 'Please enter username and password'; return; }
             try {
                 const res = await fetch(`${API_BASE}/api/auth/login`, {
@@ -553,11 +633,7 @@
                 });
                 const data = await res.json();
                 if (!res.ok) { errorEl.textContent = data.error || 'Login failed'; return; }
-                setToken(data.token);
-                setUser({ username: data.username, userId: data.userId });
-                closeAuthModal();
-                updateAuthUI();
-                load();
+                signedIn(data);
             } catch (e) { errorEl.textContent = 'Network error: ' + e.message; }
         }
 
@@ -565,15 +641,10 @@
             const username = document.getElementById('registerUsername').value.trim();
             const email = document.getElementById('registerEmail').value.trim();
             const password = document.getElementById('registerPassword').value;
-            const confirm = document.getElementById('registerConfirm').value;
-            const errorEl = document.getElementById('registerError');
-            const successEl = document.getElementById('registerSuccess');
+            const errorEl = document.getElementById('authError');
             errorEl.textContent = '';
-            successEl.textContent = '';
-            if (!username || !password || !confirm) { errorEl.textContent = 'Please fill in all required fields'; return; }
-            if (!document.getElementById('registerTos').checked) { errorEl.textContent = 'You must agree to the Terms of Service'; return; }
-            if (password !== confirm) { errorEl.textContent = 'Passwords do not match'; return; }
-            if (password.length < 6) { errorEl.textContent = 'Password must be at least 6 characters'; return; }
+            if (!username || !password) { errorEl.textContent = 'Pick a username and a password.'; return; }
+            if (password.length < 6) { errorEl.textContent = 'Your password needs at least 6 characters.'; return; }
             try {
                 const res = await fetch(`${API_BASE}/api/auth/register`, {
                     method: 'POST',
@@ -582,10 +653,7 @@
                 });
                 const data = await res.json();
                 if (!res.ok) { errorEl.textContent = data.error || 'Registration failed'; return; }
-                setToken(data.token);
-                setUser({ username: data.username, userId: data.userId });
-                successEl.textContent = 'Registration successful!';
-                setTimeout(() => { closeAuthModal(); updateAuthUI(); load(); }, 1000);
+                signedIn(data);
             } catch (e) { errorEl.textContent = 'Network error: ' + e.message; }
         }
 
@@ -1091,19 +1159,18 @@
             e.preventDefault();
             document.getElementById('loginForm').style.display = 'none';
             document.getElementById('forgotForm').style.display = 'block';
-            document.getElementById('forgotError').textContent = '';
+            authHead('Reset password', 'We will email you a link.', false);
             document.getElementById('forgotSuccess').textContent = '';
         }
 
         function showLoginForm(e) {
             e.preventDefault();
-            document.getElementById('forgotForm').style.display = 'none';
-            document.getElementById('loginForm').style.display = 'block';
+            switchAuthTab('login');
         }
 
         async function submitForgotPassword() {
             const input = document.getElementById('forgotInput').value.trim();
-            const errorEl = document.getElementById('forgotError');
+            const errorEl = document.getElementById('authError');
             const successEl = document.getElementById('forgotSuccess');
             errorEl.textContent = '';
             successEl.textContent = '';
