@@ -11,7 +11,7 @@ for (const e of readdirSync(root, { recursive: true, withFileTypes: true })) {
 }
 const canvas = { getContext: () => ({ fillRect() {}, fillText() {}, measureText: () => ({}) }), toBlob: done => done(new Blob(['png'])) };
 const window = {};
-new Function('window', 'document', 'DOMParser', 'fetch', readFileSync(new URL('../native.js', import.meta.url), 'utf8'))(
+new Function('window', 'document', 'DOMParser', 'fetch', readFileSync(new URL('../web/native.js', import.meta.url), 'utf8'))(
   window, { createElement: () => canvas },
   class { parseFromString(html) { return { title: /<title>(.*?)<\/title>/.exec(html)?.[1] || '' }; } },
   async () => Response.json(shells));

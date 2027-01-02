@@ -180,7 +180,7 @@ describe('Sign in with Apple on the web', () => {
   const crypto = require('crypto');
   const jwt = require('jsonwebtoken');
   const auth = require('../api/auth');
-  const URL_ = 'https://melete.jaybulb.com/api/auth/apple-web';
+  const URL_ = 'https://flint.jaybulb.com/api/auth/apple-web';
   const SERVICES_ID = 'test.services.id';
   const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
   const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'web-test' };
@@ -227,6 +227,13 @@ describe('Sign in with Apple on the web', () => {
     expect(res.headers.get('set-cookie')).toContain(`apple_nonce=${to.searchParams.get('nonce')};`);
   });
 
+  it('starts over on the home host when opened on an old one', async () => {
+    const old = 'https://melete.jaybulb.com/api/auth/apple-web';
+    const res = await adapt(auth, { request: new Request(old, { headers: { host: 'melete.jaybulb.com' } }), env: {} });
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe(URL_);
+  });
+
   it('signs in with a good token', async () => {
     const res = await callback({ id_token: idToken() });
     expect(res.status).toBe(200);
@@ -240,6 +247,54 @@ describe('Sign in with Apple on the web', () => {
     expect(await reason(await callback({ id_token: idToken() }, 'x=1'))).toBe('apple_expired');
     expect(await reason(await callback({ id_token: idToken({ aud: 'someone.else' }) }))).toBe('apple_error');
     expect(await reason(await callback({ error: 'user_cancelled_authorize' }))).toBe('apple_denied');
+  });
+});
+
+describe('Log out', () => {
+  const auth = require('../api/auth');
+  const logout = method => adapt(auth, { request: new Request('https://flint.jaybulb.com/api/auth/logout', { method }), env: {} });
+
+  it('clears the login cookie, and only on POST', async () => {
+    const res = await logout('POST');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('set-cookie')).toMatch(/^spark_session=; Path=\/; Max-Age=0/);
+    expect((await logout('GET')).status).toBe(405);
+  });
+});
+
+describe('Sign in with GitHub on the web', () => {
+  const auth = require('../api/auth');
+  const callback = (host, headers = {}) => adapt(auth, {
+    request: new Request(`https://${host}/api/auth/github-callback?code=c1&state=abc123`, { headers: { host, ...headers } }),
+    env: {}
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it('goes from the old host back to flint, where the state cookie is', async () => {
+    const res = await callback('melete.jaybulb.com');
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('https://flint.jaybulb.com/api/auth/github-callback?code=c1&state=abc123');
+  });
+
+  it('signs in on flint, and still refuses a browser without the cookie', async () => {
+    vi.stubEnv('SPARK_SERVICE_KEY', 'svc');
+    vi.stubEnv('GITHUB_CLIENT_ID', 'id');
+    vi.stubEnv('GITHUB_CLIENT_SECRET', 'secret');
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      if (String(url).includes('access_token')) return Response.json({ access_token: 't' });
+      if (String(url).endsWith('/user/emails')) return Response.json([]);
+      if (String(url).startsWith('https://api.github.com/')) return Response.json({ id: 7, login: 'muse' });
+      return Response.json([{ id: 1, user_id: 'gh-1', username: 'muse' }]);
+    }));
+    const res = await callback('flint.jaybulb.com', { cookie: 'gh_state=abc123' });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('muse');
+    const refused = await callback('flint.jaybulb.com');
+    expect(refused.headers.get('location')).toContain('auth_error=github_denied');
   });
 });
 

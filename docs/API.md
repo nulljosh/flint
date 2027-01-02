@@ -95,6 +95,10 @@ Redirects to GitHub to start OAuth. Returns `501` if `GITHUB_CLIENT_ID` is not s
 
 Where GitHub sends the user back. The callback is registered on `melete.jaybulb.com`, which still serves it. Older app builds call that host too, so keep it up.
 
+### `POST /api/auth/logout`
+
+Clears the `spark_session` cookie. A token the caller kept still works until it expires.
+
 ### `POST /api/auth/delete-account`: auth
 
 Deletes the signed-in account and its data.
@@ -192,7 +196,7 @@ Says whether password reset and verification mail can go out. It sends nothing. 
 
 ## WebMCP
 
-With the app open, Flint registers tools on `document.modelContext`. Each one reuses the token already in `localStorage`. Source: `webmcp.js`.
+With the app open, Flint registers tools on `document.modelContext`. Each one reuses the token already in `localStorage`. Source: `web/webmcp.js`.
 
 ### Read-only
 

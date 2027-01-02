@@ -33,7 +33,7 @@ private data class PostResponse(val post: Post)
 // Scope: read-only. Browsing posts needs no account -- api/posts.js's GET
 // routes are public. Posting/commenting/voting are session-cookie
 // auth-gated (api/auth.js) and are a separate, real login-flow decision,
-// not attempted here. See roadmap.md.
+// not attempted here. See docs/roadmap.md.
 class SparkjarClient(private val baseUrl: String = "https://melete.jaybulb.com") {
     private val http = HttpClient {
         install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }

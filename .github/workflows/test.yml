@@ -22,7 +22,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-          WEB: '^[^/]+\.md$|^(api|functions|docs|launch|static|tests|worker)/|^[^/]+\.(html|js|css)$'
+          WEB: '^[^/]+\.md$|^(api|functions|docs|launch|tests|web|worker)/|^[^/]+\.(html|js|css)$'
         run: |
           app=true
           if [ -n "$PR" ] && files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" -q '.[] | .filename, (.previous_filename // empty)') && [ -n "$files" ]; then
@@ -72,12 +72,17 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: README file references aren't stale
+      - name: No loose files in the root, no dead links in the docs
         run: |
           python3 - <<'PY'
-          import re, os, sys
-          refs = re.findall(r'(?:src="|\]\()([^")#?\s]+)', open("README.md").read())
-          bad = [r for r in refs if "://" not in r and not r.startswith(("mailto:", "/")) and not os.path.exists(r)]
-          print("stale README refs:", bad)
-          sys.exit(bool(bad))
+          import glob, os, re, sys
+          loose = [f for f in os.listdir(".") if f.endswith((".md", ".svg", ".png", ".html", ".css")) and f not in ("README.md", "CLAUDE.md")]
+          dead = []
+          for doc in ["README.md", "CLAUDE.md"] + glob.glob("docs/*.md") + glob.glob(".github/*.md") + glob.glob("*/README.md"):
+              for ref in re.findall(r'(?:src="|\]\()([^")#?\s]+)', open(doc).read()):
+                  if "://" not in ref and not ref.startswith(("mailto:", "/")) and not os.path.exists(os.path.join(os.path.dirname(doc), ref)):
+                      dead.append(f"{doc}: {ref}")
+          print("loose root files:", loose)
+          print("dead links:", dead)
+          sys.exit(bool(loose or dead))
           PY

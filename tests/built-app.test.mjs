@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 // The built app is a stranger's words turned into code, so what this side refuses matters most.
-const source = readFileSync(new URL('../built-app.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../web/built-app.js', import.meta.url), 'utf8');
 const bytes = s => Uint8Array.from(s, c => c.charCodeAt(0));
 
 describe('what a built app may ask for', () => {

@@ -14,11 +14,11 @@ An idea is a post with a title, a body, a category, votes and comments. The mode
 - **Judge.** `judgeIdea` reads each draft again at low temperature, as a cold reader. It rejects generic ideas: a tracker, a list, a dashboard, a marketplace, or a problem with no named group of people. `tooSimilar` rejects a draft that repeats a recent one. If the judge fails or returns nonsense, the draft goes through. A broken judge must not stop the daily idea.
 - **Enrich.** `POST /api/ai?type=enrich` writes a spec (what the thing does) and a plan (the steps to build it). A post that has neither gets both.
 
-The feed sorts by New or Trending. Tags and categories filter it. When the database is empty or unreachable, the first page shows a few seed ideas.
+The feed sorts by New or Top. Tags and categories filter it. When the database is empty or unreachable, the first page shows a few seed ideas.
 
 ## Architecture
 
-- **Web**: plain HTML, CSS and JavaScript with no build step. `index.html` is the landing page and `app.html` is the app. The service worker is network first.
+- **Web**: plain HTML, CSS and JavaScript with no build step. `web/index.html` is the landing page and `web/app.html` is the app. The service worker is network first.
 - **API**: Cloudflare Pages Functions. One catch-all route sends each `/api/*` call to a handler in `api/`.
 - **Data**: rows in D1 and files in KV, behind the `jaybulb-api` Worker. `api/_lib/spark.js` is the only client.
 - **Cron**: Pages cannot hold a schedule. `worker/` is a small Worker that fires every hour. At 09:00, 12:00, 15:00, 18:00 and 21:00 UTC it makes three authenticated calls: generate, enrich the new idea, then build it into a small working app. In the other hours it enriches one older idea that has no brief.
@@ -54,4 +54,4 @@ The web offers Pro through Stripe at $1.99 a month or $14.99 a year, 3 days free
 
 ## License
 
-Apache 2.0, copyright 2026 Joshua Trommel. See [LICENSE](LICENSE). Every idea on Flint is Apache 2.0 too, from the moment it is posted.
+Apache 2.0, copyright 2026 Joshua Trommel. See [LICENSE](../LICENSE). Every idea on Flint is Apache 2.0 too, from the moment it is posted.

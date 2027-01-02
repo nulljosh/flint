@@ -6,6 +6,8 @@
 - iPhone and Mac: apps you build remember what you typed, and can save a PDF and use your photos.
 - iPhone and Mac: Change it. Say what to change, and take it back with Undo last change. Your data comes along.
 - iPhone and Mac: an app you built opens again next time, with its data.
+- Web: signing in with GitHub finishes on flint.jaybulb.com. If your sign-in has run out, Build it asks you to sign in again.
+- Web: Logout also clears the login cookie, so nothing on that browser can still act as you.
 
 ## [3.4.0] - 2026-12-30
 
@@ -77,4 +79,4 @@
 - Daily ideas get a second read before they post; a generic idea is thrown out and retried.
 - Web moved to thinkpond.jaybulb.com. Landing has a solid header, a parallax hero and a pond shader footer.
 
-3.0.0 and earlier: [docs/CHANGELOG-old.md](docs/CHANGELOG-old.md)
+3.0.0 and earlier: [CHANGELOG-old.md](CHANGELOG-old.md)
