@@ -30,7 +30,7 @@ async function getJwks({ force = false } = {}) {
 
 // Verify an Apple identity token against a JWKS set.
 // Exported so the self-check can drive it with a locally generated keypair.
-function verifyIdentityToken(token, { jwks, audience, clockTimestamp } = {}) {
+function verifyIdentityToken(token, { jwks, audience, clockTimestamp, issuer = APPLE_ISSUER } = {}) {
   const decoded = jwt.decode(token, { complete: true });
   if (!decoded || !decoded.header || !decoded.header.kid) {
     const err = new Error('apple_token_malformed');
@@ -50,7 +50,7 @@ function verifyIdentityToken(token, { jwks, audience, clockTimestamp } = {}) {
   // `audience` is the bundle ID for the native apps, the Services ID for the web.
   return jwt.verify(token, publicKey, {
     algorithms: ['RS256'],
-    issuer: APPLE_ISSUER,
+    issuer,
     audience,
     clockTolerance: 30,
     ...(clockTimestamp ? { clockTimestamp } : {})
@@ -96,11 +96,12 @@ async function verifyWithApple(identityToken, audience) {
   return payload;
 }
 
-// Find, link or create the account for an Apple user and start its session.
-// Shared by the native handler below and the web flow in apple-web.js.
+// Find, link or create the account for someone Apple or Google vouches for, and start its session.
+// Shared by the native handler below, the web flow in apple-web.js and google.js, which has no appleId.
+// ponytail: Google accounts are found by their proven email. Add a google_id column if people change addresses.
 // Returns { token, username, userId }, or null if no account could be made.
 async function signInAppleUser(res, { appleId, email, fullName }) {
-  let rows = await sparkRequest(
+  let rows = !appleId ? [] : await sparkRequest(
     `users?apple_id=eq.${encodeURIComponent(appleId)}&select=*`,
     { useServiceRole: true }
   ).catch(() => []);
@@ -114,12 +115,12 @@ async function signInAppleUser(res, { appleId, email, fullName }) {
     ).catch(() => []);
     if (Array.isArray(rows) && rows.length > 0) {
       user = rows[0];
-      await sparkRequest(`users?id=eq.${user.id}`, {
+      if (appleId || !user.verified) await sparkRequest(`users?id=eq.${user.id}`, {
         method: 'PATCH',
         useServiceRole: true,
-        // Apple just proved this address. If the account never did, whoever registered it may not own it:
+        // Apple or Google just proved this address. If the account never did, whoever registered it may not own it:
         // drop their password, as github-callback.js does.
-        body: { apple_id: appleId, ...(user.verified ? {} : { verified: true, password_hash: null, password_salt: null }) }
+        body: { ...(appleId ? { apple_id: appleId } : {}), ...(user.verified ? {} : { verified: true, password_hash: null, password_salt: null }) }
       }).catch(() => {});
     }
   }
@@ -132,8 +133,8 @@ async function signInAppleUser(res, { appleId, email, fullName }) {
       (email ? email.split('@')[0] : null) ||
       `apple_${appleId.slice(-6)}`;
 
-    const username = await pickUniqueUsername(nameSeed, appleId);
-    const userId = `ap-${crypto.randomBytes(8).toString('hex')}`;
+    const username = await pickUniqueUsername(nameSeed, appleId || crypto.randomBytes(2).toString('hex'));
+    const userId = `${appleId ? 'ap' : 'go'}-${crypto.randomBytes(8).toString('hex')}`;
 
     const newRows = await sparkRequest('users', {
       method: 'POST',
@@ -142,7 +143,7 @@ async function signInAppleUser(res, { appleId, email, fullName }) {
         user_id: userId,
         username,
         email,
-        apple_id: appleId,
+        ...(appleId ? { apple_id: appleId } : { verified: true }),
         password_hash: null,
         password_salt: null,
         created_at: new Date().toISOString()

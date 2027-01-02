@@ -5,6 +5,7 @@ const handlers = {
   'delete-account': require('./_lib/auth/delete-account'),
   github: require('./_lib/auth/github'),
   'github-callback': require('./_lib/auth/github-callback'),
+  google: require('./_lib/auth/google'),
   login: require('./_lib/auth/login'),
   // The page cannot reach the HttpOnly cookie, so the server has to clear it.
   logout: (req, res) => {
