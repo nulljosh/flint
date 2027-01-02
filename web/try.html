@@ -48,7 +48,7 @@ fetch('/api/ai?type=app&k=' + encodeURIComponent(key))
       function (text) { document.getElementById('note').textContent = text; });
     frame.srcdoc = app.html.slice(0, at) + guard + app.html.slice(at);
   })
-  .catch(function () { document.getElementById('title').textContent = 'That app is not here'; });
+  .catch(function () { document.getElementById('title').textContent = 'That app is not here'; document.getElementById('app').style.visibility = 'hidden'; });
 </script>
 </body>
 </html>
