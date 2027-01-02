@@ -71,6 +71,8 @@ struct FeedView: View {
                             .tag(post)
                     }
                     .listStyle(.inset)
+                    // The margin set in ContentView does not reach a list, so it gets its own.
+                    .safeAreaInset(edge: .bottom) { Color.clear.frame(height: BottomBar.height) }
                     // A yellow selection would put white text on yellow.
                     .tint(.gray)
                     // Open on the top idea rather than an empty pane. Every Mac

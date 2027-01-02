@@ -41,7 +41,10 @@ struct ContentView: View {
             .animation(.spring(duration: 0.3), value: appState.errorBanner != nil)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        // A safe area inset stops at the split view, so the last rows would stay under the bar.
+        // The margin reaches every list and page inside.
+        .contentMargins(.bottom, BottomBar.height, for: .scrollContent)
+        .overlay(alignment: .bottom) {
             BottomBar(selection: $selectedItem)
         }
         .sheet(isPresented: $appState.showAuth) {
@@ -59,6 +62,9 @@ struct ContentView: View {
 
 /// Feed on the left, Create in the middle, Profile and settings on the right.
 struct BottomBar: View {
+    /// The glass and the space around it.
+    static let height: CGFloat = 82
+
     @Environment(AppState.self) private var appState
     @Binding var selection: SidebarItem
 
