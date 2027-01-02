@@ -29,18 +29,20 @@ Rules that bite:
 - TestFlight: build 202701021333 of 4.0 (the fixed one), Internal group only (Joshua). Not sent for review.
 - The throwaway account, its post and the "Flint QA" simulator are deleted.
 - Testing moves to the real iPhone through iPhone Mirroring. Joshua enters the passcode once, then leaves the phone alone.
+- Mac: the bottom bar is a centred glass pill (not yet in a TestFlight build). Work headless: Xcode previews render the Mac screens without taking over the desktop.
 - Sign in with Apple on the web is still off. It needs a Services ID (steps in `wrangler.toml`).
 - Old remote branches, do not delete: `store`, `apache-ideas`, and nine `tripwire/issue-*` branches.
 
 ## Next, in order
 
-1. Mac: the sign-in screen is fixed for the Mac (button sizes, and the join view now fits) and was checked as a preview in light and dark. The Mac version is now 4.0. Still to do: run the app itself and press Continue with Google.
-2. Real iPhone: install the TestFlight build, then check the camera in a built app and the sign-in screen.
-3. Sign in with Apple on the web.
-4. `docs/roadmap.md` top down. The big one after 4.0 is Make it (5.0).
+1. Report, block and filter, server and web first, then iPhone and Mac. Without them 4.0 is likely to be turned down.
+2. The rest of "Before it goes to Apple" in `docs/roadmap.md`: app list with universal links, age rating, review notes, the Flint Ideas name and new screenshots.
+3. New TestFlight build, then the real iPhone: camera in a built app, sign-in screen, widgets.
+4. Mac: press Continue with Google in the running app (needs screen control; everything else can be checked headless).
+5. 4.1 sign-in, then 5.0 Make it. Stop before 6.0: it takes money, and needs Joshua's yes.
 
 ## Restart prompt
 
 ```
-/loop in the flint repo (folder melete), read docs/LOOP-HANDOFF.md on branch v4 first, then work its Next list top down. Test everything yourself on the real iPhone through iPhone Mirroring or on the live site with a throwaway account before saying it is ready. Open flint.jaybulb.com only (never an old host name). Send nothing to Apple for review or to Stripe without Joshua's yes.
+/loop in the flint repo, on branch v4 (worktree melete-v4), read docs/LOOP-HANDOFF.md first, then work its Next list top down toward version 5.0. Check everything yourself before saying it is ready: previews and tests headless, the live site with a throwaway account, the real iPhone through iPhone Mirroring. Open flint.jaybulb.com only (never an old host name). Send nothing to Apple for review or to Stripe without Joshua's yes, and stop before 6.0.
 ```
