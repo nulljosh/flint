@@ -23,6 +23,10 @@ Idea feed. Web, iPhone and Mac share one version. Brand: `brand/BRAND.md`. Open 
 - Restart `wrangler pages dev` after editing `api/`: it keeps serving the old code.
 - AI catalog models get retired. If a writer keeps failing, check `npx wrangler ai models`.
 
+## The loop
+
+No loop is live. The handoff is `docs/LOOP-HANDOFF.md`: read it first, then work its Next list. Nothing goes to Apple or Stripe without Joshua's yes.
+
 ## Licence
 Apache 2.0 since 2026-12-30, not the MIT the other repos use. Every idea is Apache 2.0 too: `IDEA_LICENSE` in `api/posts.js`, and section 3 of `tos.html`.
 
