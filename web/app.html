@@ -584,7 +584,11 @@
             } catch (e) { errorEl.textContent = 'Network error: ' + e.message; }
         }
 
-        function logout() { clearAuth(); updateAuthUI(); load(); }
+        async function logout() {
+            clearAuth(); updateAuthUI();
+            await fetch(`${API_BASE}/api/auth/logout`, { method: 'POST', keepalive: true }).catch(() => {});
+            load();
+        }
 
         // Feed
         function escapeHtml(text) {

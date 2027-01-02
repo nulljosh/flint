@@ -6,6 +6,12 @@ const handlers = {
   github: require('./_lib/auth/github'),
   'github-callback': require('./_lib/auth/github-callback'),
   login: require('./_lib/auth/login'),
+  // The page cannot reach the HttpOnly cookie, so the server has to clear it.
+  logout: (req, res) => {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    res.setHeader('Set-Cookie', 'spark_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax');
+    return res.status(200).json({ ok: true });
+  },
   'password-reset': require('./_lib/auth/password-reset'),
   register: require('./_lib/auth/register'),
   'verify-email': require('./_lib/auth/verify-email')
