@@ -3,7 +3,7 @@
 Only what is still open. History lives in git and `docs/CHANGELOG.md`. The plan by version is at the bottom.
 
 ## 4.0, in progress (branch `v4`, PR 195)
-- [ ] Build the Mac app with the new shared sign-in screen (`ios/Views/AuthSheet.swift`) and look at it.
+- [ ] Mac: run the 4.0 app itself and press Continue with Google. The sign-in screen was checked in light and dark as a preview only.
 - [ ] Google sign-in, the whole way once: on the web, on iPhone and on Mac, with a real Google account. Everything up to Google's own page is live and checked.
 - [ ] iPhone: take a photo with the camera inside an app you built. The simulator has no camera, so this needs a real phone.
 - [ ] Launch colour: the simulator shows a white launch frame before the splash although `UILaunchScreen` names `LaunchBackground`. Check on a phone.

@@ -12,6 +12,13 @@ struct AuthSheet: View {
 
     private enum Field { case username, email, password }
 
+    // Apple draws its button 30 points high on the Mac whatever it is asked for, so the rest there is sized to match.
+    #if os(macOS)
+    private enum Size { static let button = 30.0, label = 13.0, row = 40.0, tap = 28.0, submit = 16.0, gap = 18.0, top = 28.0 }
+    #else
+    private enum Size { static let button = 50.0, label = 19.0, row = 52.0, tap = 44.0, submit = 26.0, gap = 24.0, top = 40.0 }
+    #endif
+
     @State private var joining = false
     @State private var username = ""
     @State private var email = ""
@@ -25,7 +32,7 @@ struct AuthSheet: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(spacing: Size.gap) {
                 header
                 VStack(spacing: 12) {
                     apple
@@ -50,7 +57,7 @@ struct AuthSheet: View {
                 footer
             }
             .padding(.horizontal, 24)
-            .padding(.top, 40)
+            .padding(.top, Size.top)
             .padding(.bottom, 24)
             .frame(maxWidth: 440)
             .frame(maxWidth: .infinity)
@@ -74,7 +81,7 @@ struct AuthSheet: View {
             .padding(12)
         }
         #if os(macOS)
-        .frame(width: 400, height: 640)
+        .frame(width: 400, height: 610)
         #endif
         .onAppear {
             joining = appState.authStartsOnRegister
@@ -108,7 +115,7 @@ struct AuthSheet: View {
         }
         .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
         .id(colorScheme)   // the button never restyles itself
-        .frame(height: 50)
+        .frame(height: Size.button)
         .clipShape(Capsule())
     }
 
@@ -117,11 +124,11 @@ struct AuthSheet: View {
             Task { await appState.signInWithGoogle(browser) }
         } label: {
             HStack(spacing: 8) {
-                Image("Google").resizable().frame(width: 18, height: 18)
-                Text("Continue with Google").font(.system(size: 19, weight: .medium))
+                Image("Google").resizable().frame(width: Size.label, height: Size.label)
+                Text("Continue with Google").font(.system(size: Size.label, weight: .medium))
             }
             .foregroundStyle(Color.primary)
-            .frame(maxWidth: .infinity, minHeight: 50)
+            .frame(maxWidth: .infinity, minHeight: Size.button)
             .background(Color.card, in: Capsule())
             .overlay(Capsule().strokeBorder(Color.hairline))
             .contentShape(Capsule())
@@ -194,7 +201,7 @@ struct AuthSheet: View {
                 } label: {
                     Image(systemName: showPassword ? "eye.slash" : "eye")
                         .foregroundStyle(.secondary)
-                        .frame(width: 44, height: 44)
+                        .frame(width: Size.tap, height: Size.tap)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -220,7 +227,7 @@ struct AuthSheet: View {
         }
         .padding(.leading, 16)
         .padding(.trailing, 8)
-        .frame(minHeight: 52)
+        .frame(minHeight: Size.row)
     }
 
     private var submitButton: some View {
@@ -233,7 +240,7 @@ struct AuthSheet: View {
                         Text(joining ? "Create account" : "Sign in")
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 26)
+                .frame(maxWidth: .infinity, minHeight: Size.submit)
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(!canSubmit)
@@ -252,7 +259,7 @@ struct AuthSheet: View {
                 appState.error = nil
             } label: {
                 Text(joining ? "Have an account? **Sign in**" : "New to Flint? **Create an account**")
-                    .frame(minHeight: 44)
+                    .frame(minHeight: Size.tap)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -335,4 +342,14 @@ enum GoogleSignIn {
         data.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
     }
+}
+
+#Preview("Sign in") {
+    AuthSheet().environment(AppState())
+}
+
+#Preview("Join, dark") {
+    let state = AppState()
+    state.authStartsOnRegister = true
+    return AuthSheet().environment(state).preferredColorScheme(.dark)
 }

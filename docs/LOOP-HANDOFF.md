@@ -34,7 +34,7 @@ Rules that bite:
 
 ## Next, in order
 
-1. Mac: open `macos/SparkMac.xcodeproj` through the Xcode MCP (Joshua has to approve the new path once), run it, and look at the sign-in screen.
+1. Mac: the sign-in screen is fixed for the Mac (button sizes, and the join view now fits) and was checked as a preview in light and dark. The Mac version is now 4.0. Still to do: run the app itself and press Continue with Google.
 2. Real iPhone: install the TestFlight build, then check the camera in a built app and the sign-in screen.
 3. Sign in with Apple on the web.
 4. `docs/roadmap.md` top down. The big one after 4.0 is Make it (5.0).
