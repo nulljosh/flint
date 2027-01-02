@@ -8,6 +8,10 @@ A feed of ideas that people post, vote on and argue about. New ones show up on t
 
 Web, iPhone, Mac and Apple Watch.
 
+**[flint.jaybulb.com →](https://flint.jaybulb.com)**
+
+<img src="docs/demo.gif" width="600" alt="Scrolling the Flint feed, opening the Tip Pool Split idea and using the app built from it">
+
 ## Run it
 
 ```bash

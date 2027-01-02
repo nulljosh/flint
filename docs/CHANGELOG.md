@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Web: signing in with GitHub finishes on flint.jaybulb.com. If your sign-in has run out, Build it asks you to sign in again.
+
 ## [3.4.0] - 2026-12-30
 
 - Every idea is now Apache 2.0, automatically. The idea, the New Idea screen, the Markdown export, the API and the terms all say so.

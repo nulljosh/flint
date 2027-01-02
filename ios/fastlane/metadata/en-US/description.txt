@@ -2,7 +2,7 @@ Flint is a fast, minimal idea forum. Post an idea, vote on the ones you like, an
 
 FREE
 - Read, post, vote and comment
-- New and Trending feeds
+- New and Top feeds
 - One brainstorm a day
 
 FLINT PRO
