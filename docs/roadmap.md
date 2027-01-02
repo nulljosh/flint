@@ -3,10 +3,8 @@
 Only what is still open. History lives in git and `docs/CHANGELOG.md`. The plan by version is at the bottom.
 
 ## 4.0, in progress (branch `v4`, PR 195)
-- [ ] Finish the test pass on the test iPhone: Save the PDF, Change it, Undo last change, then the new sign-in screen in light and dark. Done so far (2027-01-02): Build it, the app coming back after a restart, a photo from the library.
 - [ ] Build the Mac app with the new shared sign-in screen (`ios/Views/AuthSheet.swift`) and look at it.
-- [ ] Google sign-in, the whole way once: on the web, on iPhone and on Mac, with a real Google account. The server side is on branch `google-sign-in`, tested with made-up tokens only.
-- [ ] Upload a new 4.0 build to TestFlight. The one there now (202701021242) has four bugs that are fixed on the branch.
+- [ ] Google sign-in, the whole way once: on the web, on iPhone and on Mac, with a real Google account. Everything up to Google's own page is live and checked.
 - [ ] iPhone: take a photo with the camera inside an app you built. The simulator has no camera, so this needs a real phone.
 - [ ] QA every web screen again, light and dark, desktop and phone.
 - [ ] Launch colour: the simulator shows a white launch frame before the splash although `UILaunchScreen` names `LaunchBackground`. Check on a phone.

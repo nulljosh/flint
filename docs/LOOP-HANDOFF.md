@@ -8,7 +8,7 @@ Each tick, in order: `asc versions list --app 6785162492` (a rejection jumps the
 
 Rules that bite:
 
-- Test it yourself. Run the whole flow in the simulator or on the live site with a throwaway account before telling Joshua anything is ready. Never make "you try it" the next step.
+- Test it yourself. Run the whole flow on the real iPhone (iPhone Mirroring) or on the live site with a throwaway account before telling Joshua anything is ready. Never make "you try it" the next step.
 - Stage by exact path. Never `git add -A` here, and never stash or revert files you did not touch. `node_modules` and `macos/SparkMac.xcodeproj/xcuserdata/` stay untracked.
 - Nothing is sent to Apple for review, to Stripe or as a store reply without Joshua's yes. A TestFlight upload for himself is fine (he said yes on 2027-01-02).
 - Web deploys are `npm run deploy`. A push deploys nothing.
@@ -20,37 +20,27 @@ Rules that bite:
 
 ## Where things stand
 
-- Main is at 7b3c54e, live on flint.jaybulb.com. Nothing new is deployed today.
-- Flint 4.0 is draft PR 195 on branch `v4`. Main was merged into it on 2027-01-02 and every check passed on that commit. The iPhone project is at version 4.0.
-- TestFlight has 4.0 build 202701021242, for the Internal group only (Joshua). Not sent for review. It has the four bugs below, so it needs replacing.
-- A test pass on an iPhone 17 Pro simulator ("Flint QA", iOS 27.3) found four bugs. All are fixed on `v4`:
-  1. The sheet said "New in Flint 3.4". It now says 4.0 with three lines about built apps. Seen fixed.
-  2. Build it with a sign-in that has run out said "Authentication required" and stopped. It now opens the sign-in sheet and says why. Seen fixed.
-  3. On iPhone a built app filled only 60% of its frame. Seen fixed.
-  4. Build it could fail with "The request timed out" after the idea had been open a while: it reused a dead connection. Each build now opens a new one. Not seen failing since, but it is a rare case.
-- Passed on the simulator with a throwaway account: sign in, Build it (about 20 seconds), the built app coming back after the app restarts, adding a photo from the library.
-- Not yet tried: Save the PDF, Change it, Undo last change, the camera (needs a real phone).
-- New sign-in screen, one file for both apps: `ios/Views/AuthSheet.swift`. The Flint mark, icons in the fields, show password, Apple and Google buttons, Face ID, one link to switch between sign in and join. It compiles for iPhone. Nobody has looked at it yet, and the Mac app has not been built with it.
-- Google sign-in:
-  - Server: branch `google-sign-in` (off main) adds `POST /api/auth/google`, which takes Google's signed token. Accounts are found by the email Google proved. 149 tests pass. Not merged, not deployed.
-  - iPhone and Mac: `GoogleSignIn` in `AuthSheet.swift` opens Google in the system browser with the shared client (the one Comfrey uses). Google accepts that client and return address (checked). Never run end to end.
-  - Web: not written yet. The plan is the same frame Elah uses: Atlin PR 63 lets flint.jaybulb.com frame `atlin.jaybulb.com/google`. That PR is open, its checks were passing, and it is not merged or deployed.
-- Throwaway account `qa1798920493` and its post "Test Job Report" (post-1798920495209-fn5jaz) are still on the live site. Delete both when testing ends. The password is in the session scratchpad, not in the repo.
-- Nothing was sent to Apple for review. Old remote branches, do not delete: `store`, `apache-ideas`, and nine `tripwire/issue-*` branches.
+- Main is at 61779a2 (PR 206), live on flint.jaybulb.com: Google sign-in and the new sign-in box. Checked live: password sign-in works, the Google button opens Google, a bad token is refused. Nobody has signed in with a real Google account yet.
+- The web button is a frame from `atlin.jaybulb.com/google` (`public/google.html` in the atlin repo, PR 63, live). Don't remove that page.
+- Deploy from a checkout on `main`. From any other state Cloudflare makes a preview and the live site stays old. `npx wrangler pages deploy dist --project-name sparkjar --branch main` is the safe form.
+- Flint 4.0 is draft PR 195 on branch `v4`, with main merged in.
+- The whole built-app flow passed on a simulator: sign in, Build it, add a photo, Save the PDF, Change it, Undo last change, and the app coming back after a restart. The new sign-in screen was looked at in light and dark, and its Google button opens Google and cancels cleanly.
+- iPhone system prompts said "Spark". They say Flint now (`CFBundleName`). The names left in code are internal ids, profiles and the project file. Leave those.
+- TestFlight: build 202701021333 of 4.0 (the fixed one), Internal group only (Joshua). Not sent for review.
+- The throwaway account, its post and the "Flint QA" simulator are deleted.
+- Testing moves to the real iPhone through iPhone Mirroring. Joshua enters the passcode once, then leaves the phone alone.
+- Sign in with Apple on the web is still off. It needs a Services ID (steps in `wrangler.toml`).
+- Old remote branches, do not delete: `store`, `apache-ideas`, and nine `tripwire/issue-*` branches.
 
 ## Next, in order
 
-1. Finish the simulator pass: Save the PDF, Change it, Undo last change. Then look at the new sign-in screen in light and dark, and fix what looks off.
-2. Build the Mac app and look at the sign-in screen there.
-3. Web: add the Google button to the sign-in box in `web/app.html` (frame, nonce, then `POST /api/auth/google`), and give that box the same care: mark, icons, one style. Merge Atlin PR 63 and deploy Atlin. Merge `google-sign-in`, `npm run deploy`, and test on the live site.
-4. Merge main into `v4` again, run the tests, push, and wait for the checks.
-5. Upload the fixed 4.0 to TestFlight (Internal group only), with a new build number in `ios/project.yml`.
-6. Delete the throwaway account and its post. Remove the "Flint QA" simulator.
-7. Update `docs/CHANGELOG.md` and `docs/API.md` for Google sign-in and the new screen.
-8. Then `docs/roadmap.md` top down. The big one after 4.0 is Make it (5.0).
+1. Mac: open `macos/SparkMac.xcodeproj` through the Xcode MCP (Joshua has to approve the new path once), run it, and look at the sign-in screen.
+2. Real iPhone: install the TestFlight build, then check the camera in a built app and the sign-in screen.
+3. Sign in with Apple on the web.
+4. `docs/roadmap.md` top down. The big one after 4.0 is Make it (5.0).
 
 ## Restart prompt
 
 ```
-/loop in the flint repo (folder melete), read docs/LOOP-HANDOFF.md on branch v4 first, then work its Next list top down. Test everything yourself in the simulator or on the live site with a throwaway account before saying it is ready. Open flint.jaybulb.com only (never an old host name). Send nothing to Apple for review or to Stripe without Joshua's yes.
+/loop in the flint repo (folder melete), read docs/LOOP-HANDOFF.md on branch v4 first, then work its Next list top down. Test everything yourself on the real iPhone through iPhone Mirroring or on the live site with a throwaway account before saying it is ready. Open flint.jaybulb.com only (never an old host name). Send nothing to Apple for review or to Stripe without Joshua's yes.
 ```
