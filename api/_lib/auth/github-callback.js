@@ -19,8 +19,8 @@ async function getGithubToken(code) {
 
 async function getGithubUser(token) {
   const [userRes, emailRes] = await Promise.all([
-    fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'Spark' } }),
-    fetch('https://api.github.com/user/emails', { headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'Spark' } }),
+    fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'Flint' } }),
+    fetch('https://api.github.com/user/emails', { headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'Flint' } }),
   ]);
   const user = await userRes.json();
   const emails = await emailRes.json();

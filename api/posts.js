@@ -46,7 +46,7 @@ function rowToPost(r) {
     license: IDEA_LICENSE,
     category: r.category || 'tech',
     author: {
-      username: r.author_username || 'spark',
+      username: r.author_username || 'flint',
       userId: r.author_user_id || 'system'
     },
     score: Number.isFinite(r.score) ? r.score : 0,
