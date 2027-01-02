@@ -1,10 +1,10 @@
 import SwiftUI
 
-private let whatsNewVersion = "3.4"
+private let whatsNewVersion = "4.0"
 private let whatsNewRows: [(icon: String, text: String)] = [
-    ("flame", "A new name: Flint. It strikes the spark. A new icon to match."),
-    ("hand.tap", "Bigger vote buttons, and voting signed out takes you to sign in."),
-    ("accessibility", "Easier to use with VoiceOver, large text and Reduce Motion."),
+    ("hammer", "Apps you build remember what you typed, and open again next time."),
+    ("doc.richtext", "They can use your photos and save a PDF."),
+    ("wand.and.stars", "Change it: say what to change, and undo it if you liked the old one."),
 ]
 
 struct WhatsNewSheet: View {

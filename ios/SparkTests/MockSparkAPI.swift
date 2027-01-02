@@ -61,6 +61,10 @@ final class MockSparkAPI: SparkAPIProtocol, @unchecked Sendable {
         return try appleSignInResult.get()
     }
 
+    func googleSignIn(idToken: String) async throws -> AuthResponse {
+        try appleSignInResult.get()
+    }
+
     func fetchPosts() async throws -> [Post] {
         fetchPostsCallCount += 1
         return try fetchPostsResult.get()

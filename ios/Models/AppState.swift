@@ -1,4 +1,5 @@
 import AuthenticationServices
+import SwiftUI
 import Foundation
 import LocalAuthentication
 import Observation
@@ -79,6 +80,16 @@ final class AppState {
             try await self.api.login(username: username, password: password)
         } onSuccess: {
             self.saveBiometricCredentials(username: username, password: password)
+        }
+    }
+
+    func signInWithGoogle(_ browser: WebAuthenticationSession) async {
+        error = nil
+        do {
+            guard let token = try await GoogleSignIn.token(browser) else { return }
+            await authenticate { try await self.api.googleSignIn(idToken: token) }
+        } catch {
+            self.error = error.localizedDescription
         }
     }
 

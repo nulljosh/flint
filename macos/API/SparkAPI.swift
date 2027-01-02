@@ -24,6 +24,7 @@ protocol SparkAPIProtocol: Sendable {
     func login(username: String, password: String) async throws -> AuthResponse
     func register(username: String, email: String?, password: String) async throws -> AuthResponse
     func appleSignIn(identityToken: String, givenName: String?, familyName: String?, email: String?) async throws -> AuthResponse
+    func googleSignIn(idToken: String) async throws -> AuthResponse
     func deleteAccount() async throws
     func fetchPosts() async throws -> [Post]
     func fetchComments(postId: String) async throws -> [Comment]
@@ -170,6 +171,13 @@ final class SparkAPI: SparkAPIProtocol, Sendable {
         let body = try JSONSerialization.data(withJSONObject: payload)
         let req = try request("/api/auth/apple", method: "POST", body: body)
         let result: AuthResponse = try await perform(req)
+        saveToken(result.token)
+        return result
+    }
+
+    func googleSignIn(idToken: String) async throws -> AuthResponse {
+        let body = try JSONSerialization.data(withJSONObject: ["idToken": idToken])
+        let result: AuthResponse = try await perform(try request("/api/auth/google", method: "POST", body: body))
         saveToken(result.token)
         return result
     }

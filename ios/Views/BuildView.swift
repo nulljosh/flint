@@ -60,6 +60,7 @@ struct BuildSection: View {
             }
         }
         .task { await reopen() }
+        .onChange(of: appState.isLoggedIn) { if appState.isLoggedIn { error = nil } }
         .fileExporter(isPresented: $saving, document: pdf, contentType: .pdf, defaultFilename: pdf?.name) { result in
             if case .failure(let failure) = result { error = failure.localizedDescription }
         }
@@ -225,10 +226,15 @@ struct BuildSection: View {
             request.setValue("Bearer \(SparkAPI.shared.loadToken() ?? "")", forHTTPHeaderField: "Authorization")
             request.httpBody = try JSONEncoder().encode(body)
         }
-        let (data, response) = try await URLSession.shared.data(for: request)
+        // A connection left over from the feed can be dead by now, and then a build fails with a timeout. Start a new one.
+        let session = URLSession(configuration: .ephemeral)
+        defer { session.finishTasksAndInvalidate() }
+        let (data, response) = try await session.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         if status == 401 {
             NotificationCenter.default.post(name: SparkAPI.unauthorizedNotification, object: nil)
+            appState.showAuth = true
+            throw Failed(errorDescription: "Your sign-in ran out. Sign in, then try again.")
         }
         let reply = try? JSONDecoder().decode(Reply.self, from: data)
         guard status == 200, let reply else { throw Failed(errorDescription: reply?.error ?? "That did not work. Try again.") }
@@ -327,7 +333,16 @@ private struct DeviceFrame: View {
                 .accessibilityHidden(true)
             }
             GeometryReader { space in
-                HTMLView(app: app, zoom: space.size.width / device.points, onPDF: onPDF, onError: onError)
+                let zoom = space.size.width / device.points
+                #if os(macOS)
+                HTMLView(app: app, zoom: zoom, onPDF: onPDF, onError: onError)
+                #else
+                // On iPhone pageZoom shrinks the page but not the width it lays out in, so draw it full size and scale it.
+                HTMLView(app: app, zoom: 1, onPDF: onPDF, onError: onError)
+                    .frame(width: device.points, height: device.points / device.aspect)
+                    .scaleEffect(zoom, anchor: .topLeading)
+                    .frame(width: space.size.width, height: space.size.height, alignment: .topLeading)
+                #endif
             }
             .aspectRatio(device.aspect, contentMode: .fit)
             .background(.white)
