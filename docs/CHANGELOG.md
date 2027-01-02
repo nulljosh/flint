@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Sign in with Google, on the web, iPhone and Mac.
+- A new sign-in screen everywhere: the Flint mark, Apple, Google and GitHub buttons (GitHub on the web), icons in the fields and a button that shows your password.
+- iPhone: system prompts say Flint.
+- iPhone: a built app fills its frame, Build it asks you to sign in when your sign-in has run out, and a build no longer fails on an old connection.
 - Web: New Idea and Brainstorm sit in a toolbar above the feed. They no longer float over it.
 - iPhone and Mac: apps you build remember what you typed, and can save a PDF and use your photos.
 - iPhone and Mac: Change it. Say what to change, and take it back with Undo last change. Your data comes along.
